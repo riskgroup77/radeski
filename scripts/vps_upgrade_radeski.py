@@ -61,8 +61,15 @@ check "video watch page"         "$(curl -s --max-time 20 https://radeski.uz/uz/
 check "video sitemap"            "$(curl -s --max-time 20 https://radeski.uz/sitemap.xml | grep -c '<video:video>' | awk '{print ($1>100)?1:0}')" 1
 check "doctor slug page"         "$(curl -s --max-time 20 https://radeski.uz/uz/doctors/ashurov-dilshod-davlatovich | grep -c 'BreadcrumbList')" 1
 check "unknown page is 404"      "$(code https://radeski.uz/uz/bunday-sahifa-yoq)" 404
-check "new article path is 200"   "$(code https://radeski.uz/uz/articles/yangi-maqola-tekshiruv)" 200
-check "new article path noindex"  "$(curl -sI --max-time 20 https://radeski.uz/uz/articles/yangi-maqola-tekshiruv | grep -ci '^x-robots-tag: noindex')" 1
+check "unknown article is 404"    "$(code https://radeski.uz/uz/articles/yangi-maqola-tekshiruv)" 404
+check "unknown service is 404"    "$(code https://radeski.uz/uz/services/bunday-xizmat-yoq)" 404
+check "unknown city page is 404"  "$(code https://radeski.uz/uz/qoqon/bunday-sahifa-yoq)" 404
+check "404 body is the app shell" "$(curl -s --max-time 20 https://radeski.uz/uz/services/bunday-xizmat-yoq | grep -c 'id=\"root\"')" 1
+check "QR review form is 200"     "$(code https://radeski.uz/uz/fikr)" 200
+check "QR review form noindex"    "$(curl -sI --max-time 20 https://radeski.uz/uz/fikr | grep -ci '^x-robots-tag: noindex')" 1
+check "admin panel is 200"        "$(code https://radeski.uz/admin)" 200
+check "city page is 200"          "$(code https://radeski.uz/uz/qoqon/dermatolog)" 200
+check "service page is 200"       "$(code https://radeski.uz/uz/services)" 200
 check "real article indexable"    "$(curl -sI --max-time 20 https://radeski.uz/uz/articles/art-atopic-dermatitis | grep -ci '^x-robots-tag')" 0
 check "bare domain -> 302"        "$(code https://radeski.uz/)" 302
 check "bare domain, ru browser"   "$(curl -s -o /dev/null -w '%{redirect_url}' --max-time 20 -H 'Accept-Language: ru-RU,ru;q=0.9' https://radeski.uz/)" "https://radeski.uz/ru"

@@ -19,8 +19,9 @@ const TITLE_MAX = 60;
 const DESC_MAX = 160;
 /** Google rewrites very short descriptions with text of its own choosing. */
 const DESC_MIN = 100;
-// Paths the app serves without a prerendered file (see nginx $radeski_spa_known).
-const SPA_SECTIONS = /^\/(uz|ru|en)(\/(about|services|conditions|doctors|prices|articles|videos|branches|qoqon|fargona|results|technologies|daavlin-foto-kabinalari|dermoscan|science|obrazovaniya|malaka-oshirish|tele-dermatology|skin-pathology-center|brend|terms|privacy|fikr|promo)(\/.*)?)?\/?$/;
+// Paths nginx serves with 200 without a prerendered file (see $radeski_spa_known in
+// scripts/server/nginx_upgrade.py): the QR review form. Any other missing page is a 404 there.
+const SPA_SECTIONS = /^\/(uz|ru|en)\/fikr\/?$/;
 
 /** Source paths of the nginx 301 maps — an internal link there costs a redirect hop. */
 function redirectedPaths() {
@@ -105,11 +106,6 @@ function main() {
         continue;
       }
       if (clean === '/' || existing.has(clean) || existsSync(path.join(dist, clean))) continue;
-      // Every published article is prerendered, so a missing one is a dead or not-yet-published link.
-      if (/^\/(uz|ru|en)\/articles\/[^/]+$/.test(clean)) {
-        brokenLinks.set(clean, [...(brokenLinks.get(clean) ?? []), url]);
-        continue;
-      }
       // /admin: the staff login linked (nofollow) from the footer.
       if (clean === '/admin') continue;
       if (!SPA_SECTIONS.test(clean)) brokenLinks.set(clean, [...(brokenLinks.get(clean) ?? []), url]);

@@ -5,8 +5,9 @@
     visitors never hit the CMS API rate limit — the API sees a handful of requests a minute.
   * Security headers (HSTS, nosniff, frame/referrer/permissions policy, frame-ancestors CSP).
   * HTML is served with `Cache-Control: no-cache` so a new deploy is picked up immediately.
-  * Prerendered pages: `try_files $uri $uri/index.html @radeski_spa`; app sections get the SPA
-    shell, any other path is a real 404 (the same shell renders the "not found" page).
+  * Prerendered pages: `try_files $uri $uri/index.html @radeski_spa`; only the admin panel and
+    the QR review form (/xx/fikr) get the SPA shell with 200 (noindex); any other path is a real
+    404 whose body is the same shell, so visitors still see the page the app renders there.
   * Caching: hashed /assets/ 1 year immutable, image variants / video covers 30 days, other
     static files 7 days — one Cache-Control header each (expires + add_header sent two).
   * Old URLs redirect server-side (301): /xx/contacts, /rus/…, /eng/…, /fikr.
@@ -43,24 +44,24 @@ map "$radeski_api_public:$http_authorization" $radeski_api_skip_cache {
     "1:" 0;
 }
 
-# Paths the React app serves (it shows its own 404 page inside them); anything else -> 404.
+# Every public page is prerendered (try_files finds it), so a path that reaches the SPA fallback
+# is not a page: it gets a real 404. The body is still the SPA shell (error_page 404 /index.html),
+# so a visitor who follows a link to something added in the admin panel since the last nightly
+# build, or to an old alias the app redirects, still sees the right page; only crawlers are
+# told it does not exist (it used to be 200 + "index" — soft 404s under /services/, /qoqon/ …).
+# Only the pages that are never prerendered keep a 200: the admin panel and the QR review form.
 map $uri $radeski_spa_known {
     default 0;
-    "/" 1;
     "~^/admin(/|$)" 1;
-    "~^/(uz|ru|en)/?$" 1;
-    "~^/(uz|ru|en)/(about|services|conditions|doctors|prices|articles|videos|branches|qoqon|fargona|results|technologies|daavlin-foto-kabinalari|dermoscan|science|obrazovaniya|malaka-oshirish|tele-dermatology|skin-pathology-center|brend|terms|privacy|fikr|promo|clinic-equipment|admin)(/|$)" 1;
+    "~^/(uz|ru|en)/admin(/|$)" 1;
+    "~^/(uz|ru|en)/fikr/?$" 1;
 }
 
-# Detail pages the build did not prerender (an article/doctor/video added in the admin panel
-# since the last nightly build, a scheduled article before its day, an old alias, or a typo)
-# still get the SPA shell so visitors see the page, but crawlers are told not to index that
-# copy — the nightly build prerenders real items. Without this they were soft-404s.
-# Keyed on $request_uri: add_header is evaluated after `rewrite ^ /index.html`, when $uri is
-# already "/index.html".
+# The pages above are never indexed. Keyed on $request_uri: add_header is evaluated after
+# `rewrite ^ /index.html`, when $uri is already "/index.html".
 map $request_uri $radeski_spa_robots {
-    default "";
-    "~^/(uz|ru|en)/(articles|doctors|videos)/[^/?]+/?(\\?|$)" "noindex, follow";
+    default "noindex, follow";
+    "~^/((uz|ru|en)/)?admin(/|\\?|$)" "noindex, nofollow";
 }
 
 # Bare domain: server-side redirect to a language home page (crawlers send no
