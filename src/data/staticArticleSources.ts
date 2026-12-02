@@ -92,6 +92,16 @@ import { MOLE_REMOVAL_ARTICLE } from './articles/moleRemovalArticle';
 import { CHILD_SCALP_RINGWORM_ARTICLE } from './articles/childScalpRingwormArticle';
 import { SUBUNGUAL_WART_ARTICLE } from './articles/subungualWartArticle';
 import { GREY_HAIR_ARTICLE } from './articles/greyHairArticle';
+import { FROSTBITE_ARTICLE } from './articles/frostbiteArticle';
+import { CONTACT_DERMATITIS_ARTICLE } from './articles/contactDermatitisArticle';
+import { DIAPER_DERMATITIS_ARTICLE } from './articles/diaperDermatitisArticle';
+import { TELOGEN_EFFLUVIUM_ARTICLE } from './articles/telogenEffluviumArticle';
+import { XANTHELASMA_ARTICLE } from './articles/xanthelasmaArticle';
+import { WINTER_SUNSCREEN_ARTICLE } from './articles/winterSunscreenArticle';
+import { HEAD_LICE_ARTICLE } from './articles/headLiceArticle';
+import { RAZOR_BUMPS_ARTICLE } from './articles/razorBumpsArticle';
+import { INTERTRIGO_ARTICLE } from './articles/intertrigoArticle';
+import { FOOT_ODOR_ARTICLE } from './articles/footOdorArticle';
 import { LASER_SCAR_RESURFACING_ARTICLE } from './articles/laserScarResurfacingArticle';
 import { ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE } from './articles/acneDermatologistVsCosmetologistArticle';
 import { ROSACEA_RADESKI_ARTICLE } from './articles/rosaceaRadeskiArticle';
@@ -183,6 +193,16 @@ export const STATIC_ARTICLE_SOURCES: Article[] = [
   CHILD_SCALP_RINGWORM_ARTICLE,
   SUBUNGUAL_WART_ARTICLE,
   GREY_HAIR_ARTICLE,
+  FROSTBITE_ARTICLE,
+  CONTACT_DERMATITIS_ARTICLE,
+  DIAPER_DERMATITIS_ARTICLE,
+  TELOGEN_EFFLUVIUM_ARTICLE,
+  XANTHELASMA_ARTICLE,
+  WINTER_SUNSCREEN_ARTICLE,
+  HEAD_LICE_ARTICLE,
+  RAZOR_BUMPS_ARTICLE,
+  INTERTRIGO_ARTICLE,
+  FOOT_ODOR_ARTICLE,
   NEW_YEAR_SKIN_PLAN_ARTICLE,
   DARK_CIRCLES_ARTICLE,
   BRITTLE_NAILS_ARTICLE,

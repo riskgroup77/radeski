@@ -92,6 +92,16 @@ import { MOLE_REMOVAL_ARTICLE_CATALOG } from './articles/moleRemovalArticle';
 import { CHILD_SCALP_RINGWORM_ARTICLE_CATALOG } from './articles/childScalpRingwormArticle';
 import { SUBUNGUAL_WART_ARTICLE_CATALOG } from './articles/subungualWartArticle';
 import { GREY_HAIR_ARTICLE_CATALOG } from './articles/greyHairArticle';
+import { FROSTBITE_ARTICLE_CATALOG } from './articles/frostbiteArticle';
+import { CONTACT_DERMATITIS_ARTICLE_CATALOG } from './articles/contactDermatitisArticle';
+import { DIAPER_DERMATITIS_ARTICLE_CATALOG } from './articles/diaperDermatitisArticle';
+import { TELOGEN_EFFLUVIUM_ARTICLE_CATALOG } from './articles/telogenEffluviumArticle';
+import { XANTHELASMA_ARTICLE_CATALOG } from './articles/xanthelasmaArticle';
+import { WINTER_SUNSCREEN_ARTICLE_CATALOG } from './articles/winterSunscreenArticle';
+import { HEAD_LICE_ARTICLE_CATALOG } from './articles/headLiceArticle';
+import { RAZOR_BUMPS_ARTICLE_CATALOG } from './articles/razorBumpsArticle';
+import { INTERTRIGO_ARTICLE_CATALOG } from './articles/intertrigoArticle';
+import { FOOT_ODOR_ARTICLE_CATALOG } from './articles/footOdorArticle';
 import { LASER_SCAR_RESURFACING_ARTICLE_CATALOG } from './articles/laserScarResurfacingArticle';
 import { ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE_CATALOG } from './articles/acneDermatologistVsCosmetologistArticle';
 import { ROSACEA_RADESKI_ARTICLE_CATALOG } from './articles/rosaceaRadeskiArticle';
@@ -236,6 +246,16 @@ export const ARTICLE_RICH_CATALOG: Record<string, LocalizedArticleCatalog> = {
   'child-scalp-ringworm': CHILD_SCALP_RINGWORM_ARTICLE_CATALOG,
   'subungual-wart': SUBUNGUAL_WART_ARTICLE_CATALOG,
   'grey-hair': GREY_HAIR_ARTICLE_CATALOG,
+  'frostbite': FROSTBITE_ARTICLE_CATALOG,
+  'contact-dermatitis': CONTACT_DERMATITIS_ARTICLE_CATALOG,
+  'diaper-dermatitis': DIAPER_DERMATITIS_ARTICLE_CATALOG,
+  'telogen-effluvium': TELOGEN_EFFLUVIUM_ARTICLE_CATALOG,
+  'xanthelasma': XANTHELASMA_ARTICLE_CATALOG,
+  'winter-sunscreen': WINTER_SUNSCREEN_ARTICLE_CATALOG,
+  'head-lice': HEAD_LICE_ARTICLE_CATALOG,
+  'razor-bumps': RAZOR_BUMPS_ARTICLE_CATALOG,
+  'intertrigo': INTERTRIGO_ARTICLE_CATALOG,
+  'foot-odor': FOOT_ODOR_ARTICLE_CATALOG,
   'laser-scar-resurfacing': LASER_SCAR_RESURFACING_ARTICLE_CATALOG,
   'acne-dermatologist-vs-cosmetologist': ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE_CATALOG,
   'rosacea-radeski': ROSACEA_RADESKI_ARTICLE_CATALOG,

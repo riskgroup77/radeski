@@ -121,6 +121,56 @@ export const ARTICLE_SEO_TITLES: Partial<Record<string, Partial<Record<Locale, s
     ru: 'Ранняя седина: причины и какие анализы сдать',
     en: 'Premature Grey Hair: Causes and Tests',
   },
+  'art-sovuq-urishi': {
+    uz: 'Sovuq urishi va pernioz: birinchi yordam',
+    ru: 'Отморожение и ознобление: первая помощь',
+    en: 'Frostbite and Chilblains: First Aid',
+  },
+  'art-kontakt-dermatit': {
+    uz: 'Kontakt dermatit: nikel va kremlarga allergiya',
+    ru: 'Контактный дерматит: аллергия на никель и кремы',
+    en: 'Contact Dermatitis: Nickel and Cream Allergy',
+  },
+  'art-taglik-dermatiti': {
+    uz: 'Chaqaloqlarda taglik dermatiti: parvarish',
+    ru: 'Пелёночный дерматит у малышей: уход и лечение',
+    en: 'Diaper Dermatitis in Babies: Care and Treatment',
+  },
+  'art-telogen-effluviy': {
+    uz: 'Kasallik va tug‘ruqdan keyin soch to‘kilishi',
+    ru: 'Выпадение волос после болезни и родов',
+    en: 'Hair Shedding After Illness or Childbirth',
+  },
+  'art-ksantelazma': {
+    uz: 'Ksantelazma: qovoqdagi sariq dog‘larni olib tashlash',
+    ru: 'Ксантелазма: удаление жёлтых бляшек на веках',
+    en: 'Xanthelasma: Removing Yellow Eyelid Patches',
+  },
+  'art-qishda-quyoshdan-himoya': {
+    uz: 'Qishda quyosh kremi kerakmi? SPF tanlash',
+    ru: 'Нужен ли SPF зимой? Как выбрать и наносить',
+    en: 'Do You Need Sunscreen in Winter?',
+  },
+  'art-bosh-biti': {
+    uz: 'Bolalarda bosh biti: belgilari va davolash',
+    ru: 'Вши у ребёнка: признаки и лечение',
+    en: 'Head Lice in Children: Signs and Treatment',
+  },
+  'art-soqoldan-keyingi-toshma': {
+    uz: 'Soqoldan keyingi toshma va ichga o‘sgan tuklar',
+    ru: 'Раздражение после бритья и вросшие волосы',
+    en: 'Shaving Rash and Ingrown Hairs',
+  },
+  'art-teri-burmalari-bichilish': {
+    uz: 'Teri burmalaridagi bichilish: intertrigo',
+    ru: 'Опрелость в складках кожи: интертриго',
+    en: 'Intertrigo: Rash in Skin Folds',
+  },
+  'art-oyoq-terlashi-hidi': {
+    uz: 'Oyoq terlashi va hidi: sabablari va davolash',
+    ru: 'Потливость и запах ног: причины и лечение',
+    en: 'Sweaty, Smelly Feet: Causes and Treatment',
+  },
   'art-akne-dermatolog-kosmetolog': {
     uz: "Akne: dermatologga yoki kosmetologga borish kerak?",
   },

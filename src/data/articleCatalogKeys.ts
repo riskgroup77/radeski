@@ -335,6 +335,16 @@ export const ARTICLE_CATALOG_KEYWORDS: Record<string, string[]> = {
   'child-scalp-ringworm': ['art-bolalarda-bosh-temiratkisi', 'bolalarda-bosh-temiratkisi'],
   'subungual-wart': ['art-tirnoq-osti-sogal', 'tirnoq-osti-sogal'],
   'grey-hair': ['art-sochning-erta-oqarishi', 'sochning-erta-oqarishi'],
+  'frostbite': ['art-sovuq-urishi', 'sovuq-urishi'],
+  'contact-dermatitis': ['art-kontakt-dermatit', 'kontakt-dermatit'],
+  'diaper-dermatitis': ['art-taglik-dermatiti', 'taglik-dermatiti'],
+  'telogen-effluvium': ['art-telogen-effluviy', 'telogen-effluviy'],
+  'xanthelasma': ['art-ksantelazma', 'ksantelazma'],
+  'winter-sunscreen': ['art-qishda-quyoshdan-himoya', 'qishda-quyoshdan-himoya'],
+  'head-lice': ['art-bosh-biti', 'bosh-biti'],
+  'razor-bumps': ['art-soqoldan-keyingi-toshma', 'soqoldan-keyingi-toshma'],
+  'intertrigo': ['art-teri-burmalari-bichilish', 'teri-burmalari-bichilish'],
+  'foot-odor': ['art-oyoq-terlashi-hidi', 'oyoq-terlashi-hidi'],
   'nail-fungus': ['art-tirnoq-zamburugi', 'tirnoq-zamburugi', 'грибок ногтей (онихомикоз)', 'nail fungus (onychomycosis)'],
   // Matched by its own ids, which are longer than the 'adult-acne' phrases in its title.
   'seborrheic-dermatitis': [

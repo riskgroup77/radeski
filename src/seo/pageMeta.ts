@@ -655,6 +655,206 @@ export const ARTICLE_SEO_OVERRIDES: Partial<
         'premature grey hair, early greying, grey hair causes, B12 deficiency, trichologist Fergana, Radeski Skin Clinic',
     },
   },
+  'art-sovuq-urishi': {
+    uz: {
+      title: 'Sovuq urishi va pernioz: birinchi yordam',
+      desc: "Sovuq urishi va pernioz: darajalari, iliq suv bilan to'g'ri birinchi yordam, nega qor bilan ishqalash mumkin emas va qachon shifokorga borish.",
+      keywords:
+        "sovuq urishi, muzlash, pernioz, barmoqlar qizarishi, qishda teri, birinchi yordam, dermatolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Отморожение и ознобление: первая помощь',
+      desc: 'Отморожение и ознобление: степени, правильная первая помощь тёплой водой, почему нельзя растирать снегом и когда срочно к врачу.',
+      keywords:
+        'отморожение, ознобление, пернио, краснеют пальцы зимой, первая помощь при отморожении, дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Frostbite and Chilblains: First Aid',
+      desc: 'Frostbite and chilblains: degrees, safe first aid with warm water, why not to rub with snow and when to see a doctor urgently.',
+      keywords:
+        'frostbite, chilblains, pernio, red itchy fingers winter, frostbite first aid, dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-kontakt-dermatit': {
+    uz: {
+      title: 'Kontakt dermatit: nikel va kremlarga allergiya',
+      desc: "Kontakt dermatit: nikel, soch bo'yog'i, qora xina va kremlarga allergiya. Sababni qanday topish, patch-test va davolash — Farg'ona, Qo'qon.",
+      keywords:
+        "kontakt dermatit, teri allergiyasi, nikel allergiyasi, soch bo'yog'i allergiyasi, qora xina, dermatolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Контактный дерматит: аллергия на никель и кремы',
+      desc: 'Контактный дерматит: аллергия на никель, краску для волос, чёрную хну и кремы. Как найти причину, патч-тест и лечение — Фергана, Коканд.',
+      keywords:
+        'контактный дерматит, аллергия на никель, аллергия на краску для волос, чёрная хна, патч-тест, дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Contact Dermatitis: Nickel and Cream Allergy',
+      desc: 'Contact dermatitis: allergy to nickel, hair dye, black henna and creams. How the cause is found, patch testing and treatment.',
+      keywords:
+        'contact dermatitis, nickel allergy, hair dye allergy, black henna, patch test, dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-taglik-dermatiti': {
+    uz: {
+      title: 'Chaqaloqlarda taglik dermatiti: parvarish',
+      desc: "Chaqaloqlarda taglik dermatiti: uyda to'g'ri parvarish, rux kremi, nega talk mumkin emas, zamburug'ni qanday farqlash va qachon shifokorga.",
+      keywords:
+        "taglik dermatiti, chaqaloqda bichilish, chaqaloq terisi, kandida, bolalar dermatologi Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Пелёночный дерматит у малышей: уход и лечение',
+      desc: 'Пелёночный дерматит у малышей: правильный уход дома, цинковый крем, почему нельзя тальк, как отличить грибок и когда к врачу.',
+      keywords:
+        'пелёночный дерматит, опрелости у младенца, кожа новорождённого, кандида, детский дерматолог Фергана, Коканд, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Diaper Dermatitis in Babies: Care and Treatment',
+      desc: 'Diaper dermatitis in babies: good home care, zinc cream, why not talc, how to spot yeast and when to see a paediatric dermatologist.',
+      keywords:
+        'diaper dermatitis, nappy rash, baby skin, candida, paediatric dermatologist Fergana, Kokand, Radeski Skin Clinic',
+    },
+  },
+  'art-telogen-effluviy': {
+    uz: {
+      title: 'Kasallik va tug‘ruqdan keyin soch to‘kilishi',
+      desc: "Gripp, isitma, tug'ruq yoki stressdan 2–4 oy keyin soch to'kilishi: telogen effluviy, qachon o'tadi va qaysi tahlillar kerak.",
+      keywords:
+        "telogen effluviy, soch to'kilishi, tug'ruqdan keyin soch to'kilishi, koviddan keyin soch, trixolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Выпадение волос после болезни и родов',
+      desc: 'Выпадение волос через 2–4 месяца после гриппа, температуры, родов или стресса: телогеновая алопеция, когда пройдёт и какие анализы нужны.',
+      keywords:
+        'телогеновое выпадение, выпадение волос после родов, выпадение волос после ковида, трихолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Hair Shedding After Illness or Childbirth',
+      desc: 'Hair shedding 2–4 months after flu, fever, childbirth or stress: telogen effluvium, when it settles and which tests to have.',
+      keywords:
+        'telogen effluvium, postpartum hair loss, hair loss after COVID, hair shedding, trichologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-ksantelazma': {
+    uz: {
+      title: 'Ksantelazma: qovoqdagi sariq dog‘larni olib tashlash',
+      desc: "Ksantelazma — qovoqdagi sariq dog'lar: xolesterin tahlili, CO2 lazer, radioto'lqin va jarrohlik bilan olib tashlash, qaytish ehtimoli.",
+      keywords:
+        "ksantelazma, qovoqdagi sariq dog', xolesterin, ksantelazmani olib tashlash, CO2 lazer, dermatoxirurg, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Ксантелазма: удаление жёлтых бляшек на веках',
+      desc: 'Ксантелазма — жёлтые бляшки на веках: анализ на холестерин, удаление CO2-лазером, радиоволной и хирургически, риск рецидива.',
+      keywords:
+        'ксантелазма, жёлтые бляшки на веках, удаление ксантелазмы, холестерин, CO2-лазер, дерматохирург, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Xanthelasma: Removing Yellow Eyelid Patches',
+      desc: 'Xanthelasma, yellow eyelid patches: cholesterol testing, removal by CO2 laser, radiowave or surgery, and the chance of recurrence.',
+      keywords:
+        'xanthelasma, yellow eyelid patches, xanthelasma removal, cholesterol, CO2 laser, dermatosurgeon, Radeski Skin Clinic',
+    },
+  },
+  'art-qishda-quyoshdan-himoya': {
+    uz: {
+      title: 'Qishda quyosh kremi kerakmi? SPF tanlash',
+      desc: "Qishda quyosh kremi kerakmi: UVA bulut va oynadan o'tadi. Melazma, piling va lazerdan keyin SPF tanlash va to'g'ri surtish.",
+      keywords:
+        "qishda quyosh kremi, SPF, quyoshdan himoya, pigment dog'lari, melazma, kosmetolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Нужен ли SPF зимой? Как выбрать и наносить',
+      desc: 'Нужен ли солнцезащитный крем зимой: UVA проходит через облака и стекло. Выбор SPF при мелазме, после пилинга и лазера, как наносить.',
+      keywords:
+        'солнцезащитный крем зимой, SPF зимой, защита от солнца, пигментные пятна, мелазма, косметолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Do You Need Sunscreen in Winter?',
+      desc: 'Do you need sunscreen in winter? UVA passes through clouds and glass. Choosing SPF with melasma or after peels and laser, and applying it.',
+      keywords:
+        'winter sunscreen, SPF in winter, sun protection, pigment spots, melasma, cosmetologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-bosh-biti': {
+    uz: {
+      title: 'Bolalarda bosh biti: belgilari va davolash',
+      desc: "Bolalarda bosh biti: qanday yuqadi, sirka va qazg'oq farqi, dorixona vositasi, 7–10 kundan keyin qayta ishlov va xavfli xalq usullari.",
+      keywords:
+        "bosh biti, pedikulyoz, bolalarda bit, sirka, bitga qarshi vosita, bolalar dermatologi Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Вши у ребёнка: признаки и лечение',
+      desc: 'Вши у ребёнка: как передаются, гниды и перхоть, аптечное средство, повторная обработка через 7–10 дней и опасные народные методы.',
+      keywords:
+        'вши у ребёнка, педикулёз, гниды, средство от вшей, как вывести вшей, детский дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Head Lice in Children: Signs and Treatment',
+      desc: 'Head lice in children: how they spread, nits vs dandruff, pharmacy treatment, repeating it after 7–10 days and dangerous home remedies.',
+      keywords:
+        'head lice, pediculosis, nits, lice treatment children, paediatric dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-soqoldan-keyingi-toshma': {
+    uz: {
+      title: 'Soqoldan keyingi toshma va ichga o‘sgan tuklar',
+      desc: "Soqoldan keyingi toshma va ichga o'sgan tuklar: ustara kuyishi va follikulit farqi, to'g'ri soqol olish va lazer epilyatsiya.",
+      keywords:
+        "ichga o'sgan tuk, soqoldan keyin toshma, psevdofollikulit, bo'yindagi toshma, lazer epilyatsiya Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Раздражение после бритья и вросшие волосы',
+      desc: 'Раздражение после бритья и вросшие волосы: чем отличается от фолликулита, как правильно бриться и когда помогает лазерная эпиляция.',
+      keywords:
+        'вросшие волосы, раздражение после бритья, псевдофолликулит, сыпь на шее после бритья, лазерная эпиляция Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Shaving Rash and Ingrown Hairs',
+      desc: 'Shaving rash and ingrown hairs: how they differ from folliculitis, a shaving routine that helps and when laser hair removal is the answer.',
+      keywords:
+        'ingrown hairs, razor bumps, shaving rash, pseudofolliculitis, laser hair removal Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-teri-burmalari-bichilish': {
+    uz: {
+      title: 'Teri burmalaridagi bichilish: intertrigo',
+      desc: "Teri burmalaridagi bichilish: ko'krak osti, chov va barmoqlar orasi. Zamburug' va bakteriyani farqlash, parvarish va qachon shifokorga.",
+      keywords:
+        "intertrigo, bichilish, ko'krak ostida qizarish, chovda qizarish, kandida, dermatolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Опрелость в складках кожи: интертриго',
+      desc: 'Опрелость в складках кожи: под грудью, в паху, между пальцами. Как отличить грибок и бактерии, уход и когда идти к врачу.',
+      keywords:
+        'интертриго, опрелость у взрослых, покраснение под грудью, опрелость в паху, кандидоз кожи, дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Intertrigo: Rash in Skin Folds',
+      desc: 'Intertrigo in skin folds: under the breasts, in the groin and between toes. Telling yeast from bacteria, daily care and when to see a doctor.',
+      keywords:
+        'intertrigo, fold rash, redness under breasts, groin rash, skin candida, dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-oyoq-terlashi-hidi': {
+    uz: {
+      title: 'Oyoq terlashi va hidi: sabablari va davolash',
+      desc: "Oyoq terlashi va hidi: sabablari, chuqurchali keratoliz va zamburug', kundalik parvarish, Daavlin Aquex ionoforez va botulinoterapiya.",
+      keywords:
+        "oyoq terlashi, oyoq hidi, giperhidroz, ionoforez, Daavlin Aquex, podolog Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Потливость и запах ног: причины и лечение',
+      desc: 'Потливость и запах ног: причины, ямчатый кератолиз и грибок, ежедневный уход, ионофорез Daavlin Aquex и ботулинотерапия.',
+      keywords:
+        'потливость ног, запах ног, гипергидроз стоп, ионофорез, Daavlin Aquex, подолог Фергана, Коканд, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Sweaty, Smelly Feet: Causes and Treatment',
+      desc: 'Sweaty, smelly feet: causes, pitted keratolysis and fungus, a daily routine, Daavlin Aquex iontophoresis and botulinum toxin.',
+      keywords:
+        'sweaty feet, foot odour, plantar hyperhidrosis, iontophoresis, Daavlin Aquex, podiatrist Fergana, Radeski Skin Clinic',
+    },
+  },
   'art-qadoq-va-kesak': {
     uz: {
       title: "Qadoq va kesaklar: olib tashlash — Farg'ona, Qo'qon",
