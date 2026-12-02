@@ -73,6 +73,30 @@ function snapshotUploads() {
   return [...uploads].map((src) => ({ src, input: `${MEDIA_ORIGIN}${src}`, key: `u/${src.slice('/uploads/'.length)}` }));
 }
 
+/**
+ * Downloads a CMS upload. The API rate-limits bursts (429) and drops a connection now and then,
+ * which used to fail an image for the whole night; those are retried with a growing pause.
+ * A 404 (file deleted in the admin panel, still referenced) is final.
+ */
+async function download(url, target) {
+  let lastError;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 1500 * 2 ** attempt));
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (response.ok) {
+        writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+        return;
+      }
+      lastError = new Error(`HTTP ${response.status}`);
+      if (response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      lastError = new Error(`download: ${error instanceof Error ? error.cause?.code || error.message : error}`);
+    }
+  }
+  throw lastError;
+}
+
 async function imageWidth(input) {
   const { stdout } = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', input], {
     timeout: 60_000,
@@ -143,10 +167,8 @@ async function main() {
     try {
       // Download a CMS upload once instead of once per width.
       if (/^https?:/.test(source.input)) {
-        const response = await fetch(source.input);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         localCopy = path.join(tempDir, path.basename(source.src));
-        writeFileSync(localCopy, Buffer.from(await response.arrayBuffer()));
+        await download(source.input, localCopy);
       }
       const input = localCopy ?? source.input;
       const sourceWidth = await imageWidth(input);
@@ -161,7 +183,11 @@ async function main() {
       }
       index[source.src] = widths;
     } catch (error) {
-      failed.push(`${source.src}: ${error instanceof Error ? error.message.split('\n')[0] : error}`);
+      // ffmpeg puts the useful line in stderr; the message only says "Command failed: ffmpeg …".
+      const stderr = error && typeof error === 'object' && 'stderr' in error ? String(error.stderr).trim().split('\n').pop() : '';
+      failed.push(`${source.src}: ${stderr || (error instanceof Error ? error.message.split('\n')[0] : error)}`);
+      // Keep the variants an earlier build made rather than dropping the image from the index.
+      if (known?.length && known.every((w) => ready(targetFor(w)))) index[source.src] = known;
     } finally {
       if (localCopy) rmSync(localCopy, { force: true });
     }
@@ -170,7 +196,7 @@ async function main() {
 
   writeFileSync(indexFile, `${JSON.stringify(index)}\n`);
   console.log(`[img-variants] ${Object.keys(index).length} images, ${converted} new files`);
-  if (failed.length) console.warn(`[img-variants] failed:\n  ${failed.slice(0, 20).join('\n  ')}`);
+  if (failed.length) console.warn(`[img-variants] failed (${failed.length}):\n  ${failed.slice(0, 20).join('\n  ')}`);
 }
 
 main().catch((error) => console.warn('[img-variants] skipped:', error));

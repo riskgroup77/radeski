@@ -21,6 +21,11 @@ CHECKS = [
     ),
     ("Tail of the last run", "tail -n 25 /var/log/radeski-nightly.log"),
     ("Errors in the log (last 10)", "grep -inE 'error|failed' /var/log/radeski-nightly.log | tail -n 10 || true"),
+    # The header line alone says nothing; the images and reasons are on the indented lines below it.
+    (
+        "Image variants that failed (last run)",
+        "grep -A 21 '\\[img-variants\\] failed' /var/log/radeski-nightly.log | tail -n 22 || true",
+    ),
     ("build-status.json", f"cat {APP_DIR}/dist/build-status.json 2>&1"),
     (
         "Live files",
