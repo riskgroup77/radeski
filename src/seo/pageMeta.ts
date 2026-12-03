@@ -2094,6 +2094,21 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
       desc: "Gistologik va morfologik tashxis, ilmiy-tadqiqot va teri patologiyasi bo'yicha standartlar. Radeski — Farg'ona | Qo'qon.",
       keywords: "teri patologiyasi, gistologiya, morfologik tashxis, milliy markaz, Radeski, Farg'ona",
     },
+    'journal': {
+      title: "Journal of Dermatooncopathology — ilmiy jurnal",
+      desc: "Journal of Dermatooncopathology — dermatologiya, teri o'smalari va teri patologiyasi bo'yicha ilmiy jurnal. Radeski Skin Clinic, Farg'ona | Qo'qon.",
+      keywords: "dermatoonkopatologiya, ilmiy jurnal, teri o'smalari, teri patologiyasi, Radeski",
+    },
+    'fergana-life-style': {
+      title: "Fergana Life Style loyihasi | Radeski",
+      desc: "Fergana Life Style — Radeski Skin Clinic loyihasi. Sahifa tayyorlanmoqda: tez orada bu yerda ma'lumotlar va yangiliklar joylanadi. Farg'ona | Qo'qon.",
+      keywords: "Fergana Life Style, Radeski, Farg'ona",
+    },
+    'konferensiya': {
+      title: "Konferensiya | Radeski Skin Clinic",
+      desc: "Dermatologiya bo'yicha konferensiyalar, ilmiy anjumanlar va tadbirlar. Tez orada dastur, sanalar va ro'yxatdan o'tish ma'lumotlari joylanadi.",
+      keywords: "dermatologiya konferensiyasi, ilmiy anjuman, tadbirlar, Radeski, Farg'ona",
+    },
     brend: {
       title: "Radeski klinik brendi | Missiya, falsafa, ekotizim",
       desc: "Radeski Skin Clinic brendi: professional tibbiyot, texnologiya, ilm-fan va ochiqlik. Dermatologiya ekotizimi Farg'ona va Qo'qonda.",
@@ -2210,6 +2225,21 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
       desc: "Гистологическая и морфологическая диагностика, научные исследования и стандарты в патологии кожи. Radeski — Фергана | Коканд.",
       keywords: "патология кожи, гистология, морфологическая диагностика, национальный центр, Radeski, Фергана",
     },
+    'journal': {
+      title: "Journal of Dermatooncopathology — научный журнал",
+      desc: "Journal of Dermatooncopathology — научный журнал по дерматологии, опухолям кожи и патологии кожи. Radeski Skin Clinic, Фергана | Коканд.",
+      keywords: "дерматоонкопатология, научный журнал, опухоли кожи, патология кожи, Radeski",
+    },
+    'fergana-life-style': {
+      title: "Проект Fergana Life Style | Radeski",
+      desc: "Fergana Life Style — проект Radeski Skin Clinic. Страница готовится: скоро здесь появятся информация и новости. Фергана | Коканд.",
+      keywords: "Fergana Life Style, Radeski, Фергана",
+    },
+    'konferensiya': {
+      title: "Конференция | Radeski Skin Clinic",
+      desc: "Конференции, научные мероприятия и события в дерматологии. Скоро здесь появятся программа, даты и информация о регистрации.",
+      keywords: "конференция по дерматологии, научные мероприятия, Radeski, Фергана",
+    },
     brend: {
       title: "Бренд Radeski Skin Clinic | Миссия, философия, экосистема",
       desc: "Бренд Radeski Skin Clinic: профессиональная медицина, технологии, наука и доступность. Дерматологическая экосистема в Фергане и Коканде.",
@@ -2325,6 +2355,21 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
       title: "National Center of Skin Pathology | Radeski Skin Clinic",
       desc: "Histologic and morphologic diagnosis, research, and standards in skin pathology. Radeski — Fergana | Kokand.",
       keywords: "skin pathology, histology, morphologic diagnosis, national center, Radeski, Fergana",
+    },
+    'journal': {
+      title: "Journal of Dermatooncopathology | Radeski",
+      desc: "Journal of Dermatooncopathology — a scientific journal on dermatology, skin tumors and skin pathology. Radeski Skin Clinic, Fergana | Kokand.",
+      keywords: "dermatooncopathology, scientific journal, skin tumors, skin pathology, Radeski",
+    },
+    'fergana-life-style': {
+      title: "Fergana Life Style | Radeski Skin Clinic",
+      desc: "Fergana Life Style is a Radeski Skin Clinic project. This page is being prepared: information and news will be published here soon.",
+      keywords: "Fergana Life Style, Radeski, Fergana",
+    },
+    'konferensiya': {
+      title: "Conference | Radeski Skin Clinic",
+      desc: "Dermatology conferences, scientific meetings and events. The program, dates and registration details will be published here soon.",
+      keywords: "dermatology conference, scientific meetings, events, Radeski, Fergana",
     },
     brend: {
       title: "Radeski Skin Clinic brand: mission & philosophy",

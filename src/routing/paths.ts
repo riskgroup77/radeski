@@ -23,6 +23,9 @@ export type PageId =
   | 'malaka-oshirish'
   | 'tele-dermatology'
   | 'skin-pathology-center'
+  | 'journal'
+  | 'fergana-life-style'
+  | 'konferensiya'
   | 'brend'
   | 'terms'
   | 'privacy'
@@ -244,6 +247,9 @@ export function getPageFromPathname(pathname: string): PageId {
     pageSegment === 'malaka-oshirish' ||
     pageSegment === 'tele-dermatology' ||
     pageSegment === 'skin-pathology-center' ||
+    pageSegment === 'journal' ||
+    pageSegment === 'fergana-life-style' ||
+    pageSegment === 'konferensiya' ||
     pageSegment === 'brend' ||
     pageSegment === 'terms' ||
     pageSegment === 'privacy' ||

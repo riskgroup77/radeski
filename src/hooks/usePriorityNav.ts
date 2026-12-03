@@ -12,7 +12,7 @@ const DESKTOP_QUERY = '(min-width: 1024px)';
  * trigger (plus the More trigger, marked with `data-nav-more`) with the real styles, so
  * the result follows font loading, locale changes and any viewport width.
  */
-export function usePriorityNav(itemCount: number) {
+export function usePriorityNav(itemCount: number, moreAlwaysShown = false) {
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(itemCount);
@@ -42,7 +42,9 @@ export function usePriorityNav(itemCount: number) {
       const gap = parseFloat(getComputedStyle(measure).columnGap) || 0;
       const moreWidth = moreNode?.getBoundingClientRect().width ?? 0;
 
-      if (rightEdges[rightEdges.length - 1] <= available) {
+      // When the More menu is always there (it holds items that never go in the bar), every
+      // item has to leave room for it; otherwise it only appears once something overflows.
+      if (!moreAlwaysShown && rightEdges[rightEdges.length - 1] <= available) {
         setVisibleCount(itemNodes.length);
         return;
       }
@@ -64,7 +66,7 @@ export function usePriorityNav(itemCount: number) {
       observer.disconnect();
       desktop.removeEventListener('change', compute);
     };
-  }, [itemCount]);
+  }, [itemCount, moreAlwaysShown]);
 
   return { containerRef, measureRef, visibleCount };
 }

@@ -100,7 +100,13 @@ function contentHash(html) {
 const SSR_ENABLED = process.env.RADESKI_SSR !== '0';
 
 /** Menu pages that are noindex until they get content (see isPlaceholderSection). */
-const OUT_OF_SITEMAP_PAGES = ['tele-dermatology', 'skin-pathology-center'];
+const OUT_OF_SITEMAP_PAGES = [
+  'tele-dermatology',
+  'skin-pathology-center',
+  'journal',
+  'fergana-life-style',
+  'konferensiya',
+];
 
 async function main() {
   const { createPrerenderer, loadPrerenderContent } = await import(pathToFileURL(ssrEntry).href);

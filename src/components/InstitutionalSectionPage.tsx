@@ -24,14 +24,27 @@ export default function InstitutionalSectionPage({
 }: InstitutionalSectionPageProps) {
   const d = DICTIONARY[locale];
   const section = getInstitutionalNavSection(sectionId);
-  const comingSoonTitle =
-    locale === 'uz'
+  // With a topic list the page says each topic gets its own page; without one it is an empty
+  // placeholder and only says that the information will be published here soon.
+  const hasTopics = section.topics.length > 0;
+  const comingSoonTitle = !hasTopics
+    ? locale === 'uz'
+      ? "Ma'lumotlar tez orada joylanadi"
+      : locale === 'ru'
+        ? 'Информация скоро появится'
+        : 'Information coming soon'
+    : locale === 'uz'
       ? "Bo'lim to'ldirilmoqda"
       : locale === 'ru'
         ? 'Раздел наполняется'
         : 'Section in progress';
-  const comingSoonDesc =
-    locale === 'uz'
+  const comingSoonDesc = !hasTopics
+    ? locale === 'uz'
+      ? "Bu sahifa hozir tayyorlanmoqda. Tez orada bu yerda batafsil ma'lumotlar, materiallar va yangiliklar joylanadi."
+      : locale === 'ru'
+        ? 'Страница сейчас готовится. Скоро здесь появятся подробная информация, материалы и новости.'
+        : 'This page is being prepared. Detailed information, materials and news will be published here soon.'
+    : locale === 'uz'
       ? "Rektor topshirig'i bo'yicha ushbu yo'nalishlar alohida tayyorlanadi. Quyida mavzular ro'yxati — tez orada har biri uchun alohida sahifa ochiladi."
       : locale === 'ru'
         ? 'По поручению ректора темы этого раздела готовятся отдельно. Ниже — список направлений; для каждого скоро откроется отдельная страница.'

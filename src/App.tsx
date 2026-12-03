@@ -118,6 +118,9 @@ const EducationProgramPage = lazyPage(() => import('./components/EducationProgra
 const MalakaOshirishPage = lazyPage(() => import('./components/MalakaOshirishPage'));
 const TeleDermatologyPage = lazyPage(() => import('./components/TeleDermatologyPage'));
 const SkinPathologyCenterPage = lazyPage(() => import('./components/SkinPathologyCenterPage'));
+const JournalPage = lazyPage(() => import('./components/JournalPage'));
+const FerganaLifeStylePage = lazyPage(() => import('./components/FerganaLifeStylePage'));
+const ConferencePage = lazyPage(() => import('./components/ConferencePage'));
 const BrandPage = lazyPage(() => import('./components/BrandPage'));
 const ResultsPage = lazyPage(() => import('./components/ResultsPage'));
 const Prices = lazyPage(() => import('./components/Prices'));
@@ -1220,6 +1223,9 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
           {currentPage === 'malaka-oshirish' && <MalakaOshirishPage locale={locale} />}
           {currentPage === 'tele-dermatology' && <TeleDermatologyPage locale={locale} />}
           {currentPage === 'skin-pathology-center' && <SkinPathologyCenterPage locale={locale} />}
+          {currentPage === 'journal' && <JournalPage locale={locale} />}
+          {currentPage === 'fergana-life-style' && <FerganaLifeStylePage locale={locale} />}
+          {currentPage === 'konferensiya' && <ConferencePage locale={locale} />}
           {currentPage === 'brend' && <BrandPage locale={locale} />}
           {currentPage === 'not-found' && <NotFoundPage locale={locale} />}
 

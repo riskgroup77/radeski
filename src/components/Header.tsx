@@ -124,7 +124,13 @@ const INSTITUTIONAL_NAV_ORDER: InstitutionalNavId[] = [
   'malaka-oshirish',
   'science',
   'tele-dermatology',
+  'journal',
+  'fergana-life-style',
+  'konferensiya',
 ];
+
+/** Sections that always sit in the "More" menu on desktop, however wide the screen. */
+const MORE_MENU_ONLY = new Set<InstitutionalNavId>(['journal', 'fergana-life-style', 'konferensiya']);
 
 /** Page nav items whose desktop trigger opens a dropdown (and shows a chevron). */
 const DROPDOWN_PAGE_IDS = new Set<PageId>(['about', 'services', 'daavlin-foto-kabinalari', 'articles']);
@@ -664,7 +670,7 @@ export default function Header({
   const desktopNavEntries = useMemo<DesktopNavEntry[]>(
     () => [
       ...navItems.map((item) => ({ key: item.id, kind: 'page' as const, item })),
-      ...INSTITUTIONAL_NAV_ORDER.map((sectionId) => ({
+      ...INSTITUTIONAL_NAV_ORDER.filter((sectionId) => !MORE_MENU_ONLY.has(sectionId)).map((sectionId) => ({
         key: sectionId,
         kind: 'institutional' as const,
         sectionId,
@@ -673,9 +679,16 @@ export default function Header({
     [navItems],
   );
 
-  const priorityNav = usePriorityNav(desktopNavEntries.length);
+  const priorityNav = usePriorityNav(desktopNavEntries.length, MORE_MENU_ONLY.size > 0);
   const visibleDesktopEntries = desktopNavEntries.slice(0, priorityNav.visibleCount);
-  const overflowDesktopEntries = desktopNavEntries.slice(priorityNav.visibleCount);
+  const overflowDesktopEntries = [
+    ...desktopNavEntries.slice(priorityNav.visibleCount),
+    ...INSTITUTIONAL_NAV_ORDER.filter((sectionId) => MORE_MENU_ONLY.has(sectionId)).map((sectionId) => ({
+      key: sectionId,
+      kind: 'institutional' as const,
+      sectionId,
+    })),
+  ];
 
   const getLanguageLabel = (l: Locale) => {
     switch (l) {

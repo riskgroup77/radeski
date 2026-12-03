@@ -13,7 +13,10 @@ export type InstitutionalNavId =
   | 'malaka-oshirish'
   | 'science'
   | 'tele-dermatology'
-  | 'skin-pathology-center';
+  | 'skin-pathology-center'
+  | 'journal'
+  | 'fergana-life-style'
+  | 'konferensiya';
 
 export type InstitutionalNavTopic = {
   id: string;
@@ -259,6 +262,62 @@ export const INSTITUTIONAL_NAV_SECTIONS: InstitutionalNavSection[] = [
       'Gistologik va morfologik tashxis, ilmiy-tadqiqot va standartlar',
       'Гистологическая и морфологическая диагностика, исследования и стандарты',
       'Histologic and morphologic diagnosis, research, and standards',
+    ),
+    topics: [],
+  },
+  {
+    id: 'journal',
+    pageId: 'journal',
+    label: L(
+      'Dermatoonkopatologiya jurnali',
+      'Журнал дерматоонкопатологии',
+      'Journal of Dermatooncopathology',
+    ),
+    navShort: L(
+      'Journal of Dermatooncopathology',
+      'Journal of Dermatooncopathology',
+      'Journal of Dermatooncopathology',
+    ),
+    navSubtitle: L(
+      'Dermatoonkopatologiya ilmiy jurnali',
+      'Научный журнал по дерматоонкопатологии',
+      'Scientific journal',
+    ),
+    dropdownTitle: L(
+      'Journal of Dermatooncopathology',
+      'Journal of Dermatooncopathology',
+      'Journal of Dermatooncopathology',
+    ),
+    dropdownHint: L(
+      "Dermatologiya, teri o'smalari va teri patologiyasi bo'yicha ilmiy jurnal",
+      'Научный журнал по дерматологии, опухолям кожи и патологии кожи',
+      'A scientific journal on dermatology, skin tumors and skin pathology',
+    ),
+    topics: [],
+  },
+  {
+    id: 'fergana-life-style',
+    pageId: 'fergana-life-style',
+    label: L('Fergana Life Style', 'Fergana Life Style', 'Fergana Life Style'),
+    navShort: L('Fergana Life Style', 'Fergana Life Style', 'Fergana Life Style'),
+    dropdownTitle: L('Fergana Life Style', 'Fergana Life Style', 'Fergana Life Style'),
+    dropdownHint: L(
+      "Radeski Skin Clinic'ning Fergana Life Style loyihasi",
+      'Проект Fergana Life Style от Radeski Skin Clinic',
+      'The Fergana Life Style project by Radeski Skin Clinic',
+    ),
+    topics: [],
+  },
+  {
+    id: 'konferensiya',
+    pageId: 'konferensiya',
+    label: L('Konferensiya', 'Конференция', 'Conference'),
+    navShort: L('Konferensiya', 'Конференция', 'Conference'),
+    dropdownTitle: L('Konferensiya', 'Конференция', 'Conference'),
+    dropdownHint: L(
+      "Dermatologiya bo'yicha konferensiyalar, ilmiy anjumanlar va tadbirlar",
+      'Конференции, научные мероприятия и события в дерматологии',
+      'Dermatology conferences, scientific meetings and events',
     ),
     topics: [],
   },

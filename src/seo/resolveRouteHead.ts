@@ -63,7 +63,7 @@ import {
 import { SERVICE_CATEGORY_SEO } from './serviceCategorySeo';
 import { getCategoryFaq } from '../data/serviceCategoryFaq';
 import { getEquipmentDetails } from '../data/equipment/equipmentDetails';
-import { getInstitutionalNavSection } from '../data/institutionalNavContent';
+import { getInstitutionalNavSection, type InstitutionalNavId } from '../data/institutionalNavContent';
 import { buildHreflangLinks, getCanonicalUrl, type HreflangLink, type RouteSeoContext } from './routeSeo';
 import {
   buildArticleSchema,
@@ -96,9 +96,17 @@ import {
  * Menu sections whose page is still a "being prepared" placeholder (no topics yet): kept out of
  * the index until they get content, so they do not count as thin pages. Fills in automatically.
  */
+const PLACEHOLDER_SECTION_PAGES = new Set<PageId>([
+  'tele-dermatology',
+  'skin-pathology-center',
+  'journal',
+  'fergana-life-style',
+  'konferensiya',
+]);
+
 function isPlaceholderSection(page: PageId): boolean {
-  if (page !== 'tele-dermatology' && page !== 'skin-pathology-center') return false;
-  return getInstitutionalNavSection(page).topics.length === 0;
+  if (!PLACEHOLDER_SECTION_PAGES.has(page)) return false;
+  return getInstitutionalNavSection(page as InstitutionalNavId).topics.length === 0;
 }
 
 /**
