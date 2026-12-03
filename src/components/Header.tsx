@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, Phone, MapPin, ChevronDown, ChevronRight, Clock } from 'lucide-react';
-import { Locale, ServiceCategory, type Article } from '../types';
+import { Locale, ServiceCategory, type Article, type Doctor } from '../types';
 import { DICTIONARY, SERVICE_CATEGORIES } from '../data';
 import {
   BRAND_NAV_OVERVIEW,
@@ -25,6 +25,9 @@ import {
   servicesListPath,
   articlesListPath,
   articlePath,
+  doctorPath,
+  doctorsListPath,
+  getDoctorIdFromPathname,
   brandPath,
   daavlinModelPath,
   daavlinSectionPath,
@@ -42,6 +45,8 @@ import {
   type ServiceNavFlyoutItem,
 } from '../utils/serviceNavFlyout';
 import { buildArticleNavGroups } from '../utils/articleNavGroups';
+import { buildDoctorNavGroups, doctorNavName, type DoctorNavGroup } from '../utils/doctorNavGroups';
+import { doctorRouteKey } from '../utils/doctorSlug';
 import { resolveArticleRouteKey } from '../utils/articles';
 import { getHeaderTopBarContacts } from '../config/clinicContacts';
 import { getClinicMapOpenUrl, KOKAND_BRANCH_MAP_OPEN_URL } from '../config/links';
@@ -61,6 +66,8 @@ interface HeaderProps {
   onOpenAppointment: () => void;
   serviceCategories?: ServiceCategory[];
   articles?: Article[];
+  /** CMS doctors: the Doctors menu groups them by specialty. */
+  doctors?: Doctor[];
   onOpenServiceCategory?: (categoryId: string) => void;
   /** DICTIONARY merged with admin-edited clinic texts (working hours…). */
   dictionary?: Record<string, string>;
@@ -133,7 +140,13 @@ const INSTITUTIONAL_NAV_ORDER: InstitutionalNavId[] = [
 const MORE_MENU_ONLY = new Set<InstitutionalNavId>(['journal', 'fergana-life-style', 'konferensiya']);
 
 /** Page nav items whose desktop trigger opens a dropdown (and shows a chevron). */
-const DROPDOWN_PAGE_IDS = new Set<PageId>(['about', 'services', 'daavlin-foto-kabinalari', 'articles']);
+const DROPDOWN_PAGE_IDS = new Set<PageId>([
+  'about',
+  'services',
+  'daavlin-foto-kabinalari',
+  'doctors',
+  'articles',
+]);
 
 type DesktopNavEntry =
   | { key: string; kind: 'page'; item: { id: PageId; label: string } }
@@ -259,6 +272,80 @@ function ServiceCategoryDropdownRow({
   );
 }
 
+function DoctorGroupDropdownRow({
+  locale,
+  group,
+  isFlyoutOpen,
+  onRowEnter,
+  onRowLeave,
+  onNavigate,
+  itemClass,
+  doctorItemClass,
+  flyoutTitle,
+  onKeepParentOpen,
+}: {
+  locale: Locale;
+  group: DoctorNavGroup;
+  isFlyoutOpen: boolean;
+  onRowEnter: () => void;
+  onRowLeave: (event: React.MouseEvent) => void;
+  onNavigate: () => void;
+  itemClass: string;
+  doctorItemClass: (routeKey: string) => string;
+  flyoutTitle: string;
+  onKeepParentOpen?: () => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  const handleRowEnter = () => {
+    onKeepParentOpen?.();
+    onRowEnter();
+  };
+
+  return (
+    <div
+      ref={rowRef}
+      data-nav-doctor-row={group.id}
+      className="relative overflow-visible"
+      onMouseEnter={handleRowEnter}
+      onMouseLeave={onRowLeave}
+    >
+      <Link
+        to={doctorsListPath(locale)}
+        role="menuitem"
+        onClick={onNavigate}
+        className={`${itemClass} flex items-center justify-between gap-2`}
+      >
+        <span className="min-w-0 break-words">{group.label[locale]}</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0 text-brand-gold/80" />
+      </Link>
+
+      <NavSideFlyout
+        isOpen={isFlyoutOpen}
+        anchorRef={rowRef}
+        title={flyoutTitle}
+        onMouseEnter={handleRowEnter}
+        onMouseLeave={onRowLeave}
+      >
+        {group.doctors.map((doctor) => {
+          const routeKey = doctorRouteKey(doctor);
+          return (
+            <Link
+              key={doctor.id}
+              to={doctorPath(locale, routeKey)}
+              role="menuitem"
+              onClick={onNavigate}
+              className={doctorItemClass(routeKey)}
+            >
+              {doctorNavName(doctor, locale)}
+            </Link>
+          );
+        })}
+      </NavSideFlyout>
+    </div>
+  );
+}
+
 function ArticleCategoryDropdownRow({
   locale,
   group,
@@ -344,6 +431,7 @@ export default function Header({
   onChangeLocale,
   serviceCategories = [],
   articles = [],
+  doctors = [],
   onOpenServiceCategory,
   dictionary,
 }: HeaderProps) {
@@ -352,6 +440,10 @@ export default function Header({
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
   const [isArticlesDropdownOpen, setIsArticlesDropdownOpen] = useState(false);
+  const [isDoctorsDropdownOpen, setIsDoctorsDropdownOpen] = useState(false);
+  const [activeDoctorGroupFlyout, setActiveDoctorGroupFlyout] = useState<string | null>(null);
+  const [isMobileDoctorsOpen, setIsMobileDoctorsOpen] = useState(false);
+  const [isMobileDoctorGroupOpen, setIsMobileDoctorGroupOpen] = useState<string | null>(null);
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [isDaavlinDropdownOpen, setIsDaavlinDropdownOpen] = useState(false);
   const [isMoreDropdownOpen, setIsMoreDropdownOpen] = useState(false);
@@ -373,6 +465,7 @@ export default function Header({
   const moreCloseTimerRef = useRef<number | null>(null);
   const articlesMenuRef = useRef<HTMLDivElement>(null);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
+  const doctorsMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const d = { ...DICTIONARY[locale], ...dictionary };
   const topBar = getHeaderTopBarContacts(locale);
@@ -386,6 +479,7 @@ export default function Header({
   const activeServiceSubId = getServiceSubIdFromPathname(location.pathname);
   const activeConditionSlug = getConditionSlugFromPathname(location.pathname);
   const activeArticleRouteKey = getArticleIdFromPathname(location.pathname);
+  const activeDoctorRouteKey = getDoctorIdFromPathname(location.pathname);
   const activeDaavlinModelId = getDaavlinModelIdFromPathname(location.pathname);
   const daavlinModels = DAAVLIN_NAV_MODELS;
 
@@ -417,6 +511,34 @@ export default function Header({
     [articles, navServiceCategories],
   );
 
+  const doctorNavGroups = useMemo(() => buildDoctorNavGroups(doctors), [doctors]);
+
+  const doctorGroupFlyout = useNavSideFlyoutController(
+    doctorsMenuRef,
+    setActiveDoctorGroupFlyout,
+    300,
+  );
+
+  const closeDoctorsMenu = () => {
+    doctorGroupFlyout.cancelClose();
+    setIsDoctorsDropdownOpen(false);
+    setActiveDoctorGroupFlyout(null);
+  };
+
+  const doctorsMenuHover = useNavDropdownHoverZone(
+    () => {
+      setIsDoctorsDropdownOpen(true);
+      setIsServicesDropdownOpen(false);
+      setIsArticlesDropdownOpen(false);
+      setActiveMegaMenu(null);
+      setIsMoreDropdownOpen(false);
+    },
+    closeDoctorsMenu,
+    doctorsMenuRef,
+    isDoctorsDropdownOpen,
+    560,
+  );
+
   const articleCategoryFlyout = useNavSideFlyoutController(
     articlesMenuRef,
     setActiveArticleCategoryFlyout,
@@ -445,6 +567,7 @@ export default function Header({
     () => {
       setIsServicesDropdownOpen(true);
       setIsArticlesDropdownOpen(false);
+      setIsDoctorsDropdownOpen(false);
       setActiveMegaMenu(null);
       setIsMoreDropdownOpen(false);
     },
@@ -457,6 +580,7 @@ export default function Header({
   const articlesMenuHover = useNavDropdownHoverZone(
     () => {
       setIsArticlesDropdownOpen(true);
+      setIsDoctorsDropdownOpen(false);
       setActiveMegaMenu(null);
       setIsMoreDropdownOpen(false);
     },
@@ -482,11 +606,24 @@ export default function Header({
   const allArticlesLabel =
     locale === 'uz' ? "Barcha maqolalar ro'yxati" : locale === 'ru' ? 'Все статьи' : 'All articles';
 
+  const doctorsDropdownTitle =
+    locale === 'uz'
+      ? "Shifokorlar yo'nalishlari"
+      : locale === 'ru'
+        ? 'Врачи по направлениям'
+        : 'Doctors by specialty';
+
+  const allDoctorsLabel =
+    locale === 'uz' ? "Barcha shifokorlar ro'yxati" : locale === 'ru' ? 'Все врачи' : 'All doctors';
+
+  const doctorsInGroupTitle = locale === 'uz' ? 'Shifokorlar' : locale === 'ru' ? 'Врачи' : 'Doctors';
+
   const articlesInCategoryTitle =
     locale === 'uz' ? 'Maqolalar' : locale === 'ru' ? 'Статьи' : 'Articles';
 
   const closeAllDesktopMenus = () => {
     closeServicesMenu();
+    closeDoctorsMenu();
     closeArticlesMenu();
     setIsAboutDropdownOpen(false);
     setIsDaavlinDropdownOpen(false);
@@ -568,6 +705,21 @@ export default function Header({
   }, [isArticlesDropdownOpen]);
 
   useEffect(() => {
+    if (!isDoctorsDropdownOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (doctorsMenuRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest(NAV_SIDE_FLYOUT_SELECTOR)) return;
+      closeDoctorsMenu();
+    };
+
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [isDoctorsDropdownOpen]);
+
+  useEffect(() => {
     if (!isServicesDropdownOpen) return;
 
     const onPointerDown = (event: PointerEvent) => {
@@ -638,8 +790,12 @@ export default function Header({
     setIsMobileDaavlinOpen(false);
     setIsMobileInstitutionalOpen(null);
     setIsMobileArticlesOpen(false);
+    setIsMobileDoctorsOpen(false);
+    setIsMobileDoctorGroupOpen(null);
     setIsServicesDropdownOpen(false);
     setIsArticlesDropdownOpen(false);
+    setIsDoctorsDropdownOpen(false);
+    setActiveDoctorGroupFlyout(null);
     setActiveServiceCategoryFlyout(null);
     setActiveArticleCategoryFlyout(null);
     setIsMobileServiceFlyoutOpen(null);
@@ -854,6 +1010,83 @@ export default function Header({
         ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
         : 'text-brand-text-secondary hover:text-brand-text-primary'
     }`;
+
+  const doctorGroupItemClass = (group: DoctorNavGroup) =>
+    `block px-4 py-2.5 text-[13px] font-medium transition-colors hover:bg-brand-offwhite ${
+      activeDoctorRouteKey && group.doctors.some((doctor) => doctorRouteKey(doctor) === activeDoctorRouteKey)
+        ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
+        : 'text-brand-text-secondary hover:text-brand-text-primary'
+    }`;
+
+  const doctorDropdownItemClass = (routeKey: string) =>
+    `block px-4 py-2 text-[12px] font-medium leading-snug break-words transition-colors hover:bg-brand-offwhite ${
+      activeDoctorRouteKey === routeKey
+        ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
+        : 'text-brand-text-secondary hover:text-brand-text-primary'
+    }`;
+
+  const renderDoctorDropdownItem = (group: DoctorNavGroup) => (
+    <DoctorGroupDropdownRow
+      key={group.id}
+      locale={locale}
+      group={group}
+      isFlyoutOpen={activeDoctorGroupFlyout === group.id}
+      onRowEnter={() => {
+        doctorsMenuHover.keepOpen();
+        doctorGroupFlyout.enter(group.id);
+      }}
+      onRowLeave={(event) => doctorGroupFlyout.leave(group.id, event)}
+      onNavigate={closeDoctorsMenu}
+      itemClass={doctorGroupItemClass(group)}
+      doctorItemClass={doctorDropdownItemClass}
+      flyoutTitle={group.label[locale]}
+      onKeepParentOpen={doctorsMenuHover.keepOpen}
+    />
+  );
+
+  const closeMobileDoctors = () => {
+    setIsMobileDoctorGroupOpen(null);
+    setIsMobileDoctorsOpen(false);
+    setIsMobileMenuOpen(false);
+  };
+
+  const renderMobileDoctorGroupItem = (group: DoctorNavGroup) => {
+    const isOpen = isMobileDoctorGroupOpen === group.id;
+
+    return (
+      <div key={group.id} className="rounded-lg overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setIsMobileDoctorGroupOpen((current) => (current === group.id ? null : group.id))}
+          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 min-h-[44px] rounded-lg text-sm text-left leading-snug transition-colors touch-manipulation ${doctorGroupItemClass(group)}`}
+          aria-expanded={isOpen}
+          aria-label={`${doctorsInGroupTitle}: ${group.label[locale]}`}
+        >
+          <span className="min-w-0 break-words">{group.label[locale]}</span>
+          <ChevronDown
+            className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {isOpen && (
+          <div className="ml-3 pl-3 border-l-2 border-brand-gold/20 flex flex-col gap-0.5 pb-1">
+            {group.doctors.map((doctor) => {
+              const routeKey = doctorRouteKey(doctor);
+              return (
+                <Link
+                  key={doctor.id}
+                  to={doctorPath(locale, routeKey)}
+                  onClick={closeMobileDoctors}
+                  className={`px-3 py-2.5 min-h-[44px] rounded-lg text-sm leading-snug break-words transition-colors touch-manipulation ${doctorDropdownItemClass(routeKey)}`}
+                >
+                  {doctorNavName(doctor, locale)}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const renderServiceDropdownItem = (category: ServiceCategory) => {
     const hasFlyout = categoryHasServiceNavFlyout(category, locale);
@@ -1402,6 +1635,50 @@ export default function Header({
       );
     }
 
+    if (item.id === 'doctors' && doctorNavGroups.length > 0) {
+      return (
+        <div
+          key={item.id}
+          ref={doctorsMenuRef}
+          className="relative shrink-0"
+          onMouseEnter={doctorsMenuHover.keepOpen}
+          onMouseLeave={(event) => doctorsMenuHover.scheduleClose(event)}
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate('doctors')}
+            className={navTriggerClass(highlighted || isDoctorsDropdownOpen)}
+            aria-haspopup="menu"
+            aria-expanded={isDoctorsDropdownOpen}
+          >
+            {renderDesktopTriggerContent(entry, isDoctorsDropdownOpen)}
+          </button>
+
+          {isDoctorsDropdownOpen && (
+            <NavDropdownPanel className="-mt-1 pt-1">
+              <div className={navDropdownShellClass} role="menu">
+                <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-brand-gold border-b border-brand-sectiongray/60 mb-1 bg-white">
+                  {doctorsDropdownTitle}
+                </p>
+                <div className={navDropdownScrollClass}>
+                  {doctorNavGroups.map((group) => renderDoctorDropdownItem(group))}
+                </div>
+                <div className="border-t border-brand-sectiongray/60 mt-1 pt-1 bg-white">
+                  <Link
+                    to={doctorsListPath(locale)}
+                    onClick={closeDoctorsMenu}
+                    className="block px-4 py-2.5 text-[12px] font-semibold text-brand-gold hover:bg-brand-gold-light/10"
+                  >
+                    {allDoctorsLabel}
+                  </Link>
+                </div>
+              </div>
+            </NavDropdownPanel>
+          )}
+        </div>
+      );
+    }
+
     if (item.id === 'services') {
       return (
         <div
@@ -1469,6 +1746,7 @@ export default function Header({
     moreCloseTimerRef.current = null;
     setIsMoreDropdownOpen(true);
     setIsServicesDropdownOpen(false);
+    setIsDoctorsDropdownOpen(false);
     setIsArticlesDropdownOpen(false);
     setIsAboutDropdownOpen(false);
     setIsDaavlinDropdownOpen(false);
@@ -1664,6 +1942,51 @@ export default function Header({
                 className="px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-brand-gold hover:bg-brand-gold-light/10"
               >
                 {DAAVLIN_MODELS_NAV_ALL[locale]}
+              </Link>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (item.id === 'doctors' && doctorNavGroups.length > 0) {
+      return (
+        <div key={item.id} className="rounded-lg overflow-hidden">
+          <div className="flex items-stretch min-h-[48px]">
+            <Link
+              to={doctorsListPath(locale)}
+              className={`flex-1 min-w-0 text-left px-4 py-3 text-base touch-manipulation ${mobileNavClass(highlighted)}`}
+            >
+              {item.label}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileDoctorsOpen((open) => !open);
+                if (isMobileDoctorsOpen) setIsMobileDoctorGroupOpen(null);
+              }}
+              className={`mr-1 shrink-0 px-3 py-3 min-w-[48px] min-h-[48px] inline-flex items-center justify-center touch-manipulation ${mobileNavClass(highlighted)}`}
+              aria-expanded={isMobileDoctorsOpen}
+              aria-label={doctorsDropdownTitle}
+            >
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${isMobileDoctorsOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+          </div>
+
+          {isMobileDoctorsOpen && (
+            <div className="mt-1 ml-2 pl-3 border-l-2 border-brand-gold/20 flex flex-col gap-0.5 pb-1">
+              <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-gold">
+                {doctorsDropdownTitle}
+              </p>
+              {doctorNavGroups.map((group) => renderMobileDoctorGroupItem(group))}
+              <Link
+                to={doctorsListPath(locale)}
+                onClick={closeMobileDoctors}
+                className="px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-brand-gold hover:bg-brand-gold-light/10 touch-manipulation"
+              >
+                {allDoctorsLabel}
               </Link>
             </div>
           )}

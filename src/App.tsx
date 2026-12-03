@@ -476,6 +476,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
           onOpenAppointment={() => handleOpenAppointmentWithService()}
           serviceCategories={dynamicServiceCategories}
           articles={dynamicArticles}
+          doctors={dynamicDoctors}
           onOpenServiceCategory={goToServiceCategory}
         />
       )}
