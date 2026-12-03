@@ -477,6 +477,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
           serviceCategories={dynamicServiceCategories}
           articles={dynamicArticles}
           doctors={dynamicDoctors}
+          prices={dynamicPrices}
           onOpenServiceCategory={goToServiceCategory}
         />
       )}

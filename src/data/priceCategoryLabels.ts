@@ -106,6 +106,7 @@ const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
   'daavlin-neolux': { uz: 'Daavlin NeoLux', ru: 'Daavlin Neolux', en: 'Daavlin NeoLux' },
   'm-series': { uz: 'Davlin M seriyasi', ru: 'M series', en: 'Davlin M series' },
   '1-series': { uz: 'Davlin 1 seriyasi', ru: '1 series', en: 'Davlin 1 series' },
+  'daavlin-dermapal': { uz: 'Daavlin DermaPal', ru: 'Daavlin DermaPal', en: 'Daavlin DermaPal' },
   'morpheus-8-mikroigolchatyy-rf-lifting': {
     uz: 'Morpheus 8 RF lifting',
     ru: 'Morpheus 8 микроигольчатый RF лифтинг',

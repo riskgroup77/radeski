@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, Phone, MapPin, ChevronDown, ChevronRight, Clock } from 'lucide-react';
-import { Locale, ServiceCategory, type Article, type Doctor } from '../types';
+import { Locale, ServiceCategory, type Article, type Doctor, type PriceItem } from '../types';
 import { DICTIONARY, SERVICE_CATEGORIES } from '../data';
 import {
   BRAND_NAV_OVERVIEW,
@@ -47,6 +47,12 @@ import {
 import { buildArticleNavGroups } from '../utils/articleNavGroups';
 import { buildDoctorNavGroups, doctorNavName, type DoctorNavGroup } from '../utils/doctorNavGroups';
 import { doctorRouteKey } from '../utils/doctorSlug';
+import {
+  buildPriceNavGroups,
+  formatPriceFrom,
+  priceSectionHash,
+  type PriceNavGroup,
+} from '../utils/priceNavGroups';
 import { resolveArticleRouteKey } from '../utils/articles';
 import { getHeaderTopBarContacts } from '../config/clinicContacts';
 import { getClinicMapOpenUrl, KOKAND_BRANCH_MAP_OPEN_URL } from '../config/links';
@@ -68,6 +74,8 @@ interface HeaderProps {
   articles?: Article[];
   /** CMS doctors: the Doctors menu groups them by specialty. */
   doctors?: Doctor[];
+  /** CMS price list: the Prices menu shows its sections, grouped, with the lowest price. */
+  prices?: PriceItem[];
   onOpenServiceCategory?: (categoryId: string) => void;
   /** DICTIONARY merged with admin-edited clinic texts (working hours…). */
   dictionary?: Record<string, string>;
@@ -145,6 +153,7 @@ const DROPDOWN_PAGE_IDS = new Set<PageId>([
   'services',
   'daavlin-foto-kabinalari',
   'doctors',
+  'prices',
   'articles',
 ]);
 
@@ -346,6 +355,81 @@ function DoctorGroupDropdownRow({
   );
 }
 
+function PriceGroupDropdownRow({
+  locale,
+  group,
+  isFlyoutOpen,
+  onRowEnter,
+  onRowLeave,
+  onNavigate,
+  itemClass,
+  sectionItemClass,
+  onKeepParentOpen,
+}: {
+  locale: Locale;
+  group: PriceNavGroup;
+  isFlyoutOpen: boolean;
+  onRowEnter: () => void;
+  onRowLeave: (event: React.MouseEvent) => void;
+  onNavigate: () => void;
+  itemClass: string;
+  sectionItemClass: (categoryId: string) => string;
+  onKeepParentOpen?: () => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const pricesHref = pagePath(locale, 'prices');
+
+  const handleRowEnter = () => {
+    onKeepParentOpen?.();
+    onRowEnter();
+  };
+
+  return (
+    <div
+      ref={rowRef}
+      data-nav-price-row={group.id}
+      className="relative overflow-visible"
+      onMouseEnter={handleRowEnter}
+      onMouseLeave={onRowLeave}
+    >
+      <Link
+        to={pricesHref}
+        role="menuitem"
+        onClick={onNavigate}
+        className={`${itemClass} flex items-center justify-between gap-2`}
+      >
+        <span className="min-w-0 break-words">{group.label[locale]}</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0 text-brand-gold/80" />
+      </Link>
+
+      <NavSideFlyout
+        isOpen={isFlyoutOpen}
+        anchorRef={rowRef}
+        title={group.label[locale]}
+        onMouseEnter={handleRowEnter}
+        onMouseLeave={onRowLeave}
+      >
+        {group.categories.map((category) => (
+          <Link
+            key={category.id}
+            to={`${pricesHref}${priceSectionHash(category.id)}`}
+            role="menuitem"
+            onClick={onNavigate}
+            className={sectionItemClass(category.id)}
+          >
+            <span className="block">{category.label}</span>
+            {category.minPrice !== null && (
+              <span className="block mt-0.5 text-[11px] font-semibold text-brand-gold-dark whitespace-nowrap">
+                {formatPriceFrom(category.minPrice, locale)}
+              </span>
+            )}
+          </Link>
+        ))}
+      </NavSideFlyout>
+    </div>
+  );
+}
+
 function ArticleCategoryDropdownRow({
   locale,
   group,
@@ -432,6 +516,7 @@ export default function Header({
   serviceCategories = [],
   articles = [],
   doctors = [],
+  prices = [],
   onOpenServiceCategory,
   dictionary,
 }: HeaderProps) {
@@ -441,6 +526,10 @@ export default function Header({
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
   const [isArticlesDropdownOpen, setIsArticlesDropdownOpen] = useState(false);
   const [isDoctorsDropdownOpen, setIsDoctorsDropdownOpen] = useState(false);
+  const [isPricesDropdownOpen, setIsPricesDropdownOpen] = useState(false);
+  const [activePriceGroupFlyout, setActivePriceGroupFlyout] = useState<string | null>(null);
+  const [isMobilePricesOpen, setIsMobilePricesOpen] = useState(false);
+  const [isMobilePriceGroupOpen, setIsMobilePriceGroupOpen] = useState<string | null>(null);
   const [activeDoctorGroupFlyout, setActiveDoctorGroupFlyout] = useState<string | null>(null);
   const [isMobileDoctorsOpen, setIsMobileDoctorsOpen] = useState(false);
   const [isMobileDoctorGroupOpen, setIsMobileDoctorGroupOpen] = useState<string | null>(null);
@@ -466,6 +555,7 @@ export default function Header({
   const articlesMenuRef = useRef<HTMLDivElement>(null);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
   const doctorsMenuRef = useRef<HTMLDivElement>(null);
+  const pricesMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const d = { ...DICTIONARY[locale], ...dictionary };
   const topBar = getHeaderTopBarContacts(locale);
@@ -528,6 +618,7 @@ export default function Header({
   const doctorsMenuHover = useNavDropdownHoverZone(
     () => {
       setIsDoctorsDropdownOpen(true);
+      setIsPricesDropdownOpen(false);
       setIsServicesDropdownOpen(false);
       setIsArticlesDropdownOpen(false);
       setActiveMegaMenu(null);
@@ -536,6 +627,37 @@ export default function Header({
     closeDoctorsMenu,
     doctorsMenuRef,
     isDoctorsDropdownOpen,
+    560,
+  );
+
+  const priceNavGroups = useMemo(() => buildPriceNavGroups(prices, locale), [prices, locale]);
+  const activePriceSection =
+    currentPage === 'prices' ? decodeURIComponent(location.hash.replace(/^#/, '')).trim() : '';
+
+  const priceGroupFlyout = useNavSideFlyoutController(
+    pricesMenuRef,
+    setActivePriceGroupFlyout,
+    300,
+  );
+
+  const closePricesMenu = () => {
+    priceGroupFlyout.cancelClose();
+    setIsPricesDropdownOpen(false);
+    setActivePriceGroupFlyout(null);
+  };
+
+  const pricesMenuHover = useNavDropdownHoverZone(
+    () => {
+      setIsPricesDropdownOpen(true);
+      setIsDoctorsDropdownOpen(false);
+      setIsServicesDropdownOpen(false);
+      setIsArticlesDropdownOpen(false);
+      setActiveMegaMenu(null);
+      setIsMoreDropdownOpen(false);
+    },
+    closePricesMenu,
+    pricesMenuRef,
+    isPricesDropdownOpen,
     560,
   );
 
@@ -568,6 +690,7 @@ export default function Header({
       setIsServicesDropdownOpen(true);
       setIsArticlesDropdownOpen(false);
       setIsDoctorsDropdownOpen(false);
+      setIsPricesDropdownOpen(false);
       setActiveMegaMenu(null);
       setIsMoreDropdownOpen(false);
     },
@@ -581,6 +704,7 @@ export default function Header({
     () => {
       setIsArticlesDropdownOpen(true);
       setIsDoctorsDropdownOpen(false);
+      setIsPricesDropdownOpen(false);
       setActiveMegaMenu(null);
       setIsMoreDropdownOpen(false);
     },
@@ -616,6 +740,12 @@ export default function Header({
   const allDoctorsLabel =
     locale === 'uz' ? "Barcha shifokorlar ro'yxati" : locale === 'ru' ? 'Все врачи' : 'All doctors';
 
+  const pricesDropdownTitle =
+    locale === 'uz' ? "Narxlar bo'limlari" : locale === 'ru' ? 'Разделы прайса' : 'Price list sections';
+
+  const allPricesLabel =
+    locale === 'uz' ? "To'liq narxlar ro'yxati" : locale === 'ru' ? 'Весь прайс-лист' : 'Full price list';
+
   const doctorsInGroupTitle = locale === 'uz' ? 'Shifokorlar' : locale === 'ru' ? 'Врачи' : 'Doctors';
 
   const articlesInCategoryTitle =
@@ -624,6 +754,7 @@ export default function Header({
   const closeAllDesktopMenus = () => {
     closeServicesMenu();
     closeDoctorsMenu();
+    closePricesMenu();
     closeArticlesMenu();
     setIsAboutDropdownOpen(false);
     setIsDaavlinDropdownOpen(false);
@@ -703,6 +834,21 @@ export default function Header({
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [isArticlesDropdownOpen]);
+
+  useEffect(() => {
+    if (!isPricesDropdownOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (pricesMenuRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest(NAV_SIDE_FLYOUT_SELECTOR)) return;
+      closePricesMenu();
+    };
+
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [isPricesDropdownOpen]);
 
   useEffect(() => {
     if (!isDoctorsDropdownOpen) return;
@@ -792,6 +938,10 @@ export default function Header({
     setIsMobileArticlesOpen(false);
     setIsMobileDoctorsOpen(false);
     setIsMobileDoctorGroupOpen(null);
+    setIsMobilePricesOpen(false);
+    setIsMobilePriceGroupOpen(null);
+    setIsPricesDropdownOpen(false);
+    setActivePriceGroupFlyout(null);
     setIsServicesDropdownOpen(false);
     setIsArticlesDropdownOpen(false);
     setIsDoctorsDropdownOpen(false);
@@ -1043,6 +1193,83 @@ export default function Header({
       onKeepParentOpen={doctorsMenuHover.keepOpen}
     />
   );
+
+  const priceGroupItemClass = (group: PriceNavGroup) =>
+    `block px-4 py-2.5 text-[13px] font-medium transition-colors hover:bg-brand-offwhite ${
+      activePriceSection && group.categories.some((category) => category.id === activePriceSection)
+        ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
+        : 'text-brand-text-secondary hover:text-brand-text-primary'
+    }`;
+
+  const priceSectionItemClass = (categoryId: string) =>
+    `block px-4 py-2 text-[12px] font-medium leading-snug break-words transition-colors hover:bg-brand-offwhite ${
+      activePriceSection === categoryId
+        ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
+        : 'text-brand-text-secondary hover:text-brand-text-primary'
+    }`;
+
+  const renderPriceDropdownItem = (group: PriceNavGroup) => (
+    <PriceGroupDropdownRow
+      key={group.id}
+      locale={locale}
+      group={group}
+      isFlyoutOpen={activePriceGroupFlyout === group.id}
+      onRowEnter={() => {
+        pricesMenuHover.keepOpen();
+        priceGroupFlyout.enter(group.id);
+      }}
+      onRowLeave={(event) => priceGroupFlyout.leave(group.id, event)}
+      onNavigate={closePricesMenu}
+      itemClass={priceGroupItemClass(group)}
+      sectionItemClass={priceSectionItemClass}
+      onKeepParentOpen={pricesMenuHover.keepOpen}
+    />
+  );
+
+  const closeMobilePrices = () => {
+    setIsMobilePriceGroupOpen(null);
+    setIsMobilePricesOpen(false);
+    setIsMobileMenuOpen(false);
+  };
+
+  const renderMobilePriceGroupItem = (group: PriceNavGroup) => {
+    const isOpen = isMobilePriceGroupOpen === group.id;
+
+    return (
+      <div key={group.id} className="rounded-lg overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setIsMobilePriceGroupOpen((current) => (current === group.id ? null : group.id))}
+          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 min-h-[44px] rounded-lg text-sm text-left leading-snug transition-colors touch-manipulation ${priceGroupItemClass(group)}`}
+          aria-expanded={isOpen}
+        >
+          <span className="min-w-0 break-words">{group.label[locale]}</span>
+          <ChevronDown
+            className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {isOpen && (
+          <div className="ml-3 pl-3 border-l-2 border-brand-gold/20 flex flex-col gap-0.5 pb-1">
+            {group.categories.map((category) => (
+              <Link
+                key={category.id}
+                to={`${pagePath(locale, 'prices')}${priceSectionHash(category.id)}`}
+                onClick={closeMobilePrices}
+                className={`px-3 py-2.5 min-h-[44px] rounded-lg text-sm leading-snug break-words transition-colors touch-manipulation ${priceSectionItemClass(category.id)}`}
+              >
+                <span className="block">{category.label}</span>
+                {category.minPrice !== null && (
+                  <span className="block mt-0.5 text-xs font-semibold text-brand-gold-dark">
+                    {formatPriceFrom(category.minPrice, locale)}
+                  </span>
+                )}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const closeMobileDoctors = () => {
     setIsMobileDoctorGroupOpen(null);
@@ -1635,6 +1862,50 @@ export default function Header({
       );
     }
 
+    if (item.id === 'prices' && priceNavGroups.length > 0) {
+      return (
+        <div
+          key={item.id}
+          ref={pricesMenuRef}
+          className="relative shrink-0"
+          onMouseEnter={pricesMenuHover.keepOpen}
+          onMouseLeave={(event) => pricesMenuHover.scheduleClose(event)}
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate('prices')}
+            className={navTriggerClass(highlighted || isPricesDropdownOpen)}
+            aria-haspopup="menu"
+            aria-expanded={isPricesDropdownOpen}
+          >
+            {renderDesktopTriggerContent(entry, isPricesDropdownOpen)}
+          </button>
+
+          {isPricesDropdownOpen && (
+            <NavDropdownPanel className="-mt-1 pt-1">
+              <div className={navDropdownShellClass} role="menu">
+                <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-brand-gold border-b border-brand-sectiongray/60 mb-1 bg-white">
+                  {pricesDropdownTitle}
+                </p>
+                <div className={navDropdownScrollClass}>
+                  {priceNavGroups.map((group) => renderPriceDropdownItem(group))}
+                </div>
+                <div className="border-t border-brand-sectiongray/60 mt-1 pt-1 bg-white">
+                  <Link
+                    to={pagePath(locale, 'prices')}
+                    onClick={closePricesMenu}
+                    className="block px-4 py-2.5 text-[12px] font-semibold text-brand-gold hover:bg-brand-gold-light/10"
+                  >
+                    {allPricesLabel}
+                  </Link>
+                </div>
+              </div>
+            </NavDropdownPanel>
+          )}
+        </div>
+      );
+    }
+
     if (item.id === 'doctors' && doctorNavGroups.length > 0) {
       return (
         <div
@@ -1747,6 +2018,7 @@ export default function Header({
     setIsMoreDropdownOpen(true);
     setIsServicesDropdownOpen(false);
     setIsDoctorsDropdownOpen(false);
+    setIsPricesDropdownOpen(false);
     setIsArticlesDropdownOpen(false);
     setIsAboutDropdownOpen(false);
     setIsDaavlinDropdownOpen(false);
@@ -1942,6 +2214,51 @@ export default function Header({
                 className="px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-brand-gold hover:bg-brand-gold-light/10"
               >
                 {DAAVLIN_MODELS_NAV_ALL[locale]}
+              </Link>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (item.id === 'prices' && priceNavGroups.length > 0) {
+      return (
+        <div key={item.id} className="rounded-lg overflow-hidden">
+          <div className="flex items-stretch min-h-[48px]">
+            <Link
+              to={pagePath(locale, 'prices')}
+              className={`flex-1 min-w-0 text-left px-4 py-3 text-base touch-manipulation ${mobileNavClass(highlighted)}`}
+            >
+              {item.label}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobilePricesOpen((open) => !open);
+                if (isMobilePricesOpen) setIsMobilePriceGroupOpen(null);
+              }}
+              className={`mr-1 shrink-0 px-3 py-3 min-w-[48px] min-h-[48px] inline-flex items-center justify-center touch-manipulation ${mobileNavClass(highlighted)}`}
+              aria-expanded={isMobilePricesOpen}
+              aria-label={pricesDropdownTitle}
+            >
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${isMobilePricesOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+          </div>
+
+          {isMobilePricesOpen && (
+            <div className="mt-1 ml-2 pl-3 border-l-2 border-brand-gold/20 flex flex-col gap-0.5 pb-1">
+              <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-gold">
+                {pricesDropdownTitle}
+              </p>
+              {priceNavGroups.map((group) => renderMobilePriceGroupItem(group))}
+              <Link
+                to={pagePath(locale, 'prices')}
+                onClick={closeMobilePrices}
+                className="px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-brand-gold hover:bg-brand-gold-light/10 touch-manipulation"
+              >
+                {allPricesLabel}
               </Link>
             </div>
           )}

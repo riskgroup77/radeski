@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { m } from 'motion/react';
 import { Search, Info, CalendarClock, ListFilter, HelpCircle } from 'lucide-react';
 import { Locale, PriceItem } from '../types';
@@ -24,7 +25,29 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
   const d = dictionary || DICTIONARY[locale];
   const dynamicPrices = prices || [];
   const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const listRef = useRef<HTMLDivElement>(null);
+  // /uz/prices#lazernaya-epilyatsiya opens the list on that section (header Prices menu).
+  const hashCategory = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
+  // Starts at 'all' like the prerendered HTML (which has no hash); the effect applies the hash.
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  useEffect(() => {
+    setSelectedCategory(hashCategory || 'all');
+    if (hashCategory) {
+      // After the header menu closes: bring the filter and the chosen section into view.
+      window.requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, [hashCategory]);
+
+  const selectCategory = (categoryId: string) => {
+    setSelectedCategory(categoryId);
+    navigate(
+      { pathname: location.pathname, search: location.search, hash: categoryId === 'all' ? '' : encodeURIComponent(categoryId) },
+      { replace: true },
+    );
+  };
 
   const filteredPrices = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
@@ -84,8 +107,15 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
       id,
       title: resolvePriceCategoryLabel(id, locale, getCatalogCategoryNameRu(id)),
     }));
+    // A section opened from the menu stays selectable even before the price list has loaded.
+    if (selectedCategory !== 'all' && !list.some((item) => item.id === selectedCategory)) {
+      list.push({
+        id: selectedCategory,
+        title: resolvePriceCategoryLabel(selectedCategory, locale, getCatalogCategoryNameRu(selectedCategory)),
+      });
+    }
     return [{ id: 'all', title: d.allServices }, ...list];
-  }, [locale, d, dynamicPrices]);
+  }, [locale, d, dynamicPrices, selectedCategory]);
 
   const totalItems = dynamicPrices.length;
   const totalCategories = new Set(dynamicPrices.map((p) => p.category)).size;
@@ -112,7 +142,9 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
           )}
         </div>
 
-        <div className="bg-brand-white rounded-2xl border border-brand-sectiongray p-6 shadow-sm mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div
+          ref={listRef}
+          className="scroll-mt-[calc(var(--app-header-compact-h,80px)+1rem)] bg-brand-white rounded-2xl border border-brand-sectiongray p-6 shadow-sm mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
           <div className="relative w-full md:max-w-md">
             <Search className="absolute left-3 top-3.5 w-4.5 h-4.5 text-brand-text-muted" />
             <input
@@ -130,7 +162,7 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
             <select
               id="price-category-filter"
               value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
+              onChange={(e) => selectCategory(e.target.value)}
               className="w-full md:w-72 px-3 py-3 bg-brand-offwhite border border-brand-sectiongray rounded-xl focus:bg-brand-white focus:outline-none focus:ring-2 focus:ring-brand-gold/25 focus:border-brand-gold transition-all text-sm text-brand-text-primary cursor-pointer text-ellipsis overflow-hidden"
             >
               {categories.map((c) => (
