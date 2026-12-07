@@ -336,7 +336,7 @@ export const PITYRIASIS_VERSICOLOR_ARTICLE: Article = {
     ru: 'Муродов Мухаммадсолих Азамат угли',
     en: 'Muhammadsolih Azamat ugli Murodov',
   },
-  date: '2026-12-19',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

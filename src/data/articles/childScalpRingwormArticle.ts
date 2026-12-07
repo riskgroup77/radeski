@@ -337,7 +337,7 @@ export const CHILD_SCALP_RINGWORM_ARTICLE: Article = {
     ru: 'Тургунов Шохруз Илхомжон угли',
     en: 'Shohruz Ilxomjon ugli Turgunov',
   },
-  date: '2026-12-23',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

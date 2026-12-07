@@ -353,7 +353,7 @@ export const HEAD_LICE_ARTICLE: Article = {
     ru: 'Мангасарян Лорена Георгиевна',
     en: 'Dr. Lorena Georgievna Mangasaryan',
   },
-  date: '2027-01-01',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

@@ -336,7 +336,7 @@ export const MOLE_REMOVAL_ARTICLE: Article = {
     ru: 'Ашуров Дильшод Давлатович',
     en: 'Dr. Dilshod Davlatovich Ashurov',
   },
-  date: '2026-12-22',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

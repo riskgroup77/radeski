@@ -359,7 +359,7 @@ export const INTERTRIGO_ARTICLE: Article = {
     ru: 'Ашуров Дильшод Давлатович',
     en: 'Dr. Dilshod Davlatovich Ashurov',
   },
-  date: '2027-01-03',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

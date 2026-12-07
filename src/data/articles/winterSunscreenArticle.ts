@@ -343,7 +343,7 @@ export const WINTER_SUNSCREEN_ARTICLE: Article = {
     ru: 'Камолова Барно',
     en: 'Barno Kamolova',
   },
-  date: '2026-12-31',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

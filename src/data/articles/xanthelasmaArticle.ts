@@ -343,7 +343,7 @@ export const XANTHELASMA_ARTICLE: Article = {
     ru: 'Якубов Фаррух Фарходжонович',
     en: 'Dr. Farrukh Farhodjonovich Yoqubov',
   },
-  date: '2026-12-30',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

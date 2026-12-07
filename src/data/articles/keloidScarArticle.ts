@@ -327,7 +327,7 @@ export const KELOID_SCAR_ARTICLE: Article = {
     ru: 'Якубов Фаррух Фарходжонович',
     en: 'Dr. Farrukh Farhodjonovich Yoqubov',
   },
-  date: '2026-12-18',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

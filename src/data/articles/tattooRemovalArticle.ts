@@ -324,7 +324,7 @@ export const TATTOO_REMOVAL_ARTICLE: Article = {
     ru: 'Кодирова Дилафрузхон',
     en: 'Dr. Dilafruzkhon Kodirova',
   },
-  date: '2026-12-17',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

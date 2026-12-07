@@ -349,7 +349,7 @@ export const TELOGEN_EFFLUVIUM_ARTICLE: Article = {
     ru: 'Тургунов Шохруз Илхомжон угли',
     en: 'Shohruz Ilxomjon ugli Turgunov',
   },
-  date: '2026-12-29',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

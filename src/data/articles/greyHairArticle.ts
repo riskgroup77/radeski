@@ -343,7 +343,7 @@ export const GREY_HAIR_ARTICLE: Article = {
     ru: 'Абдвалиев Бегали',
     en: 'Dr. Begali Abdvaliyev',
   },
-  date: '2026-12-25',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

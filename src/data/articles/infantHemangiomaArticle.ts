@@ -352,7 +352,7 @@ export const INFANT_HEMANGIOMA_ARTICLE: Article = {
     ru: 'Мангасарян Лорена Георгиевна',
     en: 'Dr. Lorena Georgievna Mangasaryan',
   },
-  date: '2026-12-20',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

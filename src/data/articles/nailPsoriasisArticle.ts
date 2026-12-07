@@ -336,7 +336,7 @@ export const NAIL_PSORIASIS_ARTICLE: Article = {
     ru: 'Усманова Мохинабону Анваровна',
     en: 'Mohinabonu Anvarovna Usmanova',
   },
-  date: '2026-12-21',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,

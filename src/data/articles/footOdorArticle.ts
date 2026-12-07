@@ -314,7 +314,7 @@ export const FOOT_ODOR_ARTICLE: Article = {
     ru: 'Каримова Ирода',
     en: 'Iroda Karimova',
   },
-  date: '2027-01-04',
+  date: '2026-12-07',
   image: COVER.uz,
   images: COVER,
   views: 0,
