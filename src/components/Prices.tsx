@@ -2,8 +2,8 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { m } from 'motion/react';
 import { Search, Info, CalendarClock, ListFilter, HelpCircle } from 'lucide-react';
-import { Locale, PriceItem } from '../types';
-import { DICTIONARY } from '../data';
+import { Locale, PriceItem, type ServiceCategory } from '../types';
+import { DICTIONARY, SERVICE_CATEGORIES } from '../data';
 import {
   PRICE_CATEGORY_ORDER,
 } from '../data/priceCategoryLabels';
@@ -12,37 +12,78 @@ import { resolvePriceName } from '../utils/priceDisplay';
 import { resolvePriceCategoryLabel } from '../utils/priceCategoryDisplay';
 import { sortPriceItemsInCategory } from '../utils/sortPriceItems';
 import AnimatedPriceValue from './AnimatedPriceValue';
+import { buildPriceNavGroups, findPriceAreaGroup, PRICE_AREA_HASH_PREFIX } from '../utils/priceNavGroups';
 
 interface PricesProps {
   locale: Locale;
   onOpenAppointment: (serviceId?: string) => void;
   prices?: PriceItem[];
+  /** Services areas: the price list can show one area at a time, like the header Prices menu. */
+  serviceCategories?: ServiceCategory[];
   dictionary?: Record<string, string>;
   loading?: boolean;
 }
 
-export default function Prices({ locale, onOpenAppointment, prices, dictionary, loading = false }: PricesProps) {
+export default function Prices({
+  locale,
+  onOpenAppointment,
+  prices,
+  serviceCategories,
+  dictionary,
+  loading = false,
+}: PricesProps) {
   const d = dictionary || DICTIONARY[locale];
   const dynamicPrices = prices || [];
   const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
   const listRef = useRef<HTMLDivElement>(null);
-  // /uz/prices#lazernaya-epilyatsiya opens the list on that section (header Prices menu).
+  // /uz/prices#lazernaya-epilyatsiya opens the list on that section, /uz/prices#soha-dermatologiya
+  // on every section of that area (header Prices menu).
   const hashCategory = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
   // Starts at 'all' like the prerendered HTML (which has no hash); the effect applies the hash.
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
+  // Set when the page's own filter changes the hash: that change needs no scrolling.
+  const hashFromFilterRef = useRef(false);
+
+  // location.key changes on every menu click, so choosing the section already shown scrolls too.
   useEffect(() => {
     setSelectedCategory(hashCategory || 'all');
-    if (hashCategory) {
-      // After the header menu closes: bring the filter and the chosen section into view.
-      window.requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (hashFromFilterRef.current) {
+      hashFromFilterRef.current = false;
+      return;
     }
-  }, [hashCategory]);
+    if (hashCategory) {
+      // After the header menu closes and the page has rendered: bring the filter and the chosen
+      // area or section into view.
+      const timer = window.setTimeout(
+        () => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        80,
+      );
+      return () => window.clearTimeout(timer);
+    }
+  }, [hashCategory, location.key]);
+
+  // The same areas as the header Prices menu (Services areas, then lab tests and skincare).
+  const areaGroups = useMemo(
+    () =>
+      buildPriceNavGroups(
+        dynamicPrices,
+        locale,
+        serviceCategories && serviceCategories.length > 0 ? serviceCategories : SERVICE_CATEGORIES,
+      ).filter((group) => group.categories.length > 0),
+    [dynamicPrices, locale, serviceCategories],
+  );
+  const selectedArea = findPriceAreaGroup(selectedCategory, areaGroups);
+  const selectedAreaSections = useMemo(
+    () => (selectedArea ? new Set(selectedArea.categories.map((category) => category.id)) : null),
+    [selectedArea],
+  );
 
   const selectCategory = (categoryId: string) => {
     setSelectedCategory(categoryId);
+    hashFromFilterRef.current = true;
     navigate(
       { pathname: location.pathname, search: location.search, hash: categoryId === 'all' ? '' : encodeURIComponent(categoryId) },
       { replace: true },
@@ -59,10 +100,12 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
         item.name.uz.toLowerCase().includes(query) ||
         item.name.ru.toLowerCase().includes(query) ||
         item.name.en.toLowerCase().includes(query);
-      const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === 'all' ||
+        (selectedAreaSections ? selectedAreaSections.has(item.category) : item.category === selectedCategory);
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, selectedCategory, dynamicPrices, locale]);
+  }, [searchQuery, selectedCategory, selectedAreaSections, dynamicPrices, locale]);
 
   const pricesByCategory = useMemo(() => {
     const grouped = new Map<string, PriceItem[]>();
@@ -74,8 +117,9 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
 
     const sections: { categoryId: string; title: string; items: PriceItem[] }[] = [];
 
-    const order =
-      selectedCategory === 'all'
+    const order = selectedAreaSections
+      ? [...selectedAreaSections]
+      : selectedCategory === 'all'
         ? PRICE_CATEGORY_ORDER
         : [selectedCategory];
 
@@ -99,7 +143,7 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
     });
 
     return sections;
-  }, [filteredPrices, selectedCategory, locale]);
+  }, [filteredPrices, selectedCategory, selectedAreaSections, locale]);
 
   const categories = useMemo(() => {
     const usedIds = new Set(dynamicPrices.map((p) => p.category));
@@ -108,14 +152,21 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
       title: resolvePriceCategoryLabel(id, locale, getCatalogCategoryNameRu(id)),
     }));
     // A section opened from the menu stays selectable even before the price list has loaded.
-    if (selectedCategory !== 'all' && !list.some((item) => item.id === selectedCategory)) {
+    if (
+      selectedCategory !== 'all' &&
+      !selectedCategory.startsWith(PRICE_AREA_HASH_PREFIX) &&
+      !list.some((item) => item.id === selectedCategory)
+    ) {
       list.push({
         id: selectedCategory,
         title: resolvePriceCategoryLabel(selectedCategory, locale, getCatalogCategoryNameRu(selectedCategory)),
       });
     }
-    return [{ id: 'all', title: d.allServices }, ...list];
-  }, [locale, d, dynamicPrices, selectedCategory]);
+    return list;
+  }, [locale, dynamicPrices, selectedCategory]);
+
+  const areaOptionsLabel = locale === 'uz' ? "Yo'nalishlar" : locale === 'ru' ? 'Направления' : 'Areas';
+  const sectionOptionsLabel = locale === 'uz' ? "Bo'limlar" : locale === 'ru' ? 'Разделы' : 'Sections';
 
   const totalItems = dynamicPrices.length;
   const totalCategories = new Set(dynamicPrices.map((p) => p.category)).size;
@@ -165,11 +216,23 @@ export default function Prices({ locale, onOpenAppointment, prices, dictionary, 
               onChange={(e) => selectCategory(e.target.value)}
               className="w-full md:w-72 px-3 py-3 bg-brand-offwhite border border-brand-sectiongray rounded-xl focus:bg-brand-white focus:outline-none focus:ring-2 focus:ring-brand-gold/25 focus:border-brand-gold transition-all text-sm text-brand-text-primary cursor-pointer text-ellipsis overflow-hidden"
             >
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.title}
-                </option>
-              ))}
+              <option value="all">{d.allServices}</option>
+              {areaGroups.length > 0 && (
+                <optgroup label={areaOptionsLabel}>
+                  {areaGroups.map((group) => (
+                    <option key={group.id} value={`${PRICE_AREA_HASH_PREFIX}${group.id}`}>
+                      {group.label[locale]}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              <optgroup label={sectionOptionsLabel}>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.title}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </div>
         </div>

@@ -1098,6 +1098,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
               locale={locale} 
               onOpenAppointment={handleOpenAppointmentWithService} 
               prices={dynamicPrices}
+              serviceCategories={dynamicServiceCategories}
               loading={pricesLoading}
               dictionary={d}
             />

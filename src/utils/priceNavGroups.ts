@@ -164,6 +164,21 @@ export function formatPriceFrom(value: number, locale: Locale): string {
   return locale === 'ru' ? `от ${amount} сум` : `${amount} so'mdan`;
 }
 
+/** Hash prefix of a whole area (or extra group) on the price list: /uz/prices#soha-dermatologiya. */
+export const PRICE_AREA_HASH_PREFIX = 'soha-';
+
+/** Link to the price list showing every section of one menu area (the page reads the hash). */
+export function priceAreaHash(groupId: string): string {
+  return `#${PRICE_AREA_HASH_PREFIX}${encodeURIComponent(groupId)}`;
+}
+
+/** The menu area a price-list filter value names ("soha-dermatologiya"), if it names one. */
+export function findPriceAreaGroup(filter: string, groups: PriceNavGroup[]): PriceNavGroup | null {
+  if (!filter.startsWith(PRICE_AREA_HASH_PREFIX)) return null;
+  const id = filter.slice(PRICE_AREA_HASH_PREFIX.length);
+  return groups.find((group) => group.id === id) ?? null;
+}
+
 /** Link to the price list showing one section (the page reads the hash). */
 export function priceSectionHash(categoryId: string): string {
   return `#${encodeURIComponent(categoryId)}`;

@@ -50,6 +50,7 @@ import { doctorRouteKey } from '../utils/doctorSlug';
 import {
   buildPriceNavGroups,
   formatPriceFrom,
+  priceAreaHash,
   priceSectionHash,
   type PriceNavGroup,
 } from '../utils/priceNavGroups';
@@ -401,7 +402,7 @@ function PriceGroupDropdownRow({
       onMouseLeave={onRowLeave}
     >
       <Link
-        to={pricesHref}
+        to={`${pricesHref}${priceAreaHash(group.id)}`}
         role="menuitem"
         onClick={onNavigate}
         className={`${itemClass} flex items-center justify-between gap-2`}
@@ -753,6 +754,9 @@ export default function Header({
 
   const pricesDropdownTitle =
     locale === 'uz' ? "Yo'nalishlar bo'yicha narxlar" : locale === 'ru' ? 'Цены по направлениям' : 'Prices by area';
+
+  const priceAreaAllLabel =
+    locale === 'uz' ? "Barcha bo'limlar narxlari" : locale === 'ru' ? 'Все разделы направления' : 'All sections of this area';
 
   const pricesExtraTitle =
     locale === 'uz' ? "Boshqa bo'limlar" : locale === 'ru' ? 'Другие разделы' : 'Other sections';
@@ -1210,7 +1214,9 @@ export default function Header({
 
   const priceGroupItemClass = (group: PriceNavGroup) =>
     `block px-4 py-2.5 text-[13px] font-medium transition-colors hover:bg-brand-offwhite ${
-      activePriceSection && group.categories.some((category) => category.id === activePriceSection)
+      activePriceSection &&
+      (activePriceSection === `soha-${group.id}` ||
+        group.categories.some((category) => category.id === activePriceSection))
         ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
         : 'text-brand-text-secondary hover:text-brand-text-primary'
     }`;
@@ -1277,6 +1283,13 @@ export default function Header({
         </button>
         {isOpen && (
           <div className="ml-3 pl-3 border-l-2 border-brand-gold/20 flex flex-col gap-0.5 pb-1">
+            <Link
+              to={`${pagePath(locale, 'prices')}${priceAreaHash(group.id)}`}
+              onClick={closeMobilePrices}
+              className={`px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold leading-snug break-words transition-colors touch-manipulation ${priceSectionItemClass(`soha-${group.id}`)}`}
+            >
+              {priceAreaAllLabel}
+            </Link>
             {group.categories.map((category) => (
               <Link
                 key={category.id}
