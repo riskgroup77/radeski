@@ -753,7 +753,7 @@ export default function Header({
     locale === 'uz' ? "Barcha shifokorlar ro'yxati" : locale === 'ru' ? 'Все врачи' : 'All doctors';
 
   const pricesDropdownTitle =
-    locale === 'uz' ? "Yo'nalishlar bo'yicha narxlar" : locale === 'ru' ? 'Цены по направлениям' : 'Prices by area';
+    locale === 'uz' ? "Yo'nalishlar bo'yicha narxlar" : locale === 'ru' ? 'Прейскурант по направлениям' : 'Prices by area';
 
   const priceAreaAllLabel =
     locale === 'uz' ? "Barcha bo'limlar narxlari" : locale === 'ru' ? 'Все разделы направления' : 'All sections of this area';
@@ -762,7 +762,7 @@ export default function Header({
     locale === 'uz' ? "Boshqa bo'limlar" : locale === 'ru' ? 'Другие разделы' : 'Other sections';
 
   const allPricesLabel =
-    locale === 'uz' ? "To'liq narxlar ro'yxati" : locale === 'ru' ? 'Весь прайс-лист' : 'Full price list';
+    locale === 'uz' ? "To'liq narxlar ro'yxati" : locale === 'ru' ? 'Весь прейскурант' : 'Full price list';
 
   const doctorsInGroupTitle = locale === 'uz' ? 'Shifokorlar' : locale === 'ru' ? 'Врачи' : 'Doctors';
 

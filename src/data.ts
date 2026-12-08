@@ -115,7 +115,7 @@ export const DICTIONARY = {
     obrazovaniyaComingSoonDesc:
       "Раздел обучения и повышения квалификации скоро откроется. Пока вы можете ознакомиться с услугами клиники на главной странице.",
     navDoctors: "Врачи",
-    navPrices: "Цены",
+    navPrices: "Прейскурант",
     navArticles: "Статьи",
     navVideos: "Видео",
     navBranches: "Филиалы",
@@ -143,7 +143,7 @@ export const DICTIONARY = {
     allServices: "Все услуги",
     doctorsTitle: "Наши профессиональные врачи",
     doctorsDesc: "В клинике Radeski работают врачи с многолетним опытом работы, прошедшие международную квалификацию",
-    pricesTitle: "Стоимость услуг (Прейскурант)",
+    pricesTitle: "Прейскурант на услуги клиники",
     pricesDesc: "Прозрачные цены на дерматологические и косметологические услуги в клинике Radeski",
     priceMetaSections: "разделов",
     priceMetaItems: "позиций",
