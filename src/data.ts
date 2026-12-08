@@ -211,7 +211,7 @@ export const DICTIONARY = {
     obrazovaniyaComingSoonDesc:
       "The training and professional development section will open soon. For now, explore clinic services from the home page.",
     navDoctors: "Doctors",
-    navPrices: "Prices",
+    navPrices: "Price List",
     navArticles: "Articles",
     navVideos: "Videos",
     navBranches: "Branches",
@@ -239,7 +239,7 @@ export const DICTIONARY = {
     allServices: "All Services",
     doctorsTitle: "Our Professional Doctors",
     doctorsDesc: "Radeski Clinic features highly experienced and internationally certified physicians and cosmetic specialists",
-    pricesTitle: "Price List (Pricelist)",
+    pricesTitle: "Price List",
     pricesDesc: "Transparent pricing for dermatological and aesthetic services at Radeski Clinic",
     priceMetaSections: "sections",
     priceMetaItems: "price items",

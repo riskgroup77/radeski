@@ -124,7 +124,7 @@ export default function ClinicEquipmentParkPage({
             to={pagePath(locale, 'prices')}
             className="inline-flex items-center gap-2 px-5 py-3 bg-brand-white border border-brand-sectiongray hover:border-brand-gold/40 text-brand-text-primary font-bold text-xs sm:text-sm rounded-xl transition-all no-underline"
           >
-            {locale === 'uz' ? 'Preyskurant' : locale === 'ru' ? 'Прейскурант' : 'Price list'}
+            {locale === 'uz' ? 'Preyskurant' : locale === 'ru' ? 'Прейскурант' : 'Price List'}
             <ArrowUpRight className="w-4 h-4 text-brand-gold" />
           </Link>
           <AppointmentBookingLink className="inline-flex items-center gap-2 px-5 py-3 text-brand-text-muted hover:text-brand-text-primary font-semibold text-xs sm:text-sm no-underline">

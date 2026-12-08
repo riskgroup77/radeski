@@ -2480,7 +2480,7 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
       keywords: "dermatologist Fergana, dermatologist Kokand, Radeski doctors, Dilshod Ashurov, cosmetologist Fergana",
     },
     prices: {
-      title: "Dermatology & cosmetology prices — Radeski",
+      title: "Price List: dermatology & cosmetology prices — Radeski",
       desc: "Radeski price list: consultations, IPL, laser hair removal, Botox and more in Fergana and Kokand.",
       keywords: "dermatologist price Fergana, dermatologist price Kokand, IPL price, Botox cost, cosmetology prices",
     },
