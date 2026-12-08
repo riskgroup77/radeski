@@ -102,6 +102,16 @@ import { HEAD_LICE_ARTICLE_CATALOG } from './articles/headLiceArticle';
 import { RAZOR_BUMPS_ARTICLE_CATALOG } from './articles/razorBumpsArticle';
 import { INTERTRIGO_ARTICLE_CATALOG } from './articles/intertrigoArticle';
 import { FOOT_ODOR_ARTICLE_CATALOG } from './articles/footOdorArticle';
+import { DANDRUFF_ARTICLE_CATALOG } from './articles/dandruffArticle';
+import { HIDRADENITIS_ARTICLE_CATALOG } from './articles/hidradenitisArticle';
+import { LIPOMA_ARTICLE_CATALOG } from './articles/lipomaArticle';
+import { EPIDERMOID_CYST_ARTICLE_CATALOG } from './articles/epidermoidCystArticle';
+import { CHERRY_ANGIOMA_ARTICLE_CATALOG } from './articles/cherryAngiomaArticle';
+import { FRECKLES_LENTIGO_ARTICLE_CATALOG } from './articles/frecklesLentigoArticle';
+import { IMPETIGO_ARTICLE_CATALOG } from './articles/impetigoArticle';
+import { PITYRIASIS_ALBA_ARTICLE_CATALOG } from './articles/pityriasisAlbaArticle';
+import { HIRSUTISM_ARTICLE_CATALOG } from './articles/hirsutismArticle';
+import { KERATOSIS_PILARIS_ARTICLE_CATALOG } from './articles/keratosisPilarisArticle';
 import { LASER_SCAR_RESURFACING_ARTICLE_CATALOG } from './articles/laserScarResurfacingArticle';
 import { ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE_CATALOG } from './articles/acneDermatologistVsCosmetologistArticle';
 import { ROSACEA_RADESKI_ARTICLE_CATALOG } from './articles/rosaceaRadeskiArticle';
@@ -256,6 +266,16 @@ export const ARTICLE_RICH_CATALOG: Record<string, LocalizedArticleCatalog> = {
   'razor-bumps': RAZOR_BUMPS_ARTICLE_CATALOG,
   'intertrigo': INTERTRIGO_ARTICLE_CATALOG,
   'foot-odor': FOOT_ODOR_ARTICLE_CATALOG,
+  'dandruff': DANDRUFF_ARTICLE_CATALOG,
+  'hidradenitis': HIDRADENITIS_ARTICLE_CATALOG,
+  'lipoma': LIPOMA_ARTICLE_CATALOG,
+  'epidermoid-cyst': EPIDERMOID_CYST_ARTICLE_CATALOG,
+  'cherry-angioma': CHERRY_ANGIOMA_ARTICLE_CATALOG,
+  'freckles-lentigo': FRECKLES_LENTIGO_ARTICLE_CATALOG,
+  'impetigo': IMPETIGO_ARTICLE_CATALOG,
+  'pityriasis-alba': PITYRIASIS_ALBA_ARTICLE_CATALOG,
+  'hirsutism': HIRSUTISM_ARTICLE_CATALOG,
+  'keratosis-pilaris': KERATOSIS_PILARIS_ARTICLE_CATALOG,
   'laser-scar-resurfacing': LASER_SCAR_RESURFACING_ARTICLE_CATALOG,
   'acne-dermatologist-vs-cosmetologist': ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE_CATALOG,
   'rosacea-radeski': ROSACEA_RADESKI_ARTICLE_CATALOG,

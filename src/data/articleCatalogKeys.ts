@@ -345,6 +345,16 @@ export const ARTICLE_CATALOG_KEYWORDS: Record<string, string[]> = {
   'razor-bumps': ['art-soqoldan-keyingi-toshma', 'soqoldan-keyingi-toshma'],
   'intertrigo': ['art-teri-burmalari-bichilish', 'teri-burmalari-bichilish'],
   'foot-odor': ['art-oyoq-terlashi-hidi', 'oyoq-terlashi-hidi'],
+  'dandruff': ['art-kepak-perxot', 'kepak-perxot'],
+  'hidradenitis': ['art-gidradenit', 'gidradenit'],
+  'lipoma': ['art-lipoma', 'lipoma'],
+  'epidermoid-cyst': ['art-ateroma-kista', 'ateroma-kista'],
+  'cherry-angioma': ['art-qizil-xollar-angioma', 'qizil-xollar-angioma'],
+  'freckles-lentigo': ['art-sepkil-lentigo', 'sepkil-lentigo'],
+  'impetigo': ['art-impetigo-bolalarda', 'impetigo-bolalarda'],
+  'pityriasis-alba': ['art-bolalarda-oq-doglar', 'bolalarda-oq-doglar'],
+  'hirsutism': ['art-hirsutizm', 'hirsutizm'],
+  'keratosis-pilaris': ['art-keratoz-pilyaris', 'keratoz-pilyaris'],
   'nail-fungus': ['art-tirnoq-zamburugi', 'tirnoq-zamburugi', 'грибок ногтей (онихомикоз)', 'nail fungus (onychomycosis)'],
   // Matched by its own ids, which are longer than the 'adult-acne' phrases in its title.
   'seborrheic-dermatitis': [

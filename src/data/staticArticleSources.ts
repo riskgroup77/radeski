@@ -102,6 +102,16 @@ import { HEAD_LICE_ARTICLE } from './articles/headLiceArticle';
 import { RAZOR_BUMPS_ARTICLE } from './articles/razorBumpsArticle';
 import { INTERTRIGO_ARTICLE } from './articles/intertrigoArticle';
 import { FOOT_ODOR_ARTICLE } from './articles/footOdorArticle';
+import { DANDRUFF_ARTICLE } from './articles/dandruffArticle';
+import { HIDRADENITIS_ARTICLE } from './articles/hidradenitisArticle';
+import { LIPOMA_ARTICLE } from './articles/lipomaArticle';
+import { EPIDERMOID_CYST_ARTICLE } from './articles/epidermoidCystArticle';
+import { CHERRY_ANGIOMA_ARTICLE } from './articles/cherryAngiomaArticle';
+import { FRECKLES_LENTIGO_ARTICLE } from './articles/frecklesLentigoArticle';
+import { IMPETIGO_ARTICLE } from './articles/impetigoArticle';
+import { PITYRIASIS_ALBA_ARTICLE } from './articles/pityriasisAlbaArticle';
+import { HIRSUTISM_ARTICLE } from './articles/hirsutismArticle';
+import { KERATOSIS_PILARIS_ARTICLE } from './articles/keratosisPilarisArticle';
 import { LASER_SCAR_RESURFACING_ARTICLE } from './articles/laserScarResurfacingArticle';
 import { ACNE_DERMATOLOGIST_VS_COSMETOLOGIST_ARTICLE } from './articles/acneDermatologistVsCosmetologistArticle';
 import { ROSACEA_RADESKI_ARTICLE } from './articles/rosaceaRadeskiArticle';
@@ -203,6 +213,16 @@ export const STATIC_ARTICLE_SOURCES: Article[] = [
   RAZOR_BUMPS_ARTICLE,
   INTERTRIGO_ARTICLE,
   FOOT_ODOR_ARTICLE,
+  DANDRUFF_ARTICLE,
+  HIDRADENITIS_ARTICLE,
+  LIPOMA_ARTICLE,
+  EPIDERMOID_CYST_ARTICLE,
+  CHERRY_ANGIOMA_ARTICLE,
+  FRECKLES_LENTIGO_ARTICLE,
+  IMPETIGO_ARTICLE,
+  PITYRIASIS_ALBA_ARTICLE,
+  HIRSUTISM_ARTICLE,
+  KERATOSIS_PILARIS_ARTICLE,
   NEW_YEAR_SKIN_PLAN_ARTICLE,
   DARK_CIRCLES_ARTICLE,
   BRITTLE_NAILS_ARTICLE,

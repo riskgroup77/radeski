@@ -349,11 +349,11 @@ function ingrownNailLanding(city: LocalSeoCity): LocalCommercialLanding {
 
 function buildKokandLandings(): LocalCommercialLanding[] {
   return [
-    specialistLanding('qoqon', 'dermatolog', 'dermatologiya', L('Dermatolog', 'Дерматолог', 'Dermatologist'), ['art-kontakt-dermatit', 'art-sovuq-urishi', 'art-teri-burmalari-bichilish', 'art-ksantelazma', 'art-qol-terisi-yorilishi', 'art-rang-barang-temiratki', 'art-keloid-chandiq', 'art-dermatolog-qabuliga-tayyorgarlik', 'art-bolalarda-atopik-dermatit', 'art-chipqon-follikulit', 'art-sovuq-allergiyasi', 'art-orab-oluvchi-temiratki', 'art-qizil-yassi-temiratki', 'art-lablar-yorilishi-xeylit', 'art-akne', 'art-akne-u-vzroslykh', 'art-seboreyali-dermatit', 'art-ekzema', 'art-gerpes', 'art-psoriasis-daavlin-kokand']),
-    pediatricDermatologistLanding('qoqon', ['art-taglik-dermatiti', 'art-bosh-biti', 'art-gemangioma-bolalarda', 'art-bolalarda-bosh-temiratkisi', 'art-bolalarda-atopik-dermatit', 'art-bolalarda-teri-toshmalari', 'art-bolalarda-sogal-lazer-radeski', 'art-bolalarda-sogal-co2-deka', 'art-alopecia-areata-klinik-holat']),
-    specialistLanding('qoqon', 'trixolog', 'trihologiya-centr-lechenie-volos', L('Trixolog', 'Трихолог', 'Trichologist'), ['art-telogen-effluviy', 'art-sochning-erta-oqarishi', 'art-bolalarda-bosh-temiratkisi', 'art-bosh-terisi-qichishi', 'art-bosh-terisi-psoriazi', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-alopecia-areata-klinik-holat', 'art-plazmotorapiya-soch-prp']),
+    specialistLanding('qoqon', 'dermatolog', 'dermatologiya', L('Dermatolog', 'Дерматолог', 'Dermatologist'), ['art-gidradenit', 'art-keratoz-pilyaris', 'art-kontakt-dermatit', 'art-sovuq-urishi', 'art-teri-burmalari-bichilish', 'art-ksantelazma', 'art-qol-terisi-yorilishi', 'art-rang-barang-temiratki', 'art-keloid-chandiq', 'art-dermatolog-qabuliga-tayyorgarlik', 'art-bolalarda-atopik-dermatit', 'art-chipqon-follikulit', 'art-sovuq-allergiyasi', 'art-orab-oluvchi-temiratki', 'art-qizil-yassi-temiratki', 'art-lablar-yorilishi-xeylit', 'art-akne', 'art-akne-u-vzroslykh', 'art-seboreyali-dermatit', 'art-ekzema', 'art-gerpes', 'art-psoriasis-daavlin-kokand']),
+    pediatricDermatologistLanding('qoqon', ['art-impetigo-bolalarda', 'art-bolalarda-oq-doglar', 'art-taglik-dermatiti', 'art-bosh-biti', 'art-gemangioma-bolalarda', 'art-bolalarda-bosh-temiratkisi', 'art-bolalarda-atopik-dermatit', 'art-bolalarda-teri-toshmalari', 'art-bolalarda-sogal-lazer-radeski', 'art-bolalarda-sogal-co2-deka', 'art-alopecia-areata-klinik-holat']),
+    specialistLanding('qoqon', 'trixolog', 'trihologiya-centr-lechenie-volos', L('Trixolog', 'Трихолог', 'Trichologist'), ['art-kepak-perxot', 'art-telogen-effluviy', 'art-sochning-erta-oqarishi', 'art-bolalarda-bosh-temiratkisi', 'art-bosh-terisi-qichishi', 'art-bosh-terisi-psoriazi', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-alopecia-areata-klinik-holat', 'art-plazmotorapiya-soch-prp']),
     specialistLanding('qoqon', 'podolog', 'clinika-patologii-nogtej', L('Podolog', 'Подолог', 'Podiatrist'), ['art-oyoq-terlashi-hidi', 'art-tirnoq-osti-sogal', 'art-tirnoq-psoriazi', 'art-podolog-kim', 'art-mort-tirnoqlar', 'art-plantar-sogal', 'art-ichga-osgan-tirnoq', 'art-tirnoq-rangi-ozgarishi', 'art-qadoq-va-kesak', 'art-tovon-yoriqlari', 'art-diabetda-oyoq-parvarishi', 'art-tirnoq-zamburugi', 'art-teri-zamburugi', 'art-onixokriptoz-klinik-holat']),
-    kosmetologLanding('qoqon', ['art-qishda-quyoshdan-himoya', 'art-soqoldan-keyingi-toshma', 'art-tatuirovka-olib-tashlash', 'art-keloid-chandiq', 'art-apparatli-kosmetologiya', 'art-yuz-tozalash-turlari', 'art-botoks-yoki-filler', 'art-yangi-yil-yuz-parvarishi', 'art-koz-osti-qorayishi', 'art-kimyoviy-piling', 'art-oyoqdagi-tomir-tori', 'art-pigment-doglari-qishda', 'art-giperhidroz', 'art-karbon-piling', 'art-milium', 'art-qishda-teri-parvarishi', 'art-striya', 'art-akne-dermatolog-kosmetolog', 'art-lasemd-ultra-kokand', 'art-hollywood-spectra-poralar-radeski', 'art-biorevitalizatsiya-radeski']),
+    kosmetologLanding('qoqon', ['art-sepkil-lentigo', 'art-qizil-xollar-angioma', 'art-hirsutizm', 'art-qishda-quyoshdan-himoya', 'art-soqoldan-keyingi-toshma', 'art-tatuirovka-olib-tashlash', 'art-keloid-chandiq', 'art-apparatli-kosmetologiya', 'art-yuz-tozalash-turlari', 'art-botoks-yoki-filler', 'art-yangi-yil-yuz-parvarishi', 'art-koz-osti-qorayishi', 'art-kimyoviy-piling', 'art-oyoqdagi-tomir-tori', 'art-pigment-doglari-qishda', 'art-giperhidroz', 'art-karbon-piling', 'art-milium', 'art-qishda-teri-parvarishi', 'art-striya', 'art-akne-dermatolog-kosmetolog', 'art-lasemd-ultra-kokand', 'art-hollywood-spectra-poralar-radeski', 'art-biorevitalizatsiya-radeski']),
     ingrownNailLanding('qoqon'),
     treatmentLanding('qoqon', 'akne-davolash', 'dermatologiya', {
       name: L('Akne davolash', 'Лечение акне', 'Acne treatment'),
@@ -379,7 +379,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
       methods: [L('Podolog ko‘rigi', 'Осмотр подолога', 'Podiatrist exam'), L('Kompleks terapiya', 'Комплексная терапия', 'Combined therapy')],
     }),
     treatmentLanding('qoqon', 'osma-olib-tashlash', 'dermatoonkologiya', {
-      articleRouteKeys: ['art-xol-olib-tashlash', 'art-seboreyali-keratoz', 'art-papilloma-olib-tashlash'],
+      articleRouteKeys: ['art-lipoma', 'art-ateroma-kista', 'art-xol-olib-tashlash', 'art-seboreyali-keratoz', 'art-papilloma-olib-tashlash'],
       name: L("O'sma olib tashlash", 'Удаление новообразований', 'Lesion removal'),
       promoSlug: 'dermataskopiya',
       problem: L("Teri o'smalarini vaqtida baholash muhim.", 'Своевременная оценка образований важна.', 'Timely lesion assessment matters.'),
@@ -399,7 +399,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
     treatmentLanding('qoqon', 'vitiligo-davolash', 'dermatologiya', {
       name: L('Vitiligo davolash', 'Лечение витилиго', 'Vitiligo treatment'),
       conditionSlug: 'vitiligo',
-      articleRouteKeys: ['art-vitiligo-belgilari', 'art-vitiligo-daavlin'],
+      articleRouteKeys: ['art-bolalarda-oq-doglar', 'art-vitiligo-belgilari', 'art-vitiligo-daavlin'],
       problem: L('Vitiligo pigment yo‘qolishi bilan kechadi.', 'Витилиго — потеря пигмента.', 'Vitiligo involves pigment loss.'),
       whoFor: [L('Oq dog‘lar', 'Белые пятна', 'White patches')],
       methods: [L('Fototerapiya', 'Фототерапия', 'Phototherapy'), L('Kuzatuv', 'Наблюдение', 'Follow-up')],
@@ -416,7 +416,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
       name: L('Pigmentatsiya davolash', 'Лечение пигментации', 'Pigmentation treatment'),
       conditionSlug: 'teri-doglari',
       promoSlug: 'ipl',
-      articleRouteKeys: ['art-qishda-quyoshdan-himoya', 'art-koz-osti-qorayishi', 'art-pigment-doglari-qishda', 'art-melazma', 'art-lasemd-ultra-kokand', 'art-ipl-lumecca-pigmentatsiya-radeski'],
+      articleRouteKeys: ['art-sepkil-lentigo', 'art-qishda-quyoshdan-himoya', 'art-koz-osti-qorayishi', 'art-pigment-doglari-qishda', 'art-melazma', 'art-lasemd-ultra-kokand', 'art-ipl-lumecca-pigmentatsiya-radeski'],
       problem: L('Pigment dog‘lari va melasma.', 'Пигментные пятна и мелазма.', 'Pigment spots and melasma.'),
       whoFor: [L('Dog‘lar va postakne', 'Пятна и постакне', 'Spots and post-acne')],
       methods: [L('IPL/lazer', 'IPL/лазер', 'IPL/laser'), L('SPF parvarish', 'SPF и уход', 'SPF and care')],
@@ -424,7 +424,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
     treatmentLanding('qoqon', 'lazer-epilyatsiya', 'lazernaya-epilyaciya', {
       name: L('Lazer epilyatsiya', 'Лазерная эпиляция', 'Laser hair removal'),
       promoSlug: 'lazer-epilyatsiya',
-      articleRouteKeys: ['art-soqoldan-keyingi-toshma', 'art-lazer-epilyatsiya-kuz-qish', 'art-deka-moveo-fergana-faq', 'art-lazer-epilyatsiya-samara-xatolar'],
+      articleRouteKeys: ['art-hirsutizm', 'art-soqoldan-keyingi-toshma', 'art-lazer-epilyatsiya-kuz-qish', 'art-deka-moveo-fergana-faq', 'art-lazer-epilyatsiya-samara-xatolar'],
       problem: L('Ortiqcha tukni uzoq muddat kamaytirish.', 'Длительное уменьшение роста волос.', 'Long-term hair reduction.'),
       whoFor: [L('Barcha anatomik zonalar', 'Все зоны', 'All body areas')],
       methods: [L('DEKA MOVEO lazer', 'Лазер DEKA MOVEO', 'DEKA MOVEO laser'), L('Kurs rejasi', 'Курс процедур', 'Treatment course')],
@@ -455,7 +455,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
     }),
     treatmentLanding('qoqon', 'trixoskopiya', 'trihologiya-centr-lechenie-volos', {
       name: L('Trixoskopiya', 'Трихоскопия', 'Trichoscopy'),
-      articleRouteKeys: ['art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-alopecia-areata-klinik-holat'],
+      articleRouteKeys: ['art-kepak-perxot', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-alopecia-areata-klinik-holat'],
       problem: L("Soch va bosh terisi holatini kattalashtirib ko'rish.", 'Увеличенный осмотр волос и кожи головы.', 'Magnified exam of scalp and hair.'),
       whoFor: [L("Soch to'kilishi shubhasi", 'Подозрение на выпадение', 'Suspected hair loss')],
       methods: [L('Raqamli trixoskop', 'Цифровой трихоскоп', 'Digital trichoscope'), L('Trixolog xulosasi', 'Заключение трихолога', 'Trichologist report')],
@@ -494,7 +494,7 @@ function buildKokandLandings(): LocalCommercialLanding[] {
     treatmentLanding('qoqon', 'lazer-tomir', 'apparatnaya-kosmetologiya', {
       name: L('Lazer bilan tomir olib tashlash', 'Удаление сосудов лазером', 'Laser vascular removal'),
       conditionSlug: 'yuz-qizarishi',
-      articleRouteKeys: ['art-kuperoz', 'art-oyoqdagi-tomir-tori', 'art-derma-v-vascular'],
+      articleRouteKeys: ['art-qizil-xollar-angioma', 'art-kuperoz', 'art-oyoqdagi-tomir-tori', 'art-derma-v-vascular'],
       problem: L('Tomirlar va qizarish.', 'Сосудистая сетка и покраснение.', 'Vessels and redness.'),
       whoFor: [L('Kuperoz/rozasea', 'Купероз/розацеа', 'Couperose/rosacea')],
       methods: [L('Derma V', 'Derma V', 'Derma V')],
@@ -504,11 +504,11 @@ function buildKokandLandings(): LocalCommercialLanding[] {
 
 function buildFerganaLandings(): LocalCommercialLanding[] {
   return [
-    specialistLanding('fargona', 'dermatolog', 'dermatologiya', L('Dermatolog', 'Дерматолог', 'Dermatologist'), ['art-kontakt-dermatit', 'art-sovuq-urishi', 'art-teri-burmalari-bichilish', 'art-ksantelazma', 'art-qol-terisi-yorilishi', 'art-rang-barang-temiratki', 'art-keloid-chandiq', 'art-dermatolog-qabuliga-tayyorgarlik', 'art-bolalarda-atopik-dermatit', 'art-chipqon-follikulit', 'art-sovuq-allergiyasi', 'art-orab-oluvchi-temiratki', 'art-qizil-yassi-temiratki', 'art-lablar-yorilishi-xeylit', 'art-akne', 'art-akne-u-vzroslykh', 'art-seboreyali-dermatit', 'art-ekzema', 'art-gerpes', 'art-ipl-terapiya']),
-    pediatricDermatologistLanding('fargona', ['art-taglik-dermatiti', 'art-bosh-biti', 'art-gemangioma-bolalarda', 'art-bolalarda-bosh-temiratkisi', 'art-bolalarda-atopik-dermatit', 'art-bolalarda-teri-toshmalari', 'art-bolalarda-sogal-lazer-radeski', 'art-bolalarda-sogal-co2-deka', 'art-alopecia-areata-klinik-holat']),
-    specialistLanding('fargona', 'trixolog', 'trihologiya-centr-lechenie-volos', L('Trixolog', 'Трихолог', 'Trichologist'), ['art-telogen-effluviy', 'art-sochning-erta-oqarishi', 'art-bolalarda-bosh-temiratkisi', 'art-bosh-terisi-qichishi', 'art-bosh-terisi-psoriazi', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-plazmotorapiya-soch-prp']),
+    specialistLanding('fargona', 'dermatolog', 'dermatologiya', L('Dermatolog', 'Дерматолог', 'Dermatologist'), ['art-gidradenit', 'art-keratoz-pilyaris', 'art-kontakt-dermatit', 'art-sovuq-urishi', 'art-teri-burmalari-bichilish', 'art-ksantelazma', 'art-qol-terisi-yorilishi', 'art-rang-barang-temiratki', 'art-keloid-chandiq', 'art-dermatolog-qabuliga-tayyorgarlik', 'art-bolalarda-atopik-dermatit', 'art-chipqon-follikulit', 'art-sovuq-allergiyasi', 'art-orab-oluvchi-temiratki', 'art-qizil-yassi-temiratki', 'art-lablar-yorilishi-xeylit', 'art-akne', 'art-akne-u-vzroslykh', 'art-seboreyali-dermatit', 'art-ekzema', 'art-gerpes', 'art-ipl-terapiya']),
+    pediatricDermatologistLanding('fargona', ['art-impetigo-bolalarda', 'art-bolalarda-oq-doglar', 'art-taglik-dermatiti', 'art-bosh-biti', 'art-gemangioma-bolalarda', 'art-bolalarda-bosh-temiratkisi', 'art-bolalarda-atopik-dermatit', 'art-bolalarda-teri-toshmalari', 'art-bolalarda-sogal-lazer-radeski', 'art-bolalarda-sogal-co2-deka', 'art-alopecia-areata-klinik-holat']),
+    specialistLanding('fargona', 'trixolog', 'trihologiya-centr-lechenie-volos', L('Trixolog', 'Трихолог', 'Trichologist'), ['art-kepak-perxot', 'art-telogen-effluviy', 'art-sochning-erta-oqarishi', 'art-bolalarda-bosh-temiratkisi', 'art-bosh-terisi-qichishi', 'art-bosh-terisi-psoriazi', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-plazmotorapiya-soch-prp']),
     specialistLanding('fargona', 'podolog', 'clinika-patologii-nogtej', L('Podolog', 'Подолог', 'Podiatrist'), ['art-oyoq-terlashi-hidi', 'art-tirnoq-osti-sogal', 'art-tirnoq-psoriazi', 'art-podolog-kim', 'art-mort-tirnoqlar', 'art-plantar-sogal', 'art-ichga-osgan-tirnoq', 'art-tirnoq-rangi-ozgarishi', 'art-qadoq-va-kesak', 'art-tovon-yoriqlari', 'art-diabetda-oyoq-parvarishi', 'art-tirnoq-zamburugi', 'art-teri-zamburugi', 'art-onixokriptoz-klinik-holat']),
-    kosmetologLanding('fargona', ['art-qishda-quyoshdan-himoya', 'art-soqoldan-keyingi-toshma', 'art-tatuirovka-olib-tashlash', 'art-keloid-chandiq', 'art-apparatli-kosmetologiya', 'art-yuz-tozalash-turlari', 'art-botoks-yoki-filler', 'art-yangi-yil-yuz-parvarishi', 'art-koz-osti-qorayishi', 'art-kimyoviy-piling', 'art-oyoqdagi-tomir-tori', 'art-pigment-doglari-qishda', 'art-giperhidroz', 'art-karbon-piling', 'art-milium', 'art-qishda-teri-parvarishi', 'art-striya', 'art-melazma', 'art-akne-dermatolog-kosmetolog', 'art-hollywood-spectra-poralar-radeski', 'art-ipl-lumecca-pigmentatsiya-radeski', 'art-biorevitalizatsiya-radeski']),
+    kosmetologLanding('fargona', ['art-sepkil-lentigo', 'art-qizil-xollar-angioma', 'art-hirsutizm', 'art-qishda-quyoshdan-himoya', 'art-soqoldan-keyingi-toshma', 'art-tatuirovka-olib-tashlash', 'art-keloid-chandiq', 'art-apparatli-kosmetologiya', 'art-yuz-tozalash-turlari', 'art-botoks-yoki-filler', 'art-yangi-yil-yuz-parvarishi', 'art-koz-osti-qorayishi', 'art-kimyoviy-piling', 'art-oyoqdagi-tomir-tori', 'art-pigment-doglari-qishda', 'art-giperhidroz', 'art-karbon-piling', 'art-milium', 'art-qishda-teri-parvarishi', 'art-striya', 'art-melazma', 'art-akne-dermatolog-kosmetolog', 'art-hollywood-spectra-poralar-radeski', 'art-ipl-lumecca-pigmentatsiya-radeski', 'art-biorevitalizatsiya-radeski']),
     ingrownNailLanding('fargona'),
     treatmentLanding('fargona', 'akne-davolash', 'dermatologiya', {
       name: L('Akne davolash', 'Лечение акне', 'Acne treatment'),
@@ -530,7 +530,7 @@ function buildFerganaLandings(): LocalCommercialLanding[] {
     treatmentLanding('fargona', 'vitiligo-davolash', 'dermatologiya', {
       name: L('Vitiligo davolash', 'Лечение витилиго', 'Vitiligo treatment'),
       conditionSlug: 'vitiligo',
-      articleRouteKeys: ['art-vitiligo-belgilari', 'art-vitiligo-daavlin'],
+      articleRouteKeys: ['art-bolalarda-oq-doglar', 'art-vitiligo-belgilari', 'art-vitiligo-daavlin'],
       problem: L('Pigment yo‘qolishi.', 'Потеря пигмента.', 'Pigment loss.'),
       whoFor: [L('Vitiligo', 'Витилиго', 'Vitiligo')],
       methods: [L('Fototerapiya', 'Фототерапия', 'Phototherapy')],
@@ -696,7 +696,7 @@ function buildFerganaLandings(): LocalCommercialLanding[] {
       methods: [L('Dermatoskop', 'Дерматоскоп', 'Dermoscope')],
     }),
     treatmentLanding('fargona', 'osma-olib-tashlash', 'dermatoonkologiya', {
-      articleRouteKeys: ['art-xol-olib-tashlash', 'art-seboreyali-keratoz', 'art-papilloma-olib-tashlash'],
+      articleRouteKeys: ['art-lipoma', 'art-ateroma-kista', 'art-xol-olib-tashlash', 'art-seboreyali-keratoz', 'art-papilloma-olib-tashlash'],
       name: L("O'sma olib tashlash", 'Удаление новообразований', 'Lesion removal'),
       promoSlug: 'dermataskopiya',
       problem: L("O'smalar.", 'Новообразования.', 'Lesions.'),
@@ -720,7 +720,7 @@ function buildFerganaLandings(): LocalCommercialLanding[] {
       methods: [L('InMode IPL / Lumecca', 'InMode IPL / Lumecca', 'InMode IPL / Lumecca')],
     }),
     treatmentLanding('fargona', 'pigmentatsiya', 'apparatnaya-kosmetologiya', {
-      articleRouteKeys: ['art-qishda-quyoshdan-himoya', 'art-koz-osti-qorayishi', 'art-pigment-doglari-qishda', 'art-melazma'],
+      articleRouteKeys: ['art-sepkil-lentigo', 'art-qishda-quyoshdan-himoya', 'art-koz-osti-qorayishi', 'art-pigment-doglari-qishda', 'art-melazma'],
       name: L('Pigmentatsiya davolash', 'Лечение пигментации', 'Pigmentation treatment'),
       conditionSlug: 'teri-doglari',
       promoSlug: 'ipl',
@@ -731,7 +731,7 @@ function buildFerganaLandings(): LocalCommercialLanding[] {
     treatmentLanding('fargona', 'lazer-tomir', 'apparatnaya-kosmetologiya', {
       name: L('Lazer bilan tomir olib tashlash', 'Удаление сосудов лазером', 'Laser vascular removal'),
       conditionSlug: 'yuz-qizarishi',
-      articleRouteKeys: ['art-kuperoz', 'art-oyoqdagi-tomir-tori', 'art-derma-v-vascular'],
+      articleRouteKeys: ['art-qizil-xollar-angioma', 'art-kuperoz', 'art-oyoqdagi-tomir-tori', 'art-derma-v-vascular'],
       problem: L('Tomirlar.', 'Сосуды.', 'Vessels.'),
       whoFor: [L('Kuperoz', 'Купероз', 'Couperose')],
       methods: [L('Derma V', 'Derma V', 'Derma V')],
@@ -739,14 +739,14 @@ function buildFerganaLandings(): LocalCommercialLanding[] {
     treatmentLanding('fargona', 'lazer-epilyatsiya', 'lazernaya-epilyaciya', {
       name: L('Lazer epilyatsiya', 'Лазерная эпиляция', 'Laser hair removal'),
       promoSlug: 'lazer-epilyatsiya',
-      articleRouteKeys: ['art-soqoldan-keyingi-toshma', 'art-lazer-epilyatsiya-kuz-qish', 'art-deka-moveo-fergana-faq', 'art-lazer-epilyatsiya-samara-xatolar'],
+      articleRouteKeys: ['art-hirsutizm', 'art-soqoldan-keyingi-toshma', 'art-lazer-epilyatsiya-kuz-qish', 'art-deka-moveo-fergana-faq', 'art-lazer-epilyatsiya-samara-xatolar'],
       problem: L('Ortiqcha tuk.', 'Избыточный рост волос.', 'Unwanted hair.'),
       whoFor: [L('Barcha zonalar', 'Все зоны', 'All zones')],
       methods: [L('DEKA MOVEO', 'DEKA MOVEO', 'DEKA MOVEO')],
     }),
     treatmentLanding('fargona', 'trixoskopiya', 'trihologiya-centr-lechenie-volos', {
       name: L('Trixoskopiya', 'Трихоскопия', 'Trichoscopy'),
-      articleRouteKeys: ['art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-plazmotorapiya-soch-prp'],
+      articleRouteKeys: ['art-kepak-perxot', 'art-erkaklarda-soch-tokilishi', 'art-ayollarda-soch-tokilishi', 'art-trixolog-trixoskopiya', 'art-plazmotorapiya-soch-prp'],
       problem: L("Soch holatini kattalashtirib baholash.", 'Увеличенная оценка состояния волос.', 'Magnified hair assessment.'),
       whoFor: [L("Soch to'kilishi", 'Выпадение волос', 'Hair loss')],
       methods: [L('Raqamli trixoskop', 'Цифровой трихоскоп', 'Digital trichoscope')],

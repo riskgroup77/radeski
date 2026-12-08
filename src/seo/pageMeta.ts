@@ -855,6 +855,206 @@ export const ARTICLE_SEO_OVERRIDES: Partial<
         'sweaty feet, foot odour, plantar hyperhidrosis, iontophoresis, Daavlin Aquex, podiatrist Fergana, Radeski Skin Clinic',
     },
   },
+  'art-kepak-perxot': {
+    uz: {
+      title: 'Kepak (perxot): sabablari va davolash',
+      desc: "Kepak (perxot) nega paydo bo'ladi va qishda kuchayadi, seboreyali dermatit va psoriazdan farqi, shampunni to'g'ri ishlatish va trixolog.",
+      keywords:
+        "kepak, perxot, bosh terisi po'st tashlashi, kepakka qarshi shampun, seboreyali dermatit, trixolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Перхоть: причины, шампуни и лечение',
+      desc: 'Почему появляется перхоть и усиливается зимой, чем отличается от себорейного дерматита и псориаза, как пользоваться шампунем и когда к трихологу.',
+      keywords:
+        'перхоть, шелушение кожи головы, шампунь от перхоти, себорейный дерматит, трихолог Фергана, Коканд, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Dandruff: Causes, Shampoos and Treatment',
+      desc: 'Why dandruff appears and worsens in winter, how it differs from seborrhoeic dermatitis and psoriasis, using medicated shampoo and when to see a trichologist.',
+      keywords:
+        'dandruff, flaky scalp, anti-dandruff shampoo, seborrhoeic dermatitis, trichologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-gidradenit': {
+    uz: {
+      title: "Gidradenit: qo'ltiq ostida takroriy chipqonlar",
+      desc: "Qo'ltiq osti va chovda takrorlanadigan og'riqli chipqonlar: gidradenit belgilari, oddiy chipqondan farqi, davo bosqichlari va jarrohlik.",
+      keywords:
+        "gidradenit, qo'ltiq ostida chipqon, chovda chipqon, yiringli gidradenit, dermatolog Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Гидраденит: шишки в подмышках и паху',
+      desc: 'Повторяющиеся болезненные шишки в подмышках и паху: признаки гидраденита, отличие от фурункула, лечение по стадиям, хирургия и биологическая терапия.',
+      keywords:
+        'гидраденит, шишка в подмышке, фурункул в паху, гнойный гидраденит, акне инверса, дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Hidradenitis Suppurativa: Recurring Boils',
+      desc: 'Recurring painful lumps in the armpits and groin: signs of hidradenitis suppurativa, how it differs from a boil, treatment by stage and surgery.',
+      keywords:
+        'hidradenitis suppurativa, armpit boils, groin lumps, acne inversa, dermatologist Fergana, Kokand, Radeski Skin Clinic',
+    },
+  },
+  'art-lipoma': {
+    uz: {
+      title: 'Lipoma: teri ostidagi shish va olib tashlash',
+      desc: "Lipoma — teri ostidagi yumshoq shish: ateroma va limfa tugunidan farqi, xavfli belgilar, UZI va kapsula bilan jarrohlik yo'li bilan olib tashlash.",
+      keywords:
+        "lipoma, teri ostida shish, lipomani olib tashlash, yog' o'smasi, dermatoxirurg Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Липома: шишка под кожей и её удаление',
+      desc: 'Липома — мягкая шишка под кожей: отличие от атеромы и лимфоузла, тревожные признаки, УЗИ и хирургическое удаление вместе с капсулой.',
+      keywords:
+        'липома, шишка под кожей, удаление липомы, жировик, дерматохирург Фергана, Коканд, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Lipoma: A Lump Under the Skin and Removal',
+      desc: 'A lipoma is a soft lump under the skin: how it differs from a cyst and a lymph node, warning signs, ultrasound and surgical removal with the capsule.',
+      keywords:
+        'lipoma, lump under the skin, lipoma removal, fatty lump, dermatologic surgeon Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-ateroma-kista': {
+    uz: {
+      title: 'Ateroma (teri kistasi): sabablari va olib tashlash',
+      desc: "Ateroma (epidermal kista): qora nuqtali teri osti shishi, nega siqish mumkin emas, yallig'langanda nima qilish va devori bilan olib tashlash.",
+      keywords:
+        "ateroma, epidermal kista, teri kistasi, ateromani olib tashlash, yallig'langan ateroma, dermatoxirurg Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Атерома: причины и удаление кисты кожи',
+      desc: 'Атерома (эпидермальная киста): шишка с тёмной точкой под кожей, почему нельзя выдавливать, что делать при воспалении и удаление со стенкой.',
+      keywords:
+        'атерома, эпидермальная киста, киста кожи, удаление атеромы, воспаление атеромы, дерматохирург Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Epidermoid Cyst (Atheroma): Removal',
+      desc: 'Epidermoid cyst (atheroma): a lump with a dark dot under the skin, why not to squeeze it, what to do when inflamed and removal with its wall.',
+      keywords:
+        'epidermoid cyst, atheroma, skin cyst removal, sebaceous cyst, inflamed cyst, dermatologic surgeon Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-qizil-xollar-angioma': {
+    uz: {
+      title: 'Badandagi qizil xollar: xavflimi va olib tashlash',
+      desc: "Badandagi mayda qizil xollar — qizil angiomalar: xavflimi, petexiya va xoldan farqi, Derma V lazeri yoki radioto'lqin bilan olib tashlash.",
+      keywords:
+        "qizil xol, angioma, badanda qizil nuqtalar, angiomani olib tashlash, tomir lazeri, Derma V, kosmetolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Красные родинки на теле: опасны ли и удаление',
+      desc: 'Маленькие красные родинки на теле — вишнёвые ангиомы: опасны ли, отличие от петехий и родинок, удаление лазером Derma V или радиоволной.',
+      keywords:
+        'красные родинки, ангиома, красные точки на теле, удаление ангиомы, сосудистый лазер, Derma V, Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Red Moles (Cherry Angiomas): Removal',
+      desc: 'Small red moles on the body are cherry angiomas: are they dangerous, how they differ from petechiae and moles, removal by Derma V laser.',
+      keywords:
+        'red moles, cherry angioma, red spots on skin, angioma removal, vascular laser, Derma V, Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-sepkil-lentigo': {
+    uz: {
+      title: 'Sepkil va lentigo: farqi va lazer bilan davolash',
+      desc: "Sepkil va lentigo (quyosh dog'lari) farqi, melazma va xavfli dog'dan ajratish, nega qishda davolash qulay, Hollywood Spectra lazeri va IPL.",
+      keywords:
+        "sepkil, lentigo, quyosh dog'lari, pigment dog'lari, Hollywood Spectra, IPL, kosmetolog Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Веснушки и лентиго: разница и лечение лазером',
+      desc: 'Веснушки и лентиго: в чём разница, как отличить от мелазмы и опасного пятна, почему лечить зимой, лазер Hollywood Spectra и IPL.',
+      keywords:
+        'веснушки, лентиго, солнечные пятна, пигментные пятна, удаление веснушек, Hollywood Spectra, IPL, Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Freckles and Sun Spots: Laser Treatment',
+      desc: 'Freckles and lentigines: the difference, telling them from melasma and a worrying spot, why winter is the time to treat, Hollywood Spectra and IPL.',
+      keywords:
+        'freckles, lentigo, sun spots, pigment spots, freckle removal, Hollywood Spectra, IPL, Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-impetigo-bolalarda': {
+    uz: {
+      title: 'Bolalarda impetigo: belgilari va davolash',
+      desc: "Bolalarda impetigo: burun va og'iz atrofidagi asalrang qobiqlar, qanday yuqadi, malham bilan davolash va bog'chaga qachon qaytish mumkin.",
+      keywords:
+        "impetigo, bolalarda impetigo, asalrang qobiq, bolalarda teri infeksiyasi, bolalar dermatologi Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Импетиго у детей: признаки и лечение',
+      desc: 'Импетиго у детей: медовые корочки вокруг носа и рта, как передаётся, лечение мазью и антибиотиком, когда можно в детский сад.',
+      keywords:
+        'импетиго, импетиго у детей, медовые корочки, стрептодермия, инфекция кожи у ребёнка, детский дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Impetigo in Children: Signs and Treatment',
+      desc: 'Impetigo in children: honey-coloured crusts around the nose and mouth, how it spreads, treatment with ointment and when to return to kindergarten.',
+      keywords:
+        'impetigo, impetigo in children, honey crusts, child skin infection, paediatric dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-bolalarda-oq-doglar': {
+    uz: {
+      title: "Bola yuzidagi oq dog'lar: sabablari",
+      desc: "Bola yuzidagi oq dog'lar: oq temiratki (pitiriaz alba), vitiligodan farqi, Vud chirog'i, gijja haqidagi afsona va parvarish.",
+      keywords:
+        "bolalarda oq dog'lar, yuzda oq dog', oq temiratki, pitiriaz alba, vitiligo, bolalar dermatologi Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Белые пятна на лице у ребёнка: причины',
+      desc: 'Белые пятна на лице у ребёнка: белый лишай (питириаз альба), отличие от витилиго, лампа Вуда, миф о глистах и уход за кожей.',
+      keywords:
+        'белые пятна у ребёнка, белые пятна на лице, белый лишай, питириаз альба, витилиго, детский дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'White Patches on a Child’s Face: Causes',
+      desc: 'White patches on a child’s face: pityriasis alba, how it differs from vitiligo, the Wood’s lamp, the worms myth and skin care.',
+      keywords:
+        'white patches child face, pityriasis alba, vitiligo in children, pale patches, paediatric dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-hirsutizm': {
+    uz: {
+      title: "Ayollarda ortiqcha tuk o'sishi: girsutizm",
+      desc: 'Ayollarda iyak, lab va qorinda ortiqcha tuk: girsutizm sabablari, polikistoz tuxumdon, qaysi gormonal tahlillar kerak va lazer epilyatsiya.',
+      keywords:
+        "girsutizm, ayollarda ortiqcha tuk, iyakda tuk, polikistoz tuxumdon, lazer epilyatsiya Farg'ona, Qo'qon, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Гирсутизм: лишние волосы у женщин',
+      desc: 'Лишние волосы у женщин на подбородке, над губой и на животе: причины гирсутизма, СПКЯ, какие гормональные анализы нужны и лазерная эпиляция.',
+      keywords:
+        'гирсутизм, лишние волосы у женщин, волосы на подбородке, поликистоз яичников, лазерная эпиляция Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Hirsutism: Excess Hair Growth in Women',
+      desc: 'Excess hair on the chin, upper lip and abdomen in women: causes of hirsutism, PCOS, which hormone tests are needed, and laser hair removal.',
+      keywords:
+        'hirsutism, excess hair in women, chin hair, PCOS, hormone tests, laser hair removal Fergana, Radeski Skin Clinic',
+    },
+  },
+  'art-keratoz-pilyaris': {
+    uz: {
+      title: 'Follikulyar keratoz ("tovuq terisi")',
+      desc: "Yelka va sondagi g'adir-budur do'mboqchalar — follikulyar keratoz: nega qishda kuchayadi, mochevinali krem bilan parvarish va klinika.",
+      keywords:
+        "follikulyar keratoz, tovuq terisi, yelkada do'mboqchalar, quruq teri, mochevinali krem, dermatolog Farg'ona, Radeski Skin Clinic",
+    },
+    ru: {
+      title: 'Фолликулярный кератоз («гусиная кожа»)',
+      desc: 'Шершавые бугорки на плечах и бёдрах — фолликулярный кератоз: почему усиливается зимой, уход с мочевиной и кислотами, методы в клинике.',
+      keywords:
+        'фолликулярный кератоз, гусиная кожа, бугорки на плечах, сухая кожа, крем с мочевиной, дерматолог Фергана, Radeski Skin Clinic',
+    },
+    en: {
+      title: 'Keratosis Pilaris (“Chicken Skin”)',
+      desc: 'Rough bumps on the arms and thighs are keratosis pilaris: why it flares in winter, a routine with urea and acid creams, and clinic options.',
+      keywords:
+        'keratosis pilaris, chicken skin, bumps on arms, dry skin, urea cream, dermatologist Fergana, Radeski Skin Clinic',
+    },
+  },
   'art-qadoq-va-kesak': {
     uz: {
       title: "Qadoq va kesaklar: olib tashlash — Farg'ona, Qo'qon",

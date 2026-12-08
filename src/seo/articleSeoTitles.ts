@@ -171,6 +171,56 @@ export const ARTICLE_SEO_TITLES: Partial<Record<string, Partial<Record<Locale, s
     ru: 'Потливость и запах ног: причины и лечение',
     en: 'Sweaty, Smelly Feet: Causes and Treatment',
   },
+  'art-kepak-perxot': {
+    uz: 'Kepak (perxot): sabablari va davolash',
+    ru: 'Перхоть: причины, шампуни и лечение',
+    en: 'Dandruff: Causes, Shampoos and Treatment',
+  },
+  'art-gidradenit': {
+    uz: "Gidradenit: qo'ltiq ostida takroriy chipqonlar",
+    ru: 'Гидраденит: шишки в подмышках и паху',
+    en: 'Hidradenitis Suppurativa: Recurring Boils',
+  },
+  'art-lipoma': {
+    uz: 'Lipoma: teri ostidagi shish va olib tashlash',
+    ru: 'Липома: шишка под кожей и её удаление',
+    en: 'Lipoma: A Lump Under the Skin and Removal',
+  },
+  'art-ateroma-kista': {
+    uz: 'Ateroma (teri kistasi): sabablari va olib tashlash',
+    ru: 'Атерома: причины и удаление кисты кожи',
+    en: 'Epidermoid Cyst (Atheroma): Removal',
+  },
+  'art-qizil-xollar-angioma': {
+    uz: 'Badandagi qizil xollar: xavflimi va olib tashlash',
+    ru: 'Красные родинки на теле: опасны ли и удаление',
+    en: 'Red Moles (Cherry Angiomas): Removal',
+  },
+  'art-sepkil-lentigo': {
+    uz: 'Sepkil va lentigo: farqi va lazer bilan davolash',
+    ru: 'Веснушки и лентиго: разница и лечение лазером',
+    en: 'Freckles and Sun Spots: Laser Treatment',
+  },
+  'art-impetigo-bolalarda': {
+    uz: 'Bolalarda impetigo: belgilari va davolash',
+    ru: 'Импетиго у детей: признаки и лечение',
+    en: 'Impetigo in Children: Signs and Treatment',
+  },
+  'art-bolalarda-oq-doglar': {
+    uz: "Bola yuzidagi oq dog'lar: sabablari",
+    ru: 'Белые пятна на лице у ребёнка: причины',
+    en: 'White Patches on a Child’s Face: Causes',
+  },
+  'art-hirsutizm': {
+    uz: "Ayollarda ortiqcha tuk o'sishi: girsutizm",
+    ru: 'Гирсутизм: лишние волосы у женщин',
+    en: 'Hirsutism: Excess Hair Growth in Women',
+  },
+  'art-keratoz-pilyaris': {
+    uz: 'Follikulyar keratoz ("tovuq terisi")',
+    ru: 'Фолликулярный кератоз («гусиная кожа»)',
+    en: 'Keratosis Pilaris (“Chicken Skin”)',
+  },
   'art-akne-dermatolog-kosmetolog': {
     uz: "Akne: dermatologga yoki kosmetologga borish kerak?",
   },

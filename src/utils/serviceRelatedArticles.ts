@@ -4,7 +4,7 @@ import { filterPublicArticles } from './articles';
 
 /** Article catalog keys shown on service category pages (broad match). */
 export const SERVICE_CATEGORY_ARTICLE_KEYS: Record<string, string[]> = {
-  dermatologiya: ['dermatologist-visit', 'contact-dermatitis', 'frostbite', 'intertrigo', 'diaper-dermatitis', 'head-lice', 'hand-dermatitis', 'pityriasis-versicolor', 'nail-psoriasis', 'keloid-scar', 'scalp-itch', 'tongue-sores', 'furuncle', 'child-atopic-dermatitis', 'herpes-zoster', 'cold-allergy', 'vitiligo-guide', 'scalp-psoriasis', 'cheilitis', 'lichen-planus', 
+  dermatologiya: ['dermatologist-visit', 'hidradenitis', 'impetigo', 'pityriasis-alba', 'keratosis-pilaris', 'contact-dermatitis', 'frostbite', 'intertrigo', 'diaper-dermatitis', 'head-lice', 'hand-dermatitis', 'pityriasis-versicolor', 'nail-psoriasis', 'keloid-scar', 'scalp-itch', 'tongue-sores', 'furuncle', 'child-atopic-dermatitis', 'herpes-zoster', 'cold-allergy', 'vitiligo-guide', 'scalp-psoriasis', 'cheilitis', 'lichen-planus', 
     'acne',
     'adult-acne-dermatologist',
     'seborrheic-dermatitis',
@@ -51,7 +51,7 @@ export const SERVICE_CATEGORY_ARTICLE_KEYS: Record<string, string[]> = {
     'prp-lab-tests',
     'hair-transplant-contraindications',
   ],
-  'apparatnaya-kosmetologiya': ['device-cosmetology', 'winter-sunscreen', 'xanthelasma', 'foot-odor', 'tattoo-removal', 'infant-hemangioma', 'keloid-scar', 'facial-cleansing', 'couperose', 'new-year-skin-plan', 'plantar-warts', 'leg-veins', 'chemical-peel', 'pigment-spots-winter', 
+  'apparatnaya-kosmetologiya': ['device-cosmetology', 'freckles-lentigo', 'cherry-angioma', 'winter-sunscreen', 'xanthelasma', 'foot-odor', 'tattoo-removal', 'infant-hemangioma', 'keloid-scar', 'facial-cleansing', 'couperose', 'new-year-skin-plan', 'plantar-warts', 'leg-veins', 'chemical-peel', 'pigment-spots-winter', 
     'melasma',
     'carbon-peel',
     'milia',
@@ -81,8 +81,8 @@ export const SERVICE_CATEGORY_ARTICLE_KEYS: Record<string, string[]> = {
     'kontur-plastika-radeski',
     'plasmapheresis',
   ],
-  'lazernaya-epilyaciya': ['razor-bumps', 'laser-hair-removal-season', 'deka-moveo', 'deka-moveo-fergana-faq', 'lazer-epilyatsiya-samara-xatolar'],
-  'trihologiya-centr-lechenie-volos': ['telogen-effluvium', 'scalp-itch', 'grey-hair', 'child-scalp-ringworm', 'hair-transplant-fue-dhi', 'hair-transplant-aftercare', 'hair-transplant-complications', 'beard-transplant', 'mesotherapy', 'scalp-psoriasis', 
+  'lazernaya-epilyaciya': ['hirsutism', 'razor-bumps', 'laser-hair-removal-season', 'deka-moveo', 'deka-moveo-fergana-faq', 'lazer-epilyatsiya-samara-xatolar'],
+  'trihologiya-centr-lechenie-volos': ['dandruff', 'telogen-effluvium', 'scalp-itch', 'grey-hair', 'child-scalp-ringworm', 'hair-transplant-fue-dhi', 'hair-transplant-aftercare', 'hair-transplant-complications', 'beard-transplant', 'mesotherapy', 'scalp-psoriasis', 
     'female-hair-loss',
     'male-hair-loss',
     'trichologist-trichoscopy',
@@ -103,7 +103,7 @@ export const SERVICE_CATEGORY_ARTICLE_KEYS: Record<string, string[]> = {
     'tongue-scc',
     'penile-scc',
   ],
-  'hirurgicheskaya-dermatologiya': ['xanthelasma', 'actinic-keratosis', 'mole-removal', 'subungual-wart', 'keloid-scar', 'melanoma', 
+  'hirurgicheskaya-dermatologiya': ['lipoma', 'epidermoid-cyst', 'hidradenitis', 'xanthelasma', 'actinic-keratosis', 'mole-removal', 'subungual-wart', 'keloid-scar', 'melanoma', 
     'papilloma-removal',
     'seborrheic-keratosis',
     'deka-co2',
