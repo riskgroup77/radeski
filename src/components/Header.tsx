@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, Phone, MapPin, ChevronDown, ChevronRight, Clock } from 'lucide-react';
 import { Locale, ServiceCategory, type Article, type Doctor, type PriceItem } from '../types';
@@ -384,6 +384,14 @@ function PriceGroupDropdownRow({
     onRowEnter();
   };
 
+  if (group.categories.length === 0) {
+    return (
+      <Link to={pricesHref} role="menuitem" onClick={onNavigate} className={itemClass}>
+        {group.label[locale]}
+      </Link>
+    );
+  }
+
   return (
     <div
       ref={rowRef}
@@ -630,7 +638,10 @@ export default function Header({
     560,
   );
 
-  const priceNavGroups = useMemo(() => buildPriceNavGroups(prices, locale), [prices, locale]);
+  const priceNavGroups = useMemo(
+    () => buildPriceNavGroups(prices, locale, navServiceCategories),
+    [prices, locale, navServiceCategories],
+  );
   const activePriceSection =
     currentPage === 'prices' ? decodeURIComponent(location.hash.replace(/^#/, '')).trim() : '';
 
@@ -741,7 +752,10 @@ export default function Header({
     locale === 'uz' ? "Barcha shifokorlar ro'yxati" : locale === 'ru' ? 'Все врачи' : 'All doctors';
 
   const pricesDropdownTitle =
-    locale === 'uz' ? "Narxlar bo'limlari" : locale === 'ru' ? 'Разделы прайса' : 'Price list sections';
+    locale === 'uz' ? "Yo'nalishlar bo'yicha narxlar" : locale === 'ru' ? 'Цены по направлениям' : 'Prices by area';
+
+  const pricesExtraTitle =
+    locale === 'uz' ? "Boshqa bo'limlar" : locale === 'ru' ? 'Другие разделы' : 'Other sections';
 
   const allPricesLabel =
     locale === 'uz' ? "To'liq narxlar ro'yxati" : locale === 'ru' ? 'Весь прайс-лист' : 'Full price list';
@@ -1234,6 +1248,19 @@ export default function Header({
 
   const renderMobilePriceGroupItem = (group: PriceNavGroup) => {
     const isOpen = isMobilePriceGroupOpen === group.id;
+
+    if (group.categories.length === 0) {
+      return (
+        <Link
+          key={group.id}
+          to={pagePath(locale, 'prices')}
+          onClick={closeMobilePrices}
+          className={`px-3 py-2.5 min-h-[44px] rounded-lg text-sm leading-snug break-words transition-colors touch-manipulation ${priceGroupItemClass(group)}`}
+        >
+          {group.label[locale]}
+        </Link>
+      );
+    }
 
     return (
       <div key={group.id} className="rounded-lg overflow-hidden">
@@ -1888,7 +1915,16 @@ export default function Header({
                   {pricesDropdownTitle}
                 </p>
                 <div className={navDropdownScrollClass}>
-                  {priceNavGroups.map((group) => renderPriceDropdownItem(group))}
+                  {priceNavGroups.map((group, index) => (
+                    <Fragment key={group.id}>
+                      {group.kind === 'extra' && priceNavGroups[index - 1]?.kind === 'direction' && (
+                        <p className="px-4 pt-3 pb-1.5 mt-1 text-[10px] font-bold uppercase tracking-wider text-brand-gold border-t border-brand-sectiongray/60">
+                          {pricesExtraTitle}
+                        </p>
+                      )}
+                      {renderPriceDropdownItem(group)}
+                    </Fragment>
+                  ))}
                 </div>
                 <div className="border-t border-brand-sectiongray/60 mt-1 pt-1 bg-white">
                   <Link
@@ -2252,7 +2288,16 @@ export default function Header({
               <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-gold">
                 {pricesDropdownTitle}
               </p>
-              {priceNavGroups.map((group) => renderMobilePriceGroupItem(group))}
+              {priceNavGroups.map((group, index) => (
+                <Fragment key={group.id}>
+                  {group.kind === 'extra' && priceNavGroups[index - 1]?.kind === 'direction' && (
+                    <p className="px-3 pt-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-gold">
+                      {pricesExtraTitle}
+                    </p>
+                  )}
+                  {renderMobilePriceGroupItem(group)}
+                </Fragment>
+              ))}
               <Link
                 to={pagePath(locale, 'prices')}
                 onClick={closeMobilePrices}

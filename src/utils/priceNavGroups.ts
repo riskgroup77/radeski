@@ -1,4 +1,4 @@
-import type { Locale, PriceItem } from '../types';
+import type { Locale, PriceItem, ServiceCategory } from '../types';
 import { getPriceCategoryLabel, PRICE_CATEGORY_ORDER } from '../data/priceCategoryLabels';
 
 type L = Record<Locale, string>;
@@ -14,71 +14,62 @@ export type PriceNavCategory = {
 export type PriceNavGroup = {
   id: string;
   label: L;
+  /** 'direction': one of the Services menu's areas; 'extra': lab tests, skincare, other. */
+  kind: 'direction' | 'extra';
   categories: PriceNavCategory[];
 };
 
 /**
- * The header "Prices" menu: the price list's ~50 sections gathered into a few groups a
- * visitor recognises. A section missing here (a new one added in the CMS) goes to "Other".
+ * The header "Prices" menu follows the Services menu: the same areas, in the same order and
+ * with the same names, and hovering an area lists the price-list sections that belong to it.
+ * Each section sits under the area its CMS rows are filed under (category_id), with two
+ * exceptions: the podologist visit goes to nails and feet, and histology (pathomorphology)
+ * also appears under dermatopathology. The trichologist visit includes trichoscopy, so the
+ * Trichoscopy area shows it too.
  */
-const GROUPS: { id: string; label: L; categories: string[] }[] = [
-  {
-    id: 'konsultatsiya',
-    label: { uz: 'Konsultatsiya va davolash', ru: 'Консультации и лечение', en: 'Consultations and treatment' },
-    categories: [
-      'dermatologiya',
-      'trihologiya',
-      'trihologiya-2',
-      'dermatoonkologiya',
-      'dermatoonkologiya-2',
-      'dermatokosmetolog',
-      'podolog',
-      'podologiya',
-      'allergo-proba-10-punktov',
-      'pasport-kozhi',
-      'fizioterapiya',
-      'dnevnoy-statsionar',
-    ],
-  },
-  {
-    id: 'xirurgiya',
-    label: {
-      uz: "Xirurgiya va o'smalarni olib tashlash",
-      ru: 'Хирургия и удаление образований',
-      en: 'Surgery and growth removal',
-    },
-    categories: [
-      'hirurgicheskaya-dematologiya',
-      'lazernoe-udalenie-dobrokachestvennyh-novoobrazovaniy-na-deka-smarxide-punto-so2-lazere',
-      'kriohirurgiya',
-      'transplantatsiya-melanotsitov',
-    ],
-  },
-  {
-    id: 'lazer',
-    label: { uz: 'Lazer va apparat muolajalari', ru: 'Лазерные и аппаратные процедуры', en: 'Laser and device treatments' },
-    categories: [
-      'lazernaya-epilyatsiya',
-      'lazernaya-ablyatsionnaya-shlifovka-kozhi-poverhnostnaya',
-      'lazernaya-ablyatsionnaya-shlifovka-kozhi-srednyaya',
-      'lazernaya-ablyatsionnaya-shlifovka-kozhi-glubokaya',
-      'derma-v-sosudistyy-lazer-lechenie-sosudistyh-zvezdochek-kuperoza-i-rozatsii',
-      'hooywood-spectra-lechenie-pigmentatsii-post-akne',
-      'fotoomolozhenie-ipl-lumecca',
-      'morpheus-8-mikroigolchatyy-rf-lifting',
-      'healinte-fotodinamicheskoe-omolozhenie',
-    ],
-  },
-  {
-    id: 'kosmetologiya',
-    label: { uz: 'Kosmetologiya', ru: 'Косметология', en: 'Cosmetology' },
-    categories: ['inektsionnaya-kosmetologiya', 'teosyal', 'rejuran', 'esteticheskaya-kosmetologiya', 'pigmentatsiya'],
-  },
-  {
-    id: 'daavlin',
-    label: { uz: 'Daavlin fototerapiya', ru: 'Фототерапия Daavlin', en: 'Daavlin phototherapy' },
-    categories: ['daavlin-neolux', 'm-series', '1-series', 'daavlin-dermapal', 'eksimer', 'arenda-apparatov'],
-  },
+const DIRECTION_SECTIONS: Record<string, string[]> = {
+  'apparatnaya-kosmetologiya': [
+    'fotoomolozhenie-ipl-lumecca',
+    'derma-v-sosudistyy-lazer-lechenie-sosudistyh-zvezdochek-kuperoza-i-rozatsii',
+    'hooywood-spectra-lechenie-pigmentatsii-post-akne',
+    'morpheus-8-mikroigolchatyy-rf-lifting',
+    'healinte-fotodinamicheskoe-omolozhenie',
+    'esteticheskaya-kosmetologiya',
+    'daavlin-neolux',
+    'm-series',
+    '1-series',
+    'daavlin-dermapal',
+    'eksimer',
+    'fizioterapiya',
+    'arenda-apparatov',
+  ],
+  'clinika-patologii-nogtej': ['podolog', 'podologiya'],
+  dermatologiya: ['dermatologiya', 'dermatokosmetolog', 'allergo-proba-10-punktov', 'dnevnoy-statsionar'],
+  dermatoonkologiya: [
+    'dermatoonkologiya',
+    'dermatoonkologiya-2',
+    'pasport-kozhi',
+    'pigmentatsiya',
+    'transplantatsiya-melanotsitov',
+  ],
+  dermatopatologiya: ['laboratoriya-patomorfologiya'],
+  'hirurgicheskaya-dermatologiya': [
+    'hirurgicheskaya-dematologiya',
+    'hirurgicheskaya-dermatologiya',
+    'lazernoe-udalenie-dobrokachestvennyh-novoobrazovaniy-na-deka-smarxide-punto-so2-lazere',
+    'kriohirurgiya',
+    'lazernaya-ablyatsionnaya-shlifovka-kozhi-poverhnostnaya',
+    'lazernaya-ablyatsionnaya-shlifovka-kozhi-srednyaya',
+    'lazernaya-ablyatsionnaya-shlifovka-kozhi-glubokaya',
+  ],
+  'in-ekcionnaya-kosmetologiya': ['inektsionnaya-kosmetologiya', 'teosyal', 'rejuran'],
+  'lazernaya-epilyaciya': ['lazernaya-epilyatsiya'],
+  'trihologiya-centr-lechenie-volos': ['trihologiya', 'trihologiya-2'],
+  trixoskopiya: ['trihologiya'],
+};
+
+/** Sections that are not a medical area of their own: listed after the areas. */
+const EXTRA_GROUPS: { id: string; label: L; categories: string[] }[] = [
   {
     id: 'laboratoriya',
     label: { uz: 'Laboratoriya tahlillari', ru: 'Лабораторные анализы', en: 'Laboratory tests' },
@@ -109,10 +100,17 @@ function sectionLabel(categoryId: string, groupId: string, locale: Locale): stri
 }
 
 /**
- * Groups for the menu. With the price list loaded, only sections that have prices are shown,
- * each with its lowest price; before it loads every known section is listed without prices.
+ * Groups for the menu: every Services area (in the Services menu's order), then lab tests,
+ * skincare and, if the CMS gained a section nobody placed yet, "Other services". With the
+ * price list loaded, only sections that have prices are shown, each with its lowest price;
+ * before it loads every known section is listed without prices. An area without priced
+ * sections stays in the list (as a plain link to the price list), like it does in Services.
  */
-export function buildPriceNavGroups(prices: PriceItem[], locale: Locale): PriceNavGroup[] {
+export function buildPriceNavGroups(
+  prices: PriceItem[],
+  locale: Locale,
+  serviceCategories: ServiceCategory[],
+): PriceNavGroup[] {
   const stats = new Map<string, { min: number | null; count: number }>();
   for (const item of prices) {
     const entry = stats.get(item.category) ?? { min: null, count: 0 };
@@ -122,32 +120,41 @@ export function buildPriceNavGroups(prices: PriceItem[], locale: Locale): PriceN
     stats.set(item.category, entry);
   }
   const loaded = stats.size > 0;
-  const grouped = new Set<string>();
+  const placed = new Set<string>();
 
-  const toCategory = (id: string, groupId: string): PriceNavCategory => ({
-    id,
-    label: sectionLabel(id, groupId, locale),
-    minPrice: stats.get(id)?.min ?? null,
-    count: stats.get(id)?.count ?? 0,
-  });
+  const toCategories = (ids: string[], groupId: string): PriceNavCategory[] =>
+    ids
+      .filter((id) => !loaded || stats.has(id))
+      .map((id) => ({
+        id,
+        label: sectionLabel(id, groupId, locale),
+        minPrice: stats.get(id)?.min ?? null,
+        count: stats.get(id)?.count ?? 0,
+      }));
 
-  const groups: PriceNavGroup[] = GROUPS.map((group) => {
-    group.categories.forEach((id) => grouped.add(id));
+  const directions: PriceNavGroup[] = serviceCategories.map((category) => {
+    const ids = DIRECTION_SECTIONS[category.id] ?? [];
+    ids.forEach((id) => placed.add(id));
+    const uz = category.title.uz;
     return {
-      id: group.id,
-      label: group.label,
-      categories: group.categories
-        .filter((id) => !loaded || stats.has(id))
-        .map((id) => toCategory(id, group.id)),
+      id: category.id,
+      label: { uz, ru: category.title.ru || uz, en: category.title.en || uz },
+      kind: 'direction',
+      categories: toCategories(ids, category.id),
     };
   });
 
-  const others = [...stats.keys()].filter((id) => !grouped.has(id));
+  const extras: PriceNavGroup[] = EXTRA_GROUPS.map((group): PriceNavGroup => {
+    group.categories.forEach((id) => placed.add(id));
+    return { id: group.id, label: group.label, kind: 'extra', categories: toCategories(group.categories, group.id) };
+  }).filter((group) => group.categories.length > 0);
+
+  const others = [...stats.keys()].filter((id) => !placed.has(id));
   if (others.length > 0) {
-    groups.push({ id: 'boshqa', label: OTHER_GROUP, categories: others.map((id) => toCategory(id, 'boshqa')) });
+    extras.push({ id: 'boshqa', label: OTHER_GROUP, kind: 'extra', categories: toCategories(others, 'boshqa') });
   }
 
-  return groups.filter((group) => group.categories.length > 0);
+  return [...directions, ...extras];
 }
 
 /** "100 000 so'mdan" / "от 100 000 сум" / "from 100,000 UZS". */
