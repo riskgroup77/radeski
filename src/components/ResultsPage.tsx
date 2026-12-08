@@ -1,12 +1,19 @@
-import { useState, useEffect, type MouseEvent } from 'react';
+import { useState, useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { landingTopicKey } from '../data/localLandingTopics';
 import { ALL_LOCAL_COMMERCIAL_LANDINGS, getLocalizedCopy, localCommercialPath } from '../data/localCommercialSeoCatalog';
 import { topicForText } from '../utils/localProof';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { m, AnimatePresence } from 'motion/react';
 import { Sparkles, ArrowLeftRight, CalendarClock, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { Locale } from '../types';
-import { DICTIONARY } from '../data';
+import type { Locale, ServiceCategory } from '../types';
+import { DICTIONARY, SERVICE_CATEGORIES } from '../data';
+import {
+  MEDIA_AREA_HASH_PREFIX,
+  parseMediaAreaHash,
+  RESULT_HASH_PREFIX,
+  resultAreaGroups,
+} from '../utils/mediaNavGroups';
+import { useMenuHashScroll } from '../hooks/useMenuHashScroll';
 import type { TreatmentResult } from '../data/sitePagesContent';
 import MediaImage from './MediaImage';
 
@@ -85,11 +92,53 @@ interface ResultsPageProps {
   results: TreatmentResult[];
   loading?: boolean;
   onOpenAppointment?: () => void;
+  /** Services areas: results can be shown one area at a time, like the header Results menu. */
+  serviceCategories?: ServiceCategory[];
 }
 
-export default function ResultsPage({ locale, dictionary, results, loading = false, onOpenAppointment }: ResultsPageProps) {
+export default function ResultsPage({
+  locale,
+  dictionary,
+  results,
+  loading = false,
+  onOpenAppointment,
+  serviceCategories,
+}: ResultsPageProps) {
   const d = dictionary || DICTIONARY[locale];
-  const [activeFilter, setActiveFilter] = useState<string>('all');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const filterRef = useRef<HTMLDivElement>(null);
+  const hashValue = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
+  // /uz/results#natija-<id>: one result from the header menu — scroll to its card.
+  const focusedResultId = hashValue.startsWith(RESULT_HASH_PREFIX) ? hashValue.slice(RESULT_HASH_PREFIX.length) : null;
+  const { markOwnHashChange } = useMenuHashScroll(() =>
+    focusedResultId ? document.getElementById(`${RESULT_HASH_PREFIX}${focusedResultId}`) : filterRef.current,
+  );
+
+  // The same areas as the header Results menu: Services areas that have results, then clinic life.
+  const areaGroups = useMemo(
+    () =>
+      resultAreaGroups(
+        results,
+        locale,
+        serviceCategories && serviceCategories.length > 0 ? serviceCategories : SERVICE_CATEGORIES,
+      ),
+    [results, locale, serviceCategories],
+  );
+  // /uz/results#soha-dermatologiya shows one area (header Results menu).
+  const activeGroup = areaGroups.find((group) => group.id === parseMediaAreaHash(location.hash)) ?? null;
+  const activeFilter = activeGroup?.id ?? 'all';
+  const setActiveFilter = (areaId: string) => {
+    markOwnHashChange();
+    navigate(
+      {
+        pathname: location.pathname,
+        search: location.search,
+        hash: areaId === 'all' ? '' : `${MEDIA_AREA_HASH_PREFIX}${areaId}`,
+      },
+      { replace: true },
+    );
+  };
   const [expandedGallery, setExpandedGallery] = useState<{
     items: ResultGalleryItem[];
     index: number;
@@ -154,17 +203,13 @@ export default function ResultsPage({ locale, dictionary, results, loading = fal
   };
 
   const serviceFilters = [
-    { id: 'all', label: locale === 'uz' ? 'Barchasi' : locale === 'ru' ? 'Все' : 'All' },
-    ...Array.from(new Set(results.map((item) => item.service[locale]))).map((label) => ({
-      id: label,
-      label,
-    })),
+    { id: 'all', label: `${locale === 'uz' ? 'Barchasi' : locale === 'ru' ? 'Все' : 'All'} · ${results.length}` },
+    ...areaGroups.map((group) => ({ id: group.id, label: `${group.label} · ${group.items.length}` })),
   ];
 
-  const filteredResults =
-    activeFilter === 'all'
-      ? results
-      : results.filter((item) => item.service[locale] === activeFilter);
+  const filteredResults = activeGroup
+    ? results.filter((item) => activeGroup.items.some((entry) => entry.id === item.id))
+    : results;
 
   return (
     <section id="results-page" className="py-10 sm:py-12 bg-brand-white min-h-screen">
@@ -182,7 +227,10 @@ export default function ResultsPage({ locale, dictionary, results, loading = fal
         </div>
 
         {!loading && results.length > 0 && (
-        <div className="flex flex-wrap justify-center gap-2 mb-6 sm:mb-8">
+        <div
+          ref={filterRef}
+          className="scroll-mt-[calc(var(--app-header-compact-h,80px)+1rem)] flex flex-wrap justify-center gap-2 mb-6 sm:mb-8"
+        >
           {serviceFilters.map((filter) => (
             <button
               key={filter.id}
@@ -217,10 +265,15 @@ export default function ResultsPage({ locale, dictionary, results, loading = fal
           filteredResults.map((result, index) => (
             <m.article
               key={result.id}
+              id={`${RESULT_HASH_PREFIX}${result.id}`}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="flex h-full flex-col bg-brand-white rounded-xl border border-brand-sectiongray overflow-hidden shadow-sm hover:shadow-md transition-all"
+              className={`scroll-mt-[calc(var(--app-header-compact-h,80px)+1rem)] flex h-full flex-col bg-brand-white rounded-xl border overflow-hidden shadow-sm hover:shadow-md transition-all ${
+                focusedResultId === result.id
+                  ? 'border-brand-gold ring-2 ring-brand-gold/40'
+                  : 'border-brand-sectiongray'
+              }`}
             >
               <div className={result.comparisonImage ? '' : 'grid grid-cols-2 gap-0.5 bg-brand-sectiongray'}>
                 {result.comparisonImage ? (

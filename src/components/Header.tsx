@@ -64,6 +64,9 @@ import {
   useNavSideFlyoutController,
 } from '../utils/navDropdownHover';
 import { usePriorityNav } from '../hooks/usePriorityNav';
+import { MobileNavMediaMenu, NavMediaMenu } from './NavMediaMenu';
+import { branchNavGroups, resultAreaGroups, videoAreaGroups, type NavMediaGroup } from '../utils/mediaNavGroups';
+import { CLINIC_BRANCHES, type ClinicBranch, type ClinicVideo, type TreatmentResult } from '../data/sitePagesContent';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -77,6 +80,11 @@ interface HeaderProps {
   doctors?: Doctor[];
   /** CMS price list: the Prices menu shows its sections, grouped, with the lowest price. */
   prices?: PriceItem[];
+  /** CMS videos and treatment results: their menus list them by Services area. */
+  videos?: ClinicVideo[];
+  treatmentResults?: TreatmentResult[];
+  /** CMS branches: the Branches menu lists each with its address, phone and hours. */
+  branches?: ClinicBranch[];
   onOpenServiceCategory?: (categoryId: string) => void;
   /** DICTIONARY merged with admin-edited clinic texts (working hours…). */
   dictionary?: Record<string, string>;
@@ -156,7 +164,14 @@ const DROPDOWN_PAGE_IDS = new Set<PageId>([
   'doctors',
   'prices',
   'articles',
+  'videos',
+  'branches',
+  'results',
 ]);
+
+/** Page menus built from NavMediaMenu (groups with a side panel of items). */
+type MediaMenuId = 'videos' | 'branches' | 'results';
+const MEDIA_MENU_IDS = new Set<PageId>(['videos', 'branches', 'results']);
 
 type DesktopNavEntry =
   | { key: string; kind: 'page'; item: { id: PageId; label: string } }
@@ -526,6 +541,9 @@ export default function Header({
   articles = [],
   doctors = [],
   prices = [],
+  videos = [],
+  treatmentResults = [],
+  branches = [],
   onOpenServiceCategory,
   dictionary,
 }: HeaderProps) {
@@ -536,6 +554,7 @@ export default function Header({
   const [isArticlesDropdownOpen, setIsArticlesDropdownOpen] = useState(false);
   const [isDoctorsDropdownOpen, setIsDoctorsDropdownOpen] = useState(false);
   const [isPricesDropdownOpen, setIsPricesDropdownOpen] = useState(false);
+  const [openMediaMenu, setOpenMediaMenu] = useState<MediaMenuId | null>(null);
   const [activePriceGroupFlyout, setActivePriceGroupFlyout] = useState<string | null>(null);
   const [isMobilePricesOpen, setIsMobilePricesOpen] = useState(false);
   const [isMobilePriceGroupOpen, setIsMobilePriceGroupOpen] = useState<string | null>(null);
@@ -643,6 +662,52 @@ export default function Header({
     () => buildPriceNavGroups(prices, locale, navServiceCategories),
     [prices, locale, navServiceCategories],
   );
+  const mediaNavGroups = useMemo<Record<MediaMenuId, NavMediaGroup[]>>(
+    () => ({
+      videos: videoAreaGroups(videos, locale, navServiceCategories),
+      results: resultAreaGroups(treatmentResults, locale, navServiceCategories),
+      branches: branchNavGroups(branches.length > 0 ? branches : CLINIC_BRANCHES, locale),
+    }),
+    [videos, treatmentResults, branches, locale, navServiceCategories],
+  );
+
+  // Another menu opened: the Videos / Branches / Results menu closes.
+  useEffect(() => {
+    if (
+      isServicesDropdownOpen ||
+      isDoctorsDropdownOpen ||
+      isPricesDropdownOpen ||
+      isArticlesDropdownOpen ||
+      isAboutDropdownOpen ||
+      isDaavlinDropdownOpen ||
+      isMoreDropdownOpen ||
+      activeMegaMenu
+    ) {
+      setOpenMediaMenu(null);
+    }
+  }, [
+    isServicesDropdownOpen,
+    isDoctorsDropdownOpen,
+    isPricesDropdownOpen,
+    isArticlesDropdownOpen,
+    isAboutDropdownOpen,
+    isDaavlinDropdownOpen,
+    isMoreDropdownOpen,
+    activeMegaMenu,
+  ]);
+
+  const openMediaMenuById = (id: MediaMenuId) => {
+    setIsServicesDropdownOpen(false);
+    setIsDoctorsDropdownOpen(false);
+    setIsPricesDropdownOpen(false);
+    setIsArticlesDropdownOpen(false);
+    setIsAboutDropdownOpen(false);
+    setIsDaavlinDropdownOpen(false);
+    setIsMoreDropdownOpen(false);
+    setActiveMegaMenu(null);
+    setOpenMediaMenu(id);
+  };
+
   const activePriceSection =
     currentPage === 'prices' ? decodeURIComponent(location.hash.replace(/^#/, '')).trim() : '';
 
@@ -1738,9 +1803,60 @@ export default function Header({
     );
   };
 
+  const mediaMenuText: Record<
+    MediaMenuId,
+    { title: string; allLabel: string; groupAllLabel: string; extraTitle?: string }
+  > = {
+    videos: {
+      title: locale === 'uz' ? "Yo'nalishlar bo'yicha videolar" : locale === 'ru' ? 'Видео по направлениям' : 'Videos by area',
+      allLabel: locale === 'uz' ? 'Barcha videolar' : locale === 'ru' ? 'Все видео' : 'All videos',
+      groupAllLabel:
+        locale === 'uz' ? "Shu yo'nalishdagi barcha videolar" : locale === 'ru' ? 'Все видео направления' : 'All videos in this area',
+      extraTitle: locale === 'uz' ? 'Boshqa' : locale === 'ru' ? 'Другое' : 'Other',
+    },
+    results: {
+      title:
+        locale === 'uz' ? "Yo'nalishlar bo'yicha natijalar" : locale === 'ru' ? 'Результаты по направлениям' : 'Results by area',
+      allLabel: locale === 'uz' ? 'Barcha natijalar' : locale === 'ru' ? 'Все результаты' : 'All results',
+      groupAllLabel:
+        locale === 'uz'
+          ? "Shu yo'nalishdagi barcha natijalar"
+          : locale === 'ru'
+            ? 'Все результаты направления'
+            : 'All results in this area',
+      extraTitle: locale === 'uz' ? 'Boshqa' : locale === 'ru' ? 'Другое' : 'Other',
+    },
+    branches: {
+      title: locale === 'uz' ? 'Filiallarimiz' : locale === 'ru' ? 'Наши филиалы' : 'Our branches',
+      allLabel: locale === 'uz' ? 'Barcha filiallar' : locale === 'ru' ? 'Все филиалы' : 'All branches',
+      groupAllLabel: locale === 'uz' ? 'Filial haqida batafsil' : locale === 'ru' ? 'Подробнее о филиале' : 'Branch details',
+    },
+  };
+
   const renderDesktopPageNav = (entry: Extract<DesktopNavEntry, { kind: 'page' }>) => {
     const { item } = entry;
     const highlighted = isDesktopEntryActive(entry);
+
+    if (MEDIA_MENU_IDS.has(item.id) && mediaNavGroups[item.id as MediaMenuId].length > 0) {
+      const menuId = item.id as MediaMenuId;
+      const isOpen = openMediaMenu === menuId;
+      return (
+        <NavMediaMenu
+          key={item.id}
+          groups={mediaNavGroups[menuId]}
+          trigger={renderDesktopTriggerContent(entry, isOpen)}
+          triggerClass={navTriggerClass(highlighted || isOpen)}
+          onTriggerClick={() => onNavigate(item.id)}
+          title={mediaMenuText[menuId].title}
+          extraTitle={mediaMenuText[menuId].extraTitle}
+          allLabel={mediaMenuText[menuId].allLabel}
+          allHref={pagePath(locale, item.id)}
+          isOpen={isOpen}
+          onOpen={() => openMediaMenuById(menuId)}
+          onClose={() => setOpenMediaMenu((current) => (current === menuId ? null : current))}
+        />
+      );
+    }
 
     if (item.id === 'about') {
       return (
@@ -2162,6 +2278,24 @@ export default function Header({
 
   const renderMobileNavItem = (item: { id: PageId; label: string }) => {
     const highlighted = isPageActive(item.id);
+
+    if (MEDIA_MENU_IDS.has(item.id) && mediaNavGroups[item.id as MediaMenuId].length > 0) {
+      const menuId = item.id as MediaMenuId;
+      return (
+        <MobileNavMediaMenu
+          key={item.id}
+          groups={mediaNavGroups[menuId]}
+          label={item.label}
+          href={pagePath(locale, item.id)}
+          rowClass={mobileNavClass(highlighted)}
+          title={mediaMenuText[menuId].title}
+          extraTitle={mediaMenuText[menuId].extraTitle}
+          allLabel={mediaMenuText[menuId].allLabel}
+          groupAllLabel={mediaMenuText[menuId].groupAllLabel}
+          onNavigate={() => setIsMobileMenuOpen(false)}
+        />
+      );
+    }
 
     if (item.id === 'about') {
       return (

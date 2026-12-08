@@ -4,33 +4,14 @@ import type { Locale } from '../types';
 import { DICTIONARY } from '../data';
 import type { ClinicBranch } from '../data/sitePagesContent';
 import { CLINIC_BRANCHES } from '../data/sitePagesContent';
-import { CLINIC_MAP_EMBED_URL, getClinicMapOpenUrl } from '../config/links';
+import { resolveBranchMapEmbed, resolveBranchMapOpenUrl, resolveBranchTelHref } from '../utils/branchMap';
 import { pagePath } from '../routing/paths';
 import MediaImage from './MediaImage';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { branchAnchorId } from '../utils/mediaNavGroups';
+import { useMenuHashScroll } from '../hooks/useMenuHashScroll';
 import { BRANCHES_PAGE_GUIDE } from '../data/listPageGuides';
 import ListPageGuideSection from './ListPageGuideSection';
-
-function resolveBranchMapEmbed(branch: ClinicBranch): string {
-  const embed = branch.mapEmbed?.trim();
-  if (!embed || embed.includes('0x38bb83461413146b')) return CLINIC_MAP_EMBED_URL;
-  return embed;
-}
-
-function resolveBranchMapOpenUrl(branch: ClinicBranch): string {
-  if (branch.mapUrl?.trim()) return branch.mapUrl.trim();
-  const address = branch.address.uz || branch.address.en || '';
-  if (address) {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  }
-  return getClinicMapOpenUrl();
-}
-
-function resolveBranchTelHref(branch: ClinicBranch): string {
-  if (branch.phoneTel?.trim()) return `tel:${branch.phoneTel.trim()}`;
-  const digits = branch.phone.replace(/[^\d+]/g, '');
-  return digits ? `tel:${digits}` : '#';
-}
 
 interface BranchesPageProps {
   locale: Locale;
@@ -46,6 +27,10 @@ export default function BranchesPage({
   onOpenAppointment,
 }: BranchesPageProps) {
   const d = dictionary || DICTIONARY[locale];
+  const location = useLocation();
+  // /uz/branches#filial-<id>: one branch from the header Branches menu — scroll to its card.
+  const focusedAnchor = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
+  useMenuHashScroll(() => (focusedAnchor ? document.getElementById(focusedAnchor) : null));
 
   return (
     <section id="branches-page" className="py-12 bg-brand-offwhite">
@@ -76,10 +61,15 @@ export default function BranchesPage({
           {branches.map((branch, index) => (
             <m.article
               key={branch.id}
+              id={branchAnchorId(branch)}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.06 }}
-              className="bg-brand-white rounded-xl border border-brand-sectiongray overflow-hidden shadow-sm flex flex-col"
+              className={`scroll-mt-[calc(var(--app-header-compact-h,80px)+1rem)] bg-brand-white rounded-xl border overflow-hidden shadow-sm flex flex-col ${
+                focusedAnchor === branchAnchorId(branch)
+                  ? 'border-brand-gold ring-2 ring-brand-gold/40'
+                  : 'border-brand-sectiongray'
+              }`}
             >
               <div className="relative aspect-[16/10] sm:aspect-[5/3] bg-brand-offwhite shrink-0 overflow-hidden">
                 <MediaImage

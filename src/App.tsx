@@ -478,6 +478,9 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
           articles={dynamicArticles}
           doctors={dynamicDoctors}
           prices={dynamicPrices}
+          videos={cmsVideos}
+          treatmentResults={cmsTreatmentResults}
+          branches={cmsBranches}
           onOpenServiceCategory={goToServiceCategory}
         />
       )}
@@ -1166,7 +1169,13 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
           )}
 
           {currentPage === 'videos' && !videoKey && (
-            <VideosPage locale={locale} dictionary={d} videos={cmsVideos} loading={cmsLoading} />
+            <VideosPage
+              locale={locale}
+              dictionary={d}
+              videos={cmsVideos}
+              loading={cmsLoading}
+              serviceCategories={dynamicServiceCategories}
+            />
           )}
 
           {currentPage === 'videos' && videoKey && (
@@ -1239,6 +1248,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
               results={cmsTreatmentResults}
               loading={cmsLoading}
               onOpenAppointment={() => handleOpenAppointmentWithService()}
+              serviceCategories={dynamicServiceCategories}
             />
           )}
 
