@@ -10,6 +10,8 @@ interface EducationProgramDetailProps {
   locale: Locale;
   program: EducationProgram;
   showHeroImage?: boolean;
+  /** Extra block shown after the program description (e.g. the residents of the residency). */
+  afterInfo?: ReactNode;
 }
 
 function BlockTitle({ icon, title }: { icon: ReactNode; title: string }) {
@@ -25,6 +27,7 @@ export default function EducationProgramDetail({
   locale,
   program,
   showHeroImage = true,
+  afterInfo,
 }: EducationProgramDetailProps) {
   const labels = OBRAZOVANIYA.sectionLabels;
 
@@ -59,6 +62,8 @@ export default function EducationProgramDetail({
           ))}
         </ul>
       </div>
+
+      {afterInfo}
 
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="rounded-3xl border border-brand-sectiongray bg-white p-5 shadow-sm sm:p-6">

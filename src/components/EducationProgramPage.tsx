@@ -13,6 +13,7 @@ import { openAppointmentBooking } from '../config/links';
 import EducationOverlayHero from './EducationOverlayHero';
 
 import EducationProgramDetail from './EducationProgramDetail';
+import ResidencyResidentsSection from './ResidencyResidentsSection';
 
 
 
@@ -60,7 +61,12 @@ export default function EducationProgramPage({ locale, programId }: EducationPro
 
         <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
 
-          <EducationProgramDetail locale={locale} program={program} showHeroImage={false} />
+          <EducationProgramDetail
+            locale={locale}
+            program={program}
+            showHeroImage={false}
+            afterInfo={program.id === 'residency' ? <ResidencyResidentsSection locale={locale} /> : null}
+          />
 
         </m.div>
 
