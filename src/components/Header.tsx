@@ -177,6 +177,97 @@ type DesktopNavEntry =
   | { key: string; kind: 'page'; item: { id: PageId; label: string } }
   | { key: string; kind: 'institutional'; sectionId: InstitutionalNavId };
 
+/**
+ * A section in the "More" menu that has its own topics (e.g. Education programs): the row
+ * opens the section, hovering it lists the topics in a side panel, like the Services menu.
+ */
+function MoreMenuSectionRow({
+  title,
+  subtitle,
+  href,
+  active,
+  flyoutTitle,
+  topics,
+  overview,
+  isFlyoutOpen,
+  onRowEnter,
+  onRowLeave,
+  onNavigate,
+}: {
+  title: string;
+  subtitle?: string;
+  href: string;
+  active: boolean;
+  flyoutTitle: string;
+  topics: { id: string; label: string; href: string; active: boolean }[];
+  overview: { label: string; href: string };
+  isFlyoutOpen: boolean;
+  onRowEnter: () => void;
+  onRowLeave: (event: React.MouseEvent) => void;
+  onNavigate: () => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={rowRef} className="relative overflow-visible" onMouseEnter={onRowEnter} onMouseLeave={onRowLeave}>
+      <Link
+        to={href}
+        role="menuitem"
+        aria-haspopup="menu"
+        aria-expanded={isFlyoutOpen}
+        onClick={onNavigate}
+        className={`flex items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-brand-offwhite ${
+          active || isFlyoutOpen ? 'bg-brand-gold-light/10' : ''
+        }`}
+      >
+        <span className="min-w-0">
+          <span
+            className={`block text-[13px] font-semibold leading-snug ${
+              active ? 'text-brand-gold-dark' : 'text-brand-text-primary'
+            }`}
+          >
+            {title}
+          </span>
+          {subtitle && (
+            <span className="block text-[11px] font-medium leading-snug text-brand-text-muted mt-0.5">{subtitle}</span>
+          )}
+        </span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0 text-brand-gold/80" />
+      </Link>
+      <NavSideFlyout
+        isOpen={isFlyoutOpen}
+        anchorRef={rowRef}
+        title={flyoutTitle}
+        onMouseEnter={onRowEnter}
+        onMouseLeave={onRowLeave}
+      >
+        {topics.map((topic) => (
+          <Link
+            key={topic.id}
+            to={topic.href}
+            role="menuitem"
+            onClick={onNavigate}
+            className={`block px-4 py-2 text-[12px] font-medium leading-snug break-words transition-colors hover:bg-brand-offwhite ${
+              topic.active
+                ? 'text-brand-gold-dark font-semibold bg-brand-gold-light/10'
+                : 'text-brand-text-secondary hover:text-brand-text-primary'
+            }`}
+          >
+            {topic.label}
+          </Link>
+        ))}
+        <Link
+          to={overview.href}
+          role="menuitem"
+          onClick={onNavigate}
+          className="block border-t border-brand-sectiongray/60 mt-1 px-4 py-2.5 text-[12px] font-semibold text-brand-gold hover:bg-brand-gold-light/10"
+        >
+          {overview.label}
+        </Link>
+      </NavSideFlyout>
+    </div>
+  );
+}
+
 function InstitutionalNavLabel({
   section,
   locale,
@@ -580,6 +671,8 @@ export default function Header({
   const mainRowRef = useRef<HTMLDivElement>(null);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const moreCloseTimerRef = useRef<number | null>(null);
+  const [moreFlyoutId, setMoreFlyoutId] = useState<string | null>(null);
+  const moreFlyout = useNavSideFlyoutController(moreMenuRef, setMoreFlyoutId, 300);
   const articlesMenuRef = useRef<HTMLDivElement>(null);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
   const doctorsMenuRef = useRef<HTMLDivElement>(null);
@@ -964,11 +1057,16 @@ export default function Header({
   }, [isServicesDropdownOpen]);
 
   useEffect(() => {
+    if (!isMoreDropdownOpen) setMoreFlyoutId(null);
+  }, [isMoreDropdownOpen]);
+
+  useEffect(() => {
     if (!isMoreDropdownOpen) return;
 
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && moreMenuRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest(NAV_SIDE_FLYOUT_SELECTOR)) return;
       setIsMoreDropdownOpen(false);
     };
 
@@ -2192,7 +2290,10 @@ export default function Header({
 
   const scheduleMoreMenuClose = () => {
     if (moreCloseTimerRef.current) window.clearTimeout(moreCloseTimerRef.current);
-    moreCloseTimerRef.current = window.setTimeout(() => setIsMoreDropdownOpen(false), 220);
+    moreCloseTimerRef.current = window.setTimeout(() => {
+      setIsMoreDropdownOpen(false);
+      setMoreFlyoutId(null);
+    }, 220);
   };
 
   const getDesktopEntryLink = (entry: DesktopNavEntry) => {
@@ -2244,6 +2345,43 @@ export default function Header({
               {overflowDesktopEntries.map((entry) => {
                 const link = getDesktopEntryLink(entry);
                 const active = isDesktopEntryActive(entry);
+                const section = entry.kind === 'institutional' ? getInstitutionalNavSection(entry.sectionId) : null;
+                if (section && section.topics.length > 0) {
+                  return (
+                    <MoreMenuSectionRow
+                      key={entry.key}
+                      title={link.title}
+                      subtitle={link.subtitle}
+                      href={link.href}
+                      active={active}
+                      flyoutTitle={section.dropdownTitle[locale]}
+                      topics={section.topics.map((topic) => {
+                        const href = institutionalTopicHref(locale, section, topic);
+                        const [path, fragment] = href.split('#');
+                        return {
+                          id: topic.id,
+                          label: topic.label[locale],
+                          href,
+                          active:
+                            path === location.pathname &&
+                            (!fragment || decodeURIComponent(location.hash.replace(/^#/, '')) === fragment),
+                        };
+                      })}
+                      overview={{ label: institutionalOverviewLabel, href: pagePath(locale, section.pageId) }}
+                      isFlyoutOpen={moreFlyoutId === entry.key}
+                      onRowEnter={() => {
+                        openMoreMenu();
+                        moreFlyout.enter(entry.key);
+                      }}
+                      onRowLeave={(event) => moreFlyout.leave(entry.key, event)}
+                      onNavigate={() => {
+                        moreFlyout.cancelClose();
+                        setMoreFlyoutId(null);
+                        setIsMoreDropdownOpen(false);
+                      }}
+                    />
+                  );
+                }
                 return (
                   <Link
                     key={entry.key}

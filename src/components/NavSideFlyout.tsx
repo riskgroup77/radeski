@@ -133,7 +133,7 @@ export default function NavSideFlyout({
       <div
         ref={panelRef}
         data-nav-side-flyout
-        className={`fixed z-[300] min-w-[220px] sm:min-w-[250px] max-w-[min(320px,calc(100vw-1.5rem))] max-h-[min(70vh,420px)] overflow-y-auto overscroll-contain bg-white border border-slate-150 rounded-xl shadow-2xl py-2 ${panelClassName}`}
+        className={`fixed z-[300] w-max min-w-[220px] sm:min-w-[250px] max-w-[min(320px,calc(100vw-1.5rem))] max-h-[min(70vh,420px)] overflow-y-auto overscroll-contain bg-white border border-slate-150 rounded-xl shadow-2xl py-2 ${panelClassName}`}
         style={{ top: panelTop, left: panelLeft }}
         role="menu"
         onMouseEnter={onMouseEnter}
