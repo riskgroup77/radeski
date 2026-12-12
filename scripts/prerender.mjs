@@ -201,6 +201,15 @@ async function main() {
 
   writeFileSync(path.join(dist, '.seo-manifest.json'), JSON.stringify(manifest));
   if (prerenderer.llmsTxt) writeFileSync(path.join(dist, 'llms.txt'), prerenderer.llmsTxt());
+  if (prerenderer.rssFeeds) {
+    const feeds = prerenderer.rssFeeds();
+    for (const [feedPath, xml] of Object.entries(feeds)) {
+      const file = path.join(dist, feedPath.replace(/^\/+/, ''));
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, xml);
+    }
+    console.log(`[prerender] RSS: ${Object.keys(feeds).join(', ')}`);
+  }
   console.log(`[prerender] ${Object.keys(manifest).length}/${pathnames.length} pages written to dist/ (${ssrPages} server-rendered app pages)`);
   if (noindex) console.warn(`[prerender] ${noindex} sitemap URLs resolve to noindex pages — check the sitemap`);
   if (failed.length) console.warn(`[prerender] failed:\n  ${failed.slice(0, 20).join('\n  ')}`);

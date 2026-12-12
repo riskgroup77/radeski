@@ -22,7 +22,10 @@ const INDEXNOW_KEY = '5d7aae4b827e366bd372b102fbf9e1a8'; // public by design: se
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const stateFile = process.env.SEO_STATE_FILE || path.join(root, '.seo-state.json');
 
-const today = new Date().toISOString().slice(0, 10);
+// The clinic's calendar day (Fergana / Tashkent, UTC+5). The nightly build runs at 03:30 local
+// time, which is still the previous day in UTC: an article published that morning must not get
+// yesterday's lastmod.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent' }).format(new Date());
 
 function escapeXml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -70,7 +73,11 @@ async function main() {
   const changed = [];
   for (const [url, entry] of Object.entries(manifest)) {
     const previous = state[url];
-    if (previous?.hash === entry.hash) continue;
+    if (previous?.hash === entry.hash) {
+      // An unchanged page never shows a lastmod older than its own publication date.
+      if (entry.published && previous.lastmod < entry.published) previous.lastmod = entry.published;
+      continue;
+    }
     // New or changed content. On the very first run use the article's own date when known.
     const lastmod = firstRun && entry.published ? entry.published : today;
     state[url] = { hash: entry.hash, lastmod };

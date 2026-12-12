@@ -44,7 +44,7 @@ import {
 import { getDermatologyConditionTopic } from '../utils/dermatologyConditions';
 import { getEducationProgramSlugFromPathname, resolveEducationProgram } from '../utils/educationPrograms';
 import { resolveClinicEquipment } from '../utils/clinicEquipmentRoutes';
-import { resolveArticleRedirectTarget, resolveArticleRouteKey } from '../utils/articles';
+import { filterPublicArticles, resolveArticleRedirectTarget, resolveArticleRouteKey } from '../utils/articles';
 import { findArticleByRouteParam } from '../utils/articleCatalogLookup';
 import { resolveArticleTags } from '../utils/articleContent';
 import { getNotFoundTitle } from '../components/NotFoundPage';
@@ -72,6 +72,7 @@ import {
   buildBreadcrumbSchema,
   buildDoctorSchema,
   buildVideoListSchema,
+  buildArticleListSchema,
   buildVideoObjectSchema,
   buildFaqSchema,
   buildLocalServiceSchema,
@@ -191,6 +192,8 @@ export interface RouteHead {
   ogImage: string;
   /** Open Graph type: 'article' on article pages, 'website' elsewhere. */
   ogType: 'article' | 'website';
+  /** article:published_time / article:modified_time on article pages (Open Graph). */
+  articleMeta: { publishedTime: string; modifiedTime: string } | null;
   hreflang: HreflangLink[];
   ogLocale: string;
   jsonLd: Record<string, unknown>[];
@@ -501,6 +504,10 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
         sectionTitle: tabSeo.title,
       }).map((item) => (item.path ? item : { ...item, path: canonical }));
   if (breadcrumbs.length > 1) jsonLd.push(buildBreadcrumbSchema(breadcrumbs));
+  if (currentPage === 'articles' && !articleId && !isErrorPage) {
+    const articleList = buildArticleListSchema(locale, filterPublicArticles(articles), origin, canonical, trimBrandTail(title));
+    if (articleList) jsonLd.push(articleList);
+  }
   if (activeLocalCommercial && landingDetails) {
     jsonLd.push(buildLocalServiceSchema(locale, origin, canonical, activeLocalCommercial.city, landingDetails, fitDescription(description)));
     jsonLd.push({
@@ -561,6 +568,12 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
         ? 'noindex, follow'
         : 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: activeArticle ? 'article' : 'website',
+    articleMeta: activeArticle?.date
+      ? {
+          publishedTime: activeArticle.date,
+          modifiedTime: activeArticle.updated || activeArticle.review?.date || activeArticle.date,
+        }
+      : null,
     ogImage: activeVideo && videoPoster(activeVideo)
       ? absoluteOgPath(origin, videoPoster(activeVideo)!)
       : resolveOgImage(origin, locale, activeArticle, activeDoctor, activeEquipment ?? activeServiceSub ?? activeServiceCategory) ??
@@ -835,6 +848,12 @@ export function applyRouteHead(head: RouteHead): void {
   setMeta('property', 'og:locale', head.ogLocale);
   setMeta('property', 'og:image', head.ogImage);
   setMeta('property', 'og:type', head.ogType);
+  if (head.articleMeta) {
+    setMeta('property', 'article:published_time', head.articleMeta.publishedTime);
+    setMeta('property', 'article:modified_time', head.articleMeta.modifiedTime);
+  } else {
+    document.querySelectorAll('meta[property^="article:"]').forEach((node) => node.remove());
+  }
   setMeta('name', 'twitter:title', head.title);
   setMeta('name', 'twitter:description', head.description);
 

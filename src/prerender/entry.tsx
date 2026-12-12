@@ -63,7 +63,7 @@ import {
   type PageId,
 } from '../routing/paths';
 import { filterPublicArticles, resolveArticleRouteKey } from '../utils/articles';
-import { resolveArticleSummary, stripArticleHashtagSection } from '../utils/articleContent';
+import { resolveArticleSummary, resolveArticleTags, stripArticleHashtagSection } from '../utils/articleContent';
 import { resolveArticleBody, resolveArticleRichContent } from '../utils/articleContentFull';
 import { resolvePriceName } from '../utils/priceDisplay';
 import { resolvePriceCategoryLabel } from '../utils/priceCategoryDisplay';
@@ -1373,6 +1373,74 @@ function setMetaContent(html: string, attribute: 'name' | 'property', key: strin
 }
 
 /** Plain-markdown summary of the clinic for AI assistants, built from the same data as the site. */
+/** RSS 2.0 feed of the published articles, one per language (/rss.xml, /ru/rss.xml, /en/rss.xml). */
+const RSS_TITLE: Record<Locale, string> = {
+  uz: "Radeski Skin Clinic — teri, soch va tirnoq haqida maqolalar",
+  ru: 'Radeski Skin Clinic — статьи о коже, волосах и ногтях',
+  en: 'Radeski Skin Clinic — articles on skin, hair and nails',
+};
+const RSS_DESCRIPTION: Record<Locale, string> = {
+  uz: "Farg'ona va Qo'qondagi Radeski Skin Clinic dermatologlarining maqolalari.",
+  ru: 'Статьи дерматологов Radeski Skin Clinic в Фергане и Коканде.',
+  en: 'Articles by the dermatologists of Radeski Skin Clinic in Fergana and Kokand.',
+};
+const RSS_LANGUAGE: Record<Locale, string> = { uz: 'uz', ru: 'ru', en: 'en' };
+
+function rssPath(locale: Locale): string {
+  return locale === 'uz' ? '/rss.xml' : `/${locale}/rss.xml`;
+}
+
+function xmlEscape(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/** "2026-12-12" → RFC 822 date at 08:00 clinic time (UTC+5), as RSS requires. */
+function rssDate(date: string): string {
+  const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T08:00:00+05:00` : date);
+  return Number.isNaN(parsed.getTime()) ? new Date().toUTCString() : parsed.toUTCString();
+}
+
+function buildRssFeed(clinic: PrerenderClinic, locale: Locale): string {
+  const articles = filterPublicArticles(clinic.articles)
+    .filter((article) => article.date)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const items = articles.map((article) => {
+    const link = `${SITE_ORIGIN}${articlePath(locale, resolveArticleRouteKey(article))}`;
+    const summary = resolveArticleSummary(article, locale);
+    const tags = resolveArticleTags(article, locale).slice(0, 8);
+    return [
+      '    <item>',
+      `      <title>${xmlEscape(article.title[locale] || article.title.uz)}</title>`,
+      `      <link>${xmlEscape(link)}</link>`,
+      `      <guid isPermaLink="true">${xmlEscape(link)}</guid>`,
+      `      <pubDate>${rssDate(article.date)}</pubDate>`,
+      summary ? `      <description>${xmlEscape(summary)}</description>` : '',
+      ...tags.map((tag) => `      <category>${xmlEscape(tag)}</category>`),
+      '    </item>',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  });
+  const listUrl = `${SITE_ORIGIN}${pagePath(locale, 'articles')}`;
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${xmlEscape(RSS_TITLE[locale])}</title>`,
+    `    <link>${xmlEscape(listUrl)}</link>`,
+    `    <description>${xmlEscape(RSS_DESCRIPTION[locale])}</description>`,
+    `    <language>${RSS_LANGUAGE[locale]}</language>`,
+    `    <atom:link href="${SITE_ORIGIN}${rssPath(locale)}" rel="self" type="application/rss+xml" />`,
+    articles[0] ? `    <lastBuildDate>${rssDate(articles[0].date)}</lastBuildDate>` : '',
+    ...items,
+    '  </channel>',
+    '</rss>',
+    '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 function buildLlmsTxt(clinic: PrerenderClinic): string {
   const url = (path: string) => `${SITE_ORIGIN}${path}`;
   const lines: string[] = [
@@ -1576,6 +1644,13 @@ export function createPrerenderer(snapshot: PrerenderSnapshot) {
     const heroImage = resolveLcpImagePreload(head);
     const headLinks = [
       `<link rel="canonical" href="${escapeHtml(head.canonical)}" />`,
+      ...(head.articleMeta
+        ? [
+            `<meta property="article:published_time" content="${escapeHtml(head.articleMeta.publishedTime)}" />`,
+            `<meta property="article:modified_time" content="${escapeHtml(head.articleMeta.modifiedTime)}" />`,
+          ]
+        : []),
+      `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(RSS_TITLE[locale])}" href="${SITE_ORIGIN}${rssPath(locale)}" />`,
       ...(heroImage
         ? [
             `<link rel="preload" as="image" href="${escapeHtml(heroImage.src)}" fetchpriority="high"${
@@ -1631,6 +1706,9 @@ export function createPrerenderer(snapshot: PrerenderSnapshot) {
     scheduledArticleKeys: SCHEDULED_ARTICLE_ROUTE_KEYS,
     /** /llms.txt — the clinic's key facts and pages for AI assistants (llmstxt.org format). */
     llmsTxt: () => buildLlmsTxt(clinic),
+    /** RSS feeds of the published articles: { '/rss.xml': xml, '/ru/rss.xml': xml, ... }. */
+    rssFeeds: () =>
+      Object.fromEntries((['uz', 'ru', 'en'] as Locale[]).map((locale) => [rssPath(locale), buildRssFeed(clinic, locale)])),
     /**
      * Linked pages kept out of the sitemap (legal pages, offer landings). They still need their
      * own HTML — otherwise nginx serves the SPA shell, whose head is the home page's.

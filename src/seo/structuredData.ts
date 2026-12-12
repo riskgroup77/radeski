@@ -422,6 +422,41 @@ export function buildVideoListSchema(
   };
 }
 
+/**
+ * Articles list page: every published article, newest first, pointing at the article pages
+ * (the Article markup itself lives on each article page).
+ */
+export function buildArticleListSchema(
+  locale: Locale,
+  articles: Article[],
+  origin: string,
+  pageUrl: string,
+  name: string,
+): Record<string, unknown> | null {
+  if (articles.length === 0) return null;
+  const sorted = [...articles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name,
+    inLanguage: inLanguageCode(locale),
+    isPartOf: { '@id': clinicEntityId(origin) },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: sorted.length,
+      itemListOrder: 'https://schema.org/ItemListOrderDescending',
+      itemListElement: sorted.map((article, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: absoluteUrl(articlePath(locale, resolveArticleRouteKey(article))),
+        name: article.title[locale] || article.title.uz,
+      })),
+    },
+  };
+}
+
 /** "2026-09-09T11:08:24.177681Z" → "2026-09-09T11:08:24Z" (a timezone is required by Google). */
 function normalizeUploadDate(value: string): string {
   const trimmed = value.replace(/(T\d{2}:\d{2}:\d{2})\.\d+/, '$1');
