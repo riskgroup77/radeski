@@ -104,7 +104,7 @@ function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
 function Masthead({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="rounded-sm px-2 py-1 text-[11px] font-bold tracking-wide text-white" style={{ background: J.red }}>
+      <span className="rounded-sm px-2 py-1 text-[11px] font-bold tracking-wide text-white" style={{ background: J.gold }}>
         ISSN {JOURNAL_ISSN}
       </span>
       <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">{UI.kicker[locale]}</span>
@@ -117,7 +117,7 @@ function Masthead({ locale, compact = false }: { locale: Locale; compact?: boole
 
 function HeroShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${J.navy} 0%, ${J.blue} 100%)` }}>
+    <div className="relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${J.navy} 0%, ${J.deep} 100%)` }}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -127,7 +127,7 @@ function HeroShell({ children }: { children: ReactNode }) {
         }}
       />
       <div className="site-container relative pb-14 pt-8 sm:pb-16 sm:pt-10">{children}</div>
-      <div aria-hidden className="absolute bottom-0 left-0 right-0 h-2.5" style={{ background: J.red }} />
+      <div aria-hidden className="absolute bottom-0 left-0 right-0 h-2.5" style={{ background: J.gold }} />
     </div>
   );
 }
@@ -147,10 +147,10 @@ function JournalAside({ locale, current }: { locale: Locale; current?: string })
         ))}
       </AsideBox>
       <AsideBox title={UI.authorsTitle[locale]}>
-        <ul className="space-y-2 text-[13px] leading-relaxed text-[#333]">
+        <ul className="space-y-2 text-[13px] leading-relaxed text-[#2F2F2F]">
           {UI.authorsRules.map((rule, index) => (
             <li key={index} className="flex gap-2">
-              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: J.magenta }} aria-hidden />
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: J.gold }} aria-hidden />
               {rule[locale]}
             </li>
           ))}
@@ -158,7 +158,7 @@ function JournalAside({ locale, current }: { locale: Locale; current?: string })
         <a
           href={`mailto:${editorial.email}`}
           className="mt-4 inline-flex items-center gap-2 text-[13px] font-bold hover:underline"
-          style={{ color: J.blue }}
+          style={{ color: J.goldText }}
         >
           <Mail className="h-4 w-4" aria-hidden /> {UI.writeToEditors[locale]}
         </a>
@@ -173,19 +173,19 @@ function JournalAside({ locale, current }: { locale: Locale; current?: string })
 function ContactLines({ locale }: { locale: Locale }) {
   const editorial = JOURNAL_INFO.editorialOffice;
   return (
-    <div className="space-y-2.5 text-[13px] leading-relaxed text-[#333]">
+    <div className="space-y-2.5 text-[13px] leading-relaxed text-[#2F2F2F]">
       <p className="flex gap-2">
-        <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.blue }} aria-hidden />
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.goldText }} aria-hidden />
         <span>{editorial.address[locale]}</span>
       </p>
       <p className="flex gap-2">
-        <Phone className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.blue }} aria-hidden />
+        <Phone className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.goldText }} aria-hidden />
         <a href={`tel:${editorial.phone.replace(/[^+\d]/g, '')}`} className="hover:underline">
           {editorial.phone}
         </a>
       </p>
       <p className="flex gap-2">
-        <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.blue }} aria-hidden />
+        <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: J.goldText }} aria-hidden />
         <a href={`mailto:${editorial.email}`} className="hover:underline">
           {editorial.email}
         </a>
@@ -220,8 +220,8 @@ function RubricFilter({
             className="rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors"
             style={
               active
-                ? { background: J.blue, borderColor: J.blue, color: '#fff' }
-                : { background: '#fff', borderColor: '#CFD5EE', color: J.blue }
+                ? { background: J.navy, borderColor: J.navy, color: '#fff' }
+                : { background: '#fff', borderColor: J.goldBorder, color: J.goldText }
             }
           >
             {option === 'all' ? UI.all[locale] : RUBRIC_LABEL[option][locale]} <span className="opacity-70">{count}</span>
@@ -260,18 +260,18 @@ function JournalLanding({ locale }: { locale: Locale }) {
     { label: UI.statBoard[locale], value: String(JOURNAL_BOARD.length) },
   ];
   return (
-    <div className="bg-[#F6F7FB] pb-16">
+    <div className="bg-[#F8F8F8] pb-16">
       <HeroShell>
         <Crumbs items={[{ label: d.navHome, href: pagePath(locale, 'home') }, { label: JOURNAL_NAME }]} />
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_260px]">
           <div>
             <Masthead locale={locale} />
-            <h1 className={`${serif} mt-5 text-[34px] font-normal leading-[1.08] sm:text-5xl lg:text-[56px]`}>
+            <h1 className={`${serif} mt-5 text-[26px] leading-[1.1] sm:text-[44px] lg:text-[52px]`}>
               Journal of
               <br />
               Dermatooncopathology
             </h1>
-            <p className={`${serif} mt-3 text-lg italic text-white/80`}>
+            <p className={"mt-3 text-base font-medium text-white/75"}>
               {JOURNAL_INFO.localNames.ru} · {JOURNAL_INFO.localNames.uz}
             </p>
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/85">{UI.heroText[locale]}</p>
@@ -279,7 +279,7 @@ function JournalLanding({ locale }: { locale: Locale }) {
               <Link
                 to={journalIssuePath(locale, issue.id)}
                 className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
-                style={{ background: J.magenta }}
+                style={{ background: J.gold }}
               >
                 {UI.readIssue[locale]} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -310,8 +310,8 @@ function JournalLanding({ locale }: { locale: Locale }) {
         <dl className="site-container grid grid-cols-2 gap-y-4 py-5 sm:grid-cols-3 lg:grid-cols-5">
           {stats.map((stat) => (
             <div key={stat.label} className="px-2 text-center lg:border-l lg:first:border-l-0" style={{ borderColor: J.line }}>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#778]">{stat.label}</dt>
-              <dd className={`${serif} mt-1 text-xl`} style={{ color: J.navy }}>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">{stat.label}</dt>
+              <dd className={`${serif} mt-1 text-xl`} style={{ color: J.ink }}>
                 {stat.value}
               </dd>
             </div>
@@ -325,10 +325,10 @@ function JournalLanding({ locale }: { locale: Locale }) {
             <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <SectionLabel>{UI.currentIssue[locale]}</SectionLabel>
-                <h2 id="jdop-current" className={`${serif} text-2xl sm:text-3xl`} style={{ color: J.navy }}>
+                <h2 id="jdop-current" className={`${serif} text-2xl sm:text-3xl`} style={{ color: J.ink }}>
                   {UI.contents[locale]} · {issue.label[locale]}
                 </h2>
-                <p className="mt-1 text-[13px] text-[#667]">
+                <p className="mt-1 text-[13px] text-[#6B6B6B]">
                   {issue.articles.length} {UI.articlesCount[locale]} · {issue.pageCount} {UI.pagesCount[locale]}
                 </p>
               </div>
@@ -346,11 +346,11 @@ function JournalLanding({ locale }: { locale: Locale }) {
         <div className="grid gap-8 border bg-white p-6 sm:p-9 lg:grid-cols-[1.2fr_1fr]" style={{ borderColor: J.line }}>
           <div>
             <SectionLabel>{UI.about[locale]}</SectionLabel>
-            <h2 id="jdop-about" className={`${serif} text-2xl sm:text-3xl`} style={{ color: J.navy }}>
+            <h2 id="jdop-about" className={`${serif} text-2xl sm:text-3xl`} style={{ color: J.ink }}>
               {JOURNAL_NAME}
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#333]">{JOURNAL_INFO.about[locale]}</p>
-            <p className="mt-4 border-l-4 pl-4 text-[13px] leading-relaxed text-[#555]" style={{ borderColor: J.red }}>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#2F2F2F]">{JOURNAL_INFO.about[locale]}</p>
+            <p className="mt-4 border-l-4 pl-4 text-[13px] leading-relaxed text-[#6B6B6B]" style={{ borderColor: J.gold }}>
               {JOURNAL_INFO.registration.text[locale]}
             </p>
           </div>
@@ -360,10 +360,10 @@ function JournalLanding({ locale }: { locale: Locale }) {
               {JOURNAL_INFO.focus.map((item) => (
                 <li
                   key={item.en}
-                  className="flex items-start gap-3 border px-4 py-3 text-[14px] font-medium text-[#222]"
+                  className="flex items-start gap-3 border px-4 py-3 text-[14px] font-medium text-[#1A1A1A]"
                   style={{ borderColor: J.line, background: J.tint }}
                 >
-                  <span className="mt-[7px] h-2 w-2 shrink-0" style={{ background: J.magenta }} aria-hidden />
+                  <span className="mt-[7px] h-2 w-2 shrink-0" style={{ background: J.gold }} aria-hidden />
                   {item[locale]}
                 </li>
               ))}
@@ -385,7 +385,7 @@ function JournalLanding({ locale }: { locale: Locale }) {
             <ol className="mt-5 space-y-2.5">
               {UI.authorsRules.map((rule, index) => (
                 <li key={index} className="flex gap-3 text-[14px] leading-relaxed text-white/90">
-                  <span className={`${serif} w-5 shrink-0 text-lg leading-6`} style={{ color: '#F3B6D2' }}>
+                  <span className={`${serif} w-5 shrink-0 text-lg leading-6`} style={{ color: J.goldLight }}>
                     {index + 1}
                   </span>
                   {rule[locale]}
@@ -404,7 +404,7 @@ function JournalLanding({ locale }: { locale: Locale }) {
             <a
               href={`mailto:${JOURNAL_INFO.editorialOffice.email}`}
               className="mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold text-white hover:opacity-90"
-              style={{ background: J.magenta }}
+              style={{ background: J.gold }}
             >
               <Mail className="h-4 w-4" aria-hidden /> {JOURNAL_INFO.editorialOffice.email}
             </a>
@@ -426,12 +426,12 @@ function EditorialBoard({ locale }: { locale: Locale }) {
   return (
     <section className="site-container mt-14" aria-labelledby="jdop-board">
       <SectionLabel>{UI.board[locale]}</SectionLabel>
-      <h2 id="jdop-board" className={`${serif} mb-6 text-2xl sm:text-3xl`} style={{ color: J.navy }}>
+      <h2 id="jdop-board" className={`${serif} mb-6 text-2xl sm:text-3xl`} style={{ color: J.ink }}>
         {UI.board[locale]}
       </h2>
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         {leaders.map((member) => (
-          <article key={member.id} className="flex gap-5 border bg-white p-5" style={{ borderColor: J.line, borderTop: `4px solid ${J.red}` }}>
+          <article key={member.id} className="flex gap-5 border bg-white p-5" style={{ borderColor: J.line, borderTop: `4px solid ${J.gold}` }}>
             <img
               src={member.photo}
               alt={member.name[locale]}
@@ -442,19 +442,19 @@ function EditorialBoard({ locale }: { locale: Locale }) {
               className="h-[125px] w-[100px] shrink-0 object-cover"
             />
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: J.magenta }}>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: J.goldText }}>
                 {member.role === 'editor-in-chief' ? UI.editorInChief[locale] : UI.deputy[locale]}
               </p>
-              <h3 className={`${serif} mt-1 text-lg leading-snug`} style={{ color: J.navy }}>
+              <h3 className={`${serif} mt-1 text-lg leading-snug`} style={{ color: J.ink }}>
                 {member.name[locale]}
               </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#555]">{member.position[locale]}</p>
-              <p className="mt-2 text-[12px] font-semibold text-[#889]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-[#6B6B6B]">{member.position[locale]}</p>
+              <p className="mt-2 text-[12px] font-semibold text-[#8A8A8A]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
             </div>
           </article>
         ))}
       </div>
-      <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-[#556]">{UI.members[locale]}</h3>
+      <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-[#6B6B6B]">{UI.members[locale]}</h3>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {members.map((member) => (
           <li key={member.id} className="flex gap-3 border bg-white p-3" style={{ borderColor: J.line }}>
@@ -468,13 +468,13 @@ function EditorialBoard({ locale }: { locale: Locale }) {
               className="h-[70px] w-[56px] shrink-0 object-cover"
             />
             <div className="min-w-0">
-              <p className="text-[13px] font-bold leading-snug" style={{ color: J.navy }}>
+              <p className="text-[13px] font-bold leading-snug" style={{ color: J.ink }}>
                 {member.name[locale]}
               </p>
-              <p className="mt-1 line-clamp-3 text-[11.5px] leading-snug text-[#666]" title={member.position[locale]}>
+              <p className="mt-1 line-clamp-3 text-[11.5px] leading-snug text-[#6B6B6B]" title={member.position[locale]}>
                 {member.position[locale]}
               </p>
-              <p className="mt-1 text-[11px] font-semibold text-[#99A]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
+              <p className="mt-1 text-[11px] font-semibold text-[#9A9A9A]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
             </div>
           </li>
         ))}
@@ -493,7 +493,7 @@ function JournalIssueView({ locale, issue }: { locale: Locale; issue: JournalIss
     case: issue.articles.filter((a) => a.type === 'case').length,
   };
   return (
-    <div className="bg-[#F6F7FB] pb-16">
+    <div className="bg-[#F8F8F8] pb-16">
       <HeroShell>
         <Crumbs
           items={[
@@ -536,7 +536,7 @@ function JournalIssueView({ locale, issue }: { locale: Locale; issue: JournalIss
       <div className="site-container mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
         <section aria-labelledby="jdop-issue-contents" className="border bg-white p-5 sm:p-7" style={{ borderColor: J.line }}>
           <SectionLabel>{issue.label[locale]}</SectionLabel>
-          <h2 id="jdop-issue-contents" className={`${serif} mb-5 text-2xl sm:text-3xl`} style={{ color: J.navy }}>
+          <h2 id="jdop-issue-contents" className={`${serif} mb-5 text-2xl sm:text-3xl`} style={{ color: J.ink }}>
             {UI.contents[locale]}
           </h2>
           <IssueContents locale={locale} issue={issue} />
@@ -561,7 +561,7 @@ function CopyButton({ text, locale }: { text: string; locale: Locale }) {
         });
       }}
       className="inline-flex items-center gap-1.5 text-[12px] font-semibold hover:underline"
-      style={{ color: J.blue }}
+      style={{ color: J.goldText }}
     >
       {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
       {copied ? UI.copied[locale] : UI.copy[locale]}
@@ -593,13 +593,13 @@ function CitationBox({ locale, article, issue }: { locale: Locale; article: Jour
             aria-selected={format === item.id}
             onClick={() => setFormat(item.id)}
             className="rounded px-2.5 py-1 text-[12px] font-semibold"
-            style={format === item.id ? { background: J.blue, color: '#fff' } : { background: J.tint, color: J.blue }}
+            style={format === item.id ? { background: J.navy, color: '#fff' } : { background: J.goldSoft, color: J.goldText }}
           >
             {item.label}
           </button>
         ))}
       </div>
-      <pre className="whitespace-pre-wrap break-words bg-[#F6F7FB] p-3 font-sans text-[12.5px] leading-relaxed text-[#333]">
+      <pre className="whitespace-pre-wrap break-words bg-[#F8F8F8] p-3 font-sans text-[12.5px] leading-relaxed text-[#2F2F2F]">
         {cite[format]}
       </pre>
     </div>
@@ -620,7 +620,7 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
   const sameRubric = issue.articles.filter((item) => item.rubric === article.rubric && item.slug !== article.slug).slice(0, 3);
 
   return (
-    <div className="bg-[#F6F7FB] pb-16">
+    <div className="bg-[#F8F8F8] pb-16">
       <HeroShell>
         <Crumbs
           items={[
@@ -631,7 +631,7 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
           ]}
         />
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-sm px-2 py-1 text-[11px] font-bold text-white" style={{ background: J.red }}>
+          <span className="rounded-sm px-2 py-1 text-[11px] font-bold text-white" style={{ background: J.gold }}>
             {TYPE_LABEL[article.type][locale]}
           </span>
           <span className="rounded-sm border border-white/30 px-2 py-1 text-[11px] font-semibold text-white/90">
@@ -675,7 +675,7 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
         <article className="min-w-0">
           <section className="border bg-white p-5 sm:p-8" style={{ borderColor: J.line }} aria-labelledby="jdop-abstract">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <h2 id="jdop-abstract" className={`${serif} text-2xl`} style={{ color: J.navy }}>
+              <h2 id="jdop-abstract" className={`${serif} text-2xl`} style={{ color: J.ink }}>
                 {UI.abstract[locale]}
               </h2>
               <div className="flex gap-1" role="tablist" aria-label={UI.abstract[locale]}>
@@ -687,7 +687,7 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
                     aria-selected={tab === lang}
                     onClick={() => setTab(lang)}
                     className="rounded px-3 py-1.5 text-[12px] font-bold uppercase"
-                    style={tab === lang ? { background: J.blue, color: '#fff' } : { background: J.tint, color: J.blue }}
+                    style={tab === lang ? { background: J.navy, color: '#fff' } : { background: J.goldSoft, color: J.goldText }}
                   >
                     {lang}
                   </button>
@@ -696,23 +696,23 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
             </div>
             <div lang={langAttr(article, tab)}>
               {tab !== mainLang ? (
-                <h3 className={`${serif} mb-4 text-lg leading-snug`} style={{ color: J.navy }}>
+                <h3 className={`${serif} mb-4 text-lg leading-snug`} style={{ color: J.ink }}>
                   {shown.title}
                 </h3>
               ) : null}
-              <div className="text-[15px] text-[#2a2a2a]">
+              <div className="text-[15px] text-[#2F2F2F]">
                 {shown.abstract.map((paragraph, i) => (
                   <RichParagraph key={i} text={paragraph} />
                 ))}
               </div>
               {shown.keywords.length ? (
                 <div className="mt-6 border-t pt-4" style={{ borderColor: J.line }}>
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: J.magenta }}>
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: J.goldText }}>
                     {UI.keywords[locale]}
                   </p>
                   <ul className="flex flex-wrap gap-1.5">
                     {shown.keywords.map((keyword) => (
-                      <li key={keyword} className="rounded border px-2.5 py-1 text-[12.5px] text-[#333]" style={{ borderColor: '#D7DCEF' }}>
+                      <li key={keyword} className="rounded border px-2.5 py-1 text-[12.5px] text-[#2F2F2F]" style={{ borderColor: J.goldBorder }}>
                         {keyword}
                       </li>
                     ))}
@@ -724,7 +724,7 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
 
           {langs.length > 1 ? (
             <section className="mt-6 border bg-white p-5 sm:p-8" style={{ borderColor: J.line }} aria-labelledby="jdop-titles">
-              <h2 id="jdop-titles" className={`${serif} mb-4 text-xl`} style={{ color: J.navy }}>
+              <h2 id="jdop-titles" className={`${serif} mb-4 text-xl`} style={{ color: J.ink }}>
                 {UI.otherTitles[locale]}
               </h2>
               <dl className="space-y-4">
@@ -732,9 +732,9 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
                   .filter((lang) => lang !== mainLang)
                   .map((lang) => (
                     <div key={lang} lang={langAttr(article, lang)}>
-                      <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#889]">{LANG_NAME[lang][locale]}</dt>
-                      <dd className="mt-1 text-[15px] font-semibold leading-snug text-[#222]">{article.versions[lang]!.title}</dd>
-                      <dd className="mt-1 text-[13px] text-[#666]">{authorNames(article, lang).join(', ')}</dd>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8A8A8A]">{LANG_NAME[lang][locale]}</dt>
+                      <dd className="mt-1 text-[15px] font-semibold leading-snug text-[#1A1A1A]">{article.versions[lang]!.title}</dd>
+                      <dd className="mt-1 text-[13px] text-[#6B6B6B]">{authorNames(article, lang).join(', ')}</dd>
                     </div>
                   ))}
               </dl>
@@ -743,10 +743,10 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
 
           {article.references.length ? (
             <section className="mt-6 border bg-white p-5 sm:p-8" style={{ borderColor: J.line }} aria-labelledby="jdop-refs">
-              <h2 id="jdop-refs" className={`${serif} mb-4 text-xl`} style={{ color: J.navy }}>
-                {UI.references[locale]} <span className="text-base text-[#99A]">({article.references.length})</span>
+              <h2 id="jdop-refs" className={`${serif} mb-4 text-xl`} style={{ color: J.ink }}>
+                {UI.references[locale]} <span className="text-base text-[#9A9A9A]">({article.references.length})</span>
               </h2>
-              <ol className="list-decimal space-y-2 pl-6 text-[13.5px] leading-relaxed text-[#333] marker:font-semibold marker:text-[#99A]">
+              <ol className="list-decimal space-y-2 pl-6 text-[13.5px] leading-relaxed text-[#2F2F2F] marker:font-semibold marker:text-[#9A9A9A]">
                 {article.references.map((reference, i) => (
                   <li key={i} className="break-words pl-1">
                     {reference}
@@ -760,13 +760,13 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
             {prev ? (
               <Link
                 to={journalArticlePath(locale, issue.id, prev.slug)}
-                className="group border bg-white p-4 transition-colors hover:border-[#1A2A8C]"
+                className="group border bg-white p-4 transition-colors hover:border-[#86662A]"
                 style={{ borderColor: J.line }}
               >
-                <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: J.magenta }}>
+                <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: J.goldText }}>
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> {UI.prev[locale]}
                 </span>
-                <span className="mt-1.5 line-clamp-2 block text-[14px] font-semibold text-[#222] group-hover:text-[#1A2A8C]">
+                <span className="mt-1.5 line-clamp-2 block text-[14px] font-semibold text-[#1A1A1A] group-hover:text-[#86662A]">
                   {articleTitle(prev, locale)}
                 </span>
               </Link>
@@ -776,13 +776,13 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
             {next ? (
               <Link
                 to={journalArticlePath(locale, issue.id, next.slug)}
-                className="group border bg-white p-4 text-right transition-colors hover:border-[#1A2A8C]"
+                className="group border bg-white p-4 text-right transition-colors hover:border-[#86662A]"
                 style={{ borderColor: J.line }}
               >
-                <span className="flex items-center justify-end gap-1 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: J.magenta }}>
+                <span className="flex items-center justify-end gap-1 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: J.goldText }}>
                   {UI.next[locale]} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
-                <span className="mt-1.5 line-clamp-2 block text-[14px] font-semibold text-[#222] group-hover:text-[#1A2A8C]">
+                <span className="mt-1.5 line-clamp-2 block text-[14px] font-semibold text-[#1A1A1A] group-hover:text-[#86662A]">
                   {articleTitle(next, locale)}
                 </span>
               </Link>
@@ -798,29 +798,29 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
                 <JournalCover issue={issue} locale={locale} />
               </div>
               <div>
-                <p className={`${serif} text-[15px] leading-snug`} style={{ color: J.navy }}>
+                <p className={`${serif} text-[15px] leading-snug`} style={{ color: J.ink }}>
                   {JOURNAL_NAME}
                 </p>
-                <p className="text-[12px] text-[#667]">{issue.label[locale]}</p>
+                <p className="text-[12px] text-[#6B6B6B]">{issue.label[locale]}</p>
               </div>
             </Link>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13px]">
-              <dt className="text-[#889]">ISSN</dt>
-              <dd className="font-semibold text-[#222]">{JOURNAL_ISSN}</dd>
-              <dt className="text-[#889]">{UI.pages[locale]}</dt>
-              <dd className="font-semibold text-[#222]">
+              <dt className="text-[#8A8A8A]">ISSN</dt>
+              <dd className="font-semibold text-[#1A1A1A]">{JOURNAL_ISSN}</dd>
+              <dt className="text-[#8A8A8A]">{UI.pages[locale]}</dt>
+              <dd className="font-semibold text-[#1A1A1A]">
                 {article.firstPage}–{article.lastPage}
               </dd>
-              <dt className="text-[#889]">{UI.textLanguage[locale]}</dt>
-              <dd className="font-semibold text-[#222]">{LANG_NAME[article.textLang][locale]}</dd>
-              <dt className="text-[#889]">{UI.references[locale]}</dt>
-              <dd className="font-semibold text-[#222]">{article.references.length}</dd>
+              <dt className="text-[#8A8A8A]">{UI.textLanguage[locale]}</dt>
+              <dd className="font-semibold text-[#1A1A1A]">{LANG_NAME[article.textLang][locale]}</dd>
+              <dt className="text-[#8A8A8A]">{UI.references[locale]}</dt>
+              <dd className="font-semibold text-[#1A1A1A]">{article.references.length}</dd>
             </dl>
             <a
               href={article.pdf.href}
               download
               className="mt-4 flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold text-white hover:opacity-90"
-              style={{ background: J.magenta }}
+              style={{ background: J.gold }}
             >
               <Download className="h-4 w-4" aria-hidden /> {UI.articlePdf[locale]} · {formatBytes(article.pdf.bytes, locale)}
             </a>
@@ -834,11 +834,11 @@ function JournalArticleView({ locale, issue, article }: { locale: Locale; issue:
                   <li key={item.slug}>
                     <Link
                       to={journalArticlePath(locale, issue.id, item.slug)}
-                      className="block text-[13.5px] font-semibold leading-snug text-[#222] hover:text-[#1A2A8C]"
+                      className="block text-[13.5px] font-semibold leading-snug text-[#1A1A1A] hover:text-[#86662A]"
                     >
                       {articleTitle(item, locale)}
                     </Link>
-                    <p className="mt-0.5 text-[12px] text-[#889]">
+                    <p className="mt-0.5 text-[12px] text-[#8A8A8A]">
                       {TYPE_LABEL[item.type][locale]} · {item.firstPage}–{item.lastPage}
                     </p>
                   </li>

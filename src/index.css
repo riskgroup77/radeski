@@ -639,9 +639,3 @@ html[data-mobile-nav-open] .clinic-ai-chat {
 .step-badge::before {
   content: attr(data-step);
 }
-
-/* Journal of Dermatooncopathology pages: serif headings like the printed issue. */
-.jdop-serif {
-  font-family: Georgia, "Times New Roman", Times, serif;
-  letter-spacing: 0;
-}
