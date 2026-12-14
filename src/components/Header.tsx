@@ -957,6 +957,11 @@ export default function Header({
     };
   }, []);
 
+  // The contact bar holding the desktop language menu folds away on scroll: close the menu with it.
+  useEffect(() => {
+    if (isScrolled) setIsLangDropdownOpen(false);
+  }, [isScrolled]);
+
   // Publish real header heights as CSS variables so page offsets, sticky elements and
   // anchor scrolling follow the header on every device instead of hard-coded pixels.
   //   --app-header-h          expanded height (page top padding) — measured at the top only
@@ -2767,7 +2772,12 @@ export default function Header({
       }`}
     >
       {/* Tablet & desktop contact bar — collapses once the page is scrolled. */}
-      <div className={`header-collapse hidden md:grid ${isScrolled ? 'is-collapsed' : ''}`} aria-hidden={isScrolled}>
+      <div
+        className={`header-collapse hidden md:grid ${isScrolled ? 'is-collapsed' : ''} ${
+          isLangDropdownOpen && !isScrolled ? 'is-menu-open' : ''
+        }`}
+        aria-hidden={isScrolled}
+      >
         <div className="header-collapse__inner">
           <div className="site-container flex items-center gap-4 xl:gap-6 py-2 border-b border-slate-100 header-topbar">
             {branchContacts.map((branch) => (

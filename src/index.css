@@ -393,6 +393,11 @@ h1, h2, h3, h4, h5, h6 {
     overflow: hidden;
   }
 
+  /* The bar's language menu drops below the bar: let it out while it is open. */
+  .header-collapse.is-menu-open .header-collapse__inner {
+    overflow: visible;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .header-collapse {
       transition: none;
