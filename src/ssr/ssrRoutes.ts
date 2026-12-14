@@ -6,9 +6,10 @@ import type { InitialSiteData } from './initialSiteData';
  * else still gets the plain SEO body that the app replaces on load. Grows page type by page
  * type — each one needs its first render to depend only on InitialSiteData + preloaded texts.
  *
- * Now: home, articles, the services list, service categories, sub-services and device pages.
+ * Now: home, articles, the services list, service categories, sub-services, device pages and
+ * the journal (landing, issues, papers).
  */
-const SSR_ROUTE = /^\/(uz|ru|en)(?:\/articles\/[^/]+|\/services(?:\/[^/]+){0,2})?\/?$/;
+const SSR_ROUTE = /^\/(uz|ru|en)(?:\/articles\/[^/]+|\/services(?:\/[^/]+){0,2}|\/journal(?:\/[^/]+){0,2})?\/?$/;
 
 export function isSsrRoute(pathname: string): boolean {
   return SSR_ROUTE.test(pathname);
@@ -29,6 +30,10 @@ export async function preloadSsrRoute(pathname: string, data: InitialSiteData): 
     ]);
     const article = findArticleByRouteParam(decodeURIComponent(key), data.clinic.articles);
     if (article) await loadArticleCatalog(findArticleCatalogKey(article), locale as Locale);
+    return;
+  }
+  if (section === 'journal') {
+    await import('../components/JournalPage');
     return;
   }
   if (section !== 'services') return;

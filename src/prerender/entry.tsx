@@ -1650,6 +1650,7 @@ export function createPrerenderer(snapshot: PrerenderSnapshot) {
             `<meta property="article:modified_time" content="${escapeHtml(head.articleMeta.modifiedTime)}" />`,
           ]
         : []),
+      ...head.metaTags.map((tag) => `<meta name="${escapeHtml(tag.name)}" content="${escapeHtml(tag.content)}" />`),
       `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(RSS_TITLE[locale])}" href="${SITE_ORIGIN}${rssPath(locale)}" />`,
       ...(heroImage
         ? [

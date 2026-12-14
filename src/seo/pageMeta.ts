@@ -2296,8 +2296,8 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
     },
     'journal': {
       title: "Journal of Dermatooncopathology — ilmiy jurnal",
-      desc: "Journal of Dermatooncopathology — dermatologiya, teri o'smalari va teri patologiyasi bo'yicha ilmiy jurnal. Radeski Skin Clinic, Farg'ona | Qo'qon.",
-      keywords: "dermatoonkopatologiya, ilmiy jurnal, teri o'smalari, teri patologiyasi, Radeski",
+      desc: "Journal of Dermatooncopathology (ISSN 2181-4627) jurnali: dermatologiya, teri o'smalari, dermatoskopiya bo'yicha uch tilda maqolalar va sonlar PDF'i.",
+      keywords: "Journal of Dermatooncopathology, dermatoonkopatologiya, ISSN 2181-4627, ilmiy jurnal, dermatologiya, teri o'smalari, dermatoskopiya",
     },
     'fergana-life-style': {
       title: "PULSE — fergana life style journal | Radeski",
@@ -2427,8 +2427,8 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
     },
     'journal': {
       title: "Journal of Dermatooncopathology — научный журнал",
-      desc: "Journal of Dermatooncopathology — научный журнал по дерматологии, опухолям кожи и патологии кожи. Radeski Skin Clinic, Фергана | Коканд.",
-      keywords: "дерматоонкопатология, научный журнал, опухоли кожи, патология кожи, Radeski",
+      desc: "Научный журнал Journal of Dermatooncopathology (ISSN 2181-4627): статьи по дерматологии, опухолям кожи, дерматоскопии на трёх языках, PDF выпусков.",
+      keywords: "Journal of Dermatooncopathology, дерматоонкопатология, ISSN 2181-4627, научный журнал, дерматология, опухоли кожи, дерматоскопия",
     },
     'fergana-life-style': {
       title: "PULSE — fergana life style journal | журнал Radeski",
@@ -2557,9 +2557,9 @@ export const TAB_SEO: Record<Locale, Partial<Record<PageId, PageMeta>>> = {
       keywords: "skin pathology, histology, morphologic diagnosis, national center, Radeski, Fergana",
     },
     'journal': {
-      title: "Journal of Dermatooncopathology | Radeski",
-      desc: "Journal of Dermatooncopathology — a scientific journal on dermatology, skin tumors and skin pathology. Radeski Skin Clinic, Fergana | Kokand.",
-      keywords: "dermatooncopathology, scientific journal, skin tumors, skin pathology, Radeski",
+      title: "Journal of Dermatooncopathology — scientific journal",
+      desc: "Journal of Dermatooncopathology (ISSN 2181-4627): papers on dermatology, skin tumours and dermoscopy in three languages, issue PDFs and the editorial board.",
+      keywords: "Journal of Dermatooncopathology, dermatooncopathology, ISSN 2181-4627, scientific journal, dermatology, skin tumours, dermoscopy",
     },
     'fergana-life-style': {
       title: "PULSE — fergana life style journal | Radeski Skin Clinic",

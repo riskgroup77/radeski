@@ -65,6 +65,8 @@ import { getCategoryFaq } from '../data/serviceCategoryFaq';
 import { getEquipmentDetails } from '../data/equipment/equipmentDetails';
 import { getInstitutionalNavSection, type InstitutionalNavId } from '../data/institutionalNavContent';
 import { buildHreflangLinks, getCanonicalUrl, type HreflangLink, type RouteSeoContext } from './routeSeo';
+import { resolveJournalHead, type JournalMetaTag } from './journalSeo';
+import { getJournalRouteFromPathname } from '../data/journal/journalRoutes';
 import {
   buildArticleSchema,
   buildEducationCoursesSchema,
@@ -100,7 +102,6 @@ import {
 const PLACEHOLDER_SECTION_PAGES = new Set<PageId>([
   'tele-dermatology',
   'skin-pathology-center',
-  'journal',
   'fergana-life-style',
   'konferensiya',
 ]);
@@ -194,6 +195,8 @@ export interface RouteHead {
   ogType: 'article' | 'website';
   /** article:published_time / article:modified_time on article pages (Open Graph). */
   articleMeta: { publishedTime: string; modifiedTime: string } | null;
+  /** Extra <meta name> tags: Google Scholar citation_* tags on journal pages. */
+  metaTags: JournalMetaTag[];
   hreflang: HreflangLink[];
   ogLocale: string;
   jsonLd: Record<string, unknown>[];
@@ -249,6 +252,8 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
   const activeDoctor = doctorId ? findDoctorByRouteParam(doctorId, doctors) ?? null : null;
   const videoKey = currentPage === 'videos' ? getVideoKeyFromPathname(pathname) : null;
   const activeVideo = videoKey ? findVideoByRouteParam(videoKey, input.videos ?? []) ?? null : null;
+  const journalRoute = currentPage === 'journal' ? getJournalRouteFromPathname(pathname) : null;
+  const journalHead = journalRoute ? resolveJournalHead(locale, journalRoute) : null;
 
   const isErrorPage =
     currentPage === 'not-found' ||
@@ -259,7 +264,8 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
     // An article key that is neither an article nor an old alias (e.g. one scheduled for a
     // later date): noindex, instead of an indexable copy of the articles list.
     Boolean(articleId && !input.dataLoading && !activeArticle && !resolveArticleRedirectTarget(articleId)) ||
-    Boolean(videoKey && input.videos?.length && !activeVideo);
+    Boolean(videoKey && input.videos?.length && !activeVideo) ||
+    Boolean(journalHead?.notFound);
 
   // JSON-LD: MedicalBusiness + service FAQs (+ article / courses where relevant).
   // FAQ markup is only emitted where the questions are visible (article pages add their own),
@@ -363,7 +369,10 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
     : null;
 
   const title =
-    currentPage === 'not-found' || (videoKey && !activeVideo && isErrorPage) || (articleId && !activeArticle && isErrorPage)
+    currentPage === 'not-found' ||
+    journalHead?.notFound ||
+    (videoKey && !activeVideo && isErrorPage) ||
+    (articleId && !activeArticle && isErrorPage)
       ? `${getNotFoundTitle(locale)} | Radeski Skin Clinic`
       : educationSeo?.title
         ? educationSeo.title
@@ -398,7 +407,7 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
                       ? categorySeo?.title ?? buildServicePageSeoTitle(activeServiceCategory.title[locale], locale)
                       : daavlinModelSeo
                         ? daavlinModelSeo.seoTitle[locale]
-                        : tabSeo.title;
+                        : journalHead?.title ?? tabSeo.title;
 
   const baseDescription = educationSeo?.desc
     ? educationSeo.desc
@@ -422,7 +431,7 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
                   ? categorySeo?.desc ?? activeServiceCategory.description[locale]
                   : daavlinModelSeo
                     ? daavlinModelSeo.seoDesc[locale]
-                    : tabSeo.desc;
+                    : journalHead?.description ?? tabSeo.desc;
   const description = withDescriptionTail(
     baseDescription,
     activeVideo ? VIDEO_DESCRIPTION_TAIL[locale] : activeEquipment ? EQUIPMENT_DESCRIPTION_TAIL[locale] : CLINIC_DESCRIPTION_TAIL[locale],
@@ -461,7 +470,7 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
                         ? buildEntityKeywords(activeServiceSub.name[locale], locale, [activeServiceCategory.title[locale]])
                         : activeServiceCategory
                           ? buildEntityKeywords(activeServiceCategory.title[locale], locale)
-                          : tabSeo.keywords;
+                          : journalHead?.keywords ?? tabSeo.keywords;
 
   const seoContext: RouteSeoContext = {
     pathname,
@@ -488,7 +497,9 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
   const canonical = getCanonicalUrl(seoContext);
   const breadcrumbs = isErrorPage
     ? []
-    : buildBreadcrumbs({
+    : journalHead
+      ? journalHead.breadcrumbs.map((item) => (item.path ? item : { ...item, path: canonical }))
+      : buildBreadcrumbs({
         locale,
         currentPage,
         title,
@@ -504,6 +515,7 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
         sectionTitle: tabSeo.title,
       }).map((item) => (item.path ? item : { ...item, path: canonical }));
   if (breadcrumbs.length > 1) jsonLd.push(buildBreadcrumbSchema(breadcrumbs));
+  if (journalHead && !isErrorPage) jsonLd.push(...journalHead.jsonLd);
   if (currentPage === 'articles' && !articleId && !isErrorPage) {
     const articleList = buildArticleListSchema(locale, filterPublicArticles(articles), origin, canonical, trimBrandTail(title));
     if (articleList) jsonLd.push(articleList);
@@ -567,14 +579,17 @@ export function resolveRouteHead(input: RouteHeadInput): RouteHead {
       : isPlaceholderSection(currentPage) || (promoSlug && PROMO_SLUGS_WITH_CITY_PAGES.has(promoSlug))
         ? 'noindex, follow'
         : 'index, follow, max-image-preview:large, max-snippet:-1',
-    ogType: activeArticle ? 'article' : 'website',
+    ogType: activeArticle || journalHead?.ogType === 'article' ? 'article' : 'website',
     articleMeta: activeArticle?.date
       ? {
           publishedTime: activeArticle.date,
           modifiedTime: activeArticle.updated || activeArticle.review?.date || activeArticle.date,
         }
       : null,
-    ogImage: activeVideo && videoPoster(activeVideo)
+    metaTags: journalHead && !isErrorPage ? journalHead.metaTags : [],
+    ogImage: journalHead?.ogImage && !isErrorPage
+      ? absoluteOgPath(origin, journalHead.ogImage)
+      : activeVideo && videoPoster(activeVideo)
       ? absoluteOgPath(origin, videoPoster(activeVideo)!)
       : resolveOgImage(origin, locale, activeArticle, activeDoctor, activeEquipment ?? activeServiceSub ?? activeServiceCategory) ??
         absoluteOgPath(
@@ -856,6 +871,13 @@ export function applyRouteHead(head: RouteHead): void {
   }
   setMeta('name', 'twitter:title', head.title);
   setMeta('name', 'twitter:description', head.description);
+  document.querySelectorAll('meta[name^="citation_"]').forEach((node) => node.remove());
+  for (const tag of head.metaTags) {
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', tag.name);
+    meta.setAttribute('content', tag.content);
+    document.head.appendChild(meta);
+  }
 
   let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonical) {

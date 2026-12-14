@@ -21,6 +21,7 @@ import { localCommercialPath, type LocalSeoCity } from '../data/localCommercialS
 import { localeToHreflang, LOCALES } from '../routing/locale';
 import { videoPath } from '../utils/videoMeta';
 import { educationProgramPath, getEducationProgramSlugFromPathname, resolveEducationProgramId } from '../utils/educationProgramRoutes';
+import { getJournalRouteFromPathname, journalAlternatePath } from '../data/journal/journalRoutes';
 
 export type RouteSeoContext = {
   pathname: string;
@@ -88,6 +89,11 @@ export function resolveAlternatePath(altLocale: Locale, ctx: RouteSeoContext): s
 
   if (ctx.conditionSlug) {
     return conditionPath(altLocale, ctx.conditionSlug);
+  }
+
+  if (ctx.currentPage === 'journal') {
+    const journalRoute = getJournalRouteFromPathname(ctx.pathname);
+    if (journalRoute) return journalAlternatePath(altLocale, journalRoute);
   }
 
   if (ctx.currentPage === 'daavlin-foto-kabinalari') {

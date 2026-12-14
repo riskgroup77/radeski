@@ -313,6 +313,52 @@
 
   <url><loc>https://radeski.uz/en/science</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
 
+  <!-- Journal of Dermatooncopathology -->
+  <url><loc>https://radeski.uz/uz/journal</loc><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2</loc><changefreq>yearly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/jak-stat-atopic-dermatitis</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/dissecting-folliculitis-hoffman</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/vitiligo-activity-dermoscopy-markers</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/cutaneous-metastases-occult-malignancies</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/atopic-dermatitis-quality-of-life-dlqi</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/antioxidants-hepatoprotectors-eczema</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/actinic-keratosis-dermoscopic-patterns</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/psoriasis-young-patients-metabolic-profile</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/oral-mucosa-local-immunity-dermatoses</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/endothelial-dysfunction-hepatitis-skin</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/basal-cell-carcinoma-dermoscopy-histopathology</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/basal-cell-carcinoma-hiv-case</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/2026-2/behcet-disease-clinical-case</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/ru/journal</loc><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2</loc><changefreq>yearly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/jak-stat-atopic-dermatitis</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/dissecting-folliculitis-hoffman</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/vitiligo-activity-dermoscopy-markers</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/cutaneous-metastases-occult-malignancies</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/atopic-dermatitis-quality-of-life-dlqi</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/antioxidants-hepatoprotectors-eczema</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/actinic-keratosis-dermoscopic-patterns</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/psoriasis-young-patients-metabolic-profile</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/oral-mucosa-local-immunity-dermatoses</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/endothelial-dysfunction-hepatitis-skin</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/basal-cell-carcinoma-dermoscopy-histopathology</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/basal-cell-carcinoma-hiv-case</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/2026-2/behcet-disease-clinical-case</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/en/journal</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2</loc><changefreq>yearly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/jak-stat-atopic-dermatitis</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/dissecting-folliculitis-hoffman</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/vitiligo-activity-dermoscopy-markers</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/cutaneous-metastases-occult-malignancies</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/atopic-dermatitis-quality-of-life-dlqi</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/antioxidants-hepatoprotectors-eczema</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/actinic-keratosis-dermoscopic-patterns</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/psoriasis-young-patients-metabolic-profile</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/oral-mucosa-local-immunity-dermatoses</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/endothelial-dysfunction-hepatitis-skin</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/basal-cell-carcinoma-dermoscopy-histopathology</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/basal-cell-carcinoma-hiv-case</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/en/journal/2026-2/behcet-disease-clinical-case</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
   <url><loc>https://radeski.uz/uz/obrazovaniya</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <url><loc>https://radeski.uz/ru/obrazovaniya</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>

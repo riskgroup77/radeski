@@ -103,7 +103,6 @@ const SSR_ENABLED = process.env.RADESKI_SSR !== '0';
 const OUT_OF_SITEMAP_PAGES = [
   'tele-dermatology',
   'skin-pathology-center',
-  'journal',
   'fergana-life-style',
   'konferensiya',
 ];
