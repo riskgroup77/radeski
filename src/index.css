@@ -390,6 +390,8 @@ h1, h2, h3, h4, h5, h6 {
 
   .header-collapse__inner {
     min-height: 0;
+    /* Without it the bar grows to its untruncated addresses once overflow is visible. */
+    min-width: 0;
     overflow: hidden;
   }
 

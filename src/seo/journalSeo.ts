@@ -1,15 +1,18 @@
 /*
  * Page head for /journal pages: title, description, breadcrumbs, JSON-LD (Periodical,
- * PublicationIssue, ScholarlyArticle) and the Highwire citation_* tags Google Scholar reads.
+ * PublicationIssue, ScholarlyArticle, ProfilePage of a board member) and the Highwire citation_* tags Google Scholar reads.
  */
 import type { Locale } from '../types';
 import { JDOP_ARTICLE_HEADS } from '../data/journal/jdopArticleHeads';
+import { findJournalBoardMember } from '../data/journal/journalBoard';
+import type { JournalBoardMember } from '../data/journal/journalTypes';
 import {
   JOURNAL_ISSN,
   JOURNAL_NAME,
   JOURNAL_PUBLISHED_ISSUES,
   JOURNAL_SHORT_NAME,
   journalArticlePath,
+  journalBoardPath,
   journalIssueLabel,
   journalIssuePath,
   journalPath,
@@ -100,6 +103,57 @@ function issueSchema(locale: Locale, issueId: string): Record<string, unknown> {
   };
 }
 
+const BOARD_TITLE: Record<Locale, string> = { uz: 'JDOP tahririyati', ru: 'Редколлегия JDOP', en: 'JDOP Editorial Board' };
+
+const BOARD_ROLE: Record<JournalBoardMember['role'], Record<Locale, string>> = {
+  'editor-in-chief': { uz: 'JDOP bosh muharriri', ru: 'главный редактор JDOP', en: 'Editor-in-Chief of JDOP' },
+  deputy: { uz: "JDOP bosh muharriri o'rinbosari", ru: 'заместитель главного редактора JDOP', en: 'Deputy Editor-in-Chief of JDOP' },
+  member: { uz: "JDOP tahririyat hay'ati a'zosi", ru: 'член редколлегии JDOP', en: 'JDOP editorial board member' },
+};
+
+/** Full name first; a long three-part name drops the journal name before it loses a part of itself. */
+function boardTitle(name: string, locale: Locale): string {
+  const full = `${name} | ${BOARD_TITLE[locale]}`;
+  return full.length <= 60 ? full : `${name} | ${JOURNAL_SHORT_NAME}`;
+}
+
+function clipWords(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:«(—–-]+$/, '')}…`;
+}
+
+function boardMemberHead(locale: Locale, member: JournalBoardMember): Pick<JournalHead, 'title' | 'description' | 'keywords' | 'ogImage' | 'jsonLd'> {
+  const name = member.name[locale];
+  const url = absoluteUrl(journalBoardPath(locale, member.id));
+  return {
+    title: boardTitle(name, locale),
+    description: clipWords(`${name}, ${BOARD_ROLE[member.role][locale]}: ${member.position[locale]}`, 158),
+    keywords: [...new Set([name, member.name.ru, member.name.en, JOURNAL_NAME, BOARD_TITLE[locale]])].join(', '),
+    ogImage: member.photo,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        '@id': `${url}#profile`,
+        url,
+        inLanguage: IN_LANGUAGE[locale],
+        isPartOf: periodicalSchema(),
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${SITE_ORIGIN}${journalBoardPath('en', member.id)}#person`,
+          name,
+          alternateName: [member.name.uz, member.name.ru, member.name.en].filter((value, index, all) => value !== name && all.indexOf(value) === index),
+          description: member.position[locale],
+          image: absoluteUrl(member.photo),
+          url,
+          ...(member.orcid ? { sameAs: [`https://orcid.org/${member.orcid}`] } : {}),
+        },
+      },
+    ],
+  };
+}
+
 export function resolveJournalHead(locale: Locale, route: JournalRoute): JournalHead {
   const d = DICTIONARY[locale] as Record<string, string>;
   const home = { name: d.navHome, path: pagePath(locale, 'home') };
@@ -107,6 +161,16 @@ export function resolveJournalHead(locale: Locale, route: JournalRoute): Journal
   const empty: JournalHead = { notFound: false, ogType: 'website', breadcrumbs: [], jsonLd: [], metaTags: [] };
 
   if (route.extra) return { ...empty, notFound: true };
+
+  if (route.boardId) {
+    const member = findJournalBoardMember(route.boardId);
+    if (!member) return { ...empty, notFound: true };
+    return {
+      ...empty,
+      ...boardMemberHead(locale, member),
+      breadcrumbs: [home, journalCrumb, { name: member.name[locale], path: '' }],
+    };
+  }
 
   if (!route.issueId) {
     const latest = Object.keys(JOURNAL_PUBLISHED_ISSUES)[0];

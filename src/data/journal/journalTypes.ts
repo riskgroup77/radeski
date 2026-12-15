@@ -64,4 +64,5 @@ export interface JournalBoardMember {
   /** ISO country code. */
   country: 'UZ' | 'RU' | 'KZ' | 'KG' | 'BY';
   position: L3;
+  orcid?: string;
 }

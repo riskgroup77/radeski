@@ -6,7 +6,8 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     if (hash) return;
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? ('instant' as ScrollBehavior) : 'auto' });
+    // 'auto' would follow `scroll-behavior: smooth` in index.css, and the page change cuts a smooth scroll short.
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;

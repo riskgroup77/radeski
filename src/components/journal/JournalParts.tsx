@@ -40,6 +40,60 @@ export function SectionLabel({ children, light = false }: { children: ReactNode;
   );
 }
 
+export function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
+  return (
+    <nav aria-label="breadcrumb" className="mb-5 text-[12px] text-white/70">
+      <ol className="flex flex-wrap items-center gap-1">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-center gap-1">
+            {index > 0 ? <ChevronRight className="h-3 w-3 opacity-60" aria-hidden /> : null}
+            {item.href ? (
+              <Link to={item.href} className="hover:text-white hover:underline">
+                {item.label}
+              </Link>
+            ) : (
+              <span className="line-clamp-1 text-white/90" aria-current="page">
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function Masthead({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="rounded-sm px-2 py-1 text-[11px] font-bold tracking-wide text-white" style={{ background: J.gold }}>
+        ISSN {JOURNAL_ISSN}
+      </span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">{UI.kicker[locale]}</span>
+      {compact ? null : (
+        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">· RU · UZ · EN</span>
+      )}
+    </div>
+  );
+}
+
+export function HeroShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${J.navy} 0%, ${J.deep} 100%)` }}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)',
+          backgroundSize: '22px 22px',
+        }}
+      />
+      <div className="site-container relative pb-14 pt-8 sm:pb-16 sm:pt-10">{children}</div>
+      <div aria-hidden className="absolute bottom-0 left-0 right-0 h-2.5" style={{ background: J.gold }} />
+    </div>
+  );
+}
+
 /** Issue cover: the printed cover image, or a drawn JDOP cover when there is none. */
 export function JournalCover({
   issue,

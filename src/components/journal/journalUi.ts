@@ -1,5 +1,5 @@
 import type { Locale } from '../../types';
-import type { JournalArticle, JournalArticleType, JournalLang, JournalRubric } from '../../data/journal/journalTypes';
+import type { JournalArticle, JournalArticleType, JournalBoardMember, JournalLang, JournalRubric } from '../../data/journal/journalTypes';
 import { JOURNAL_ISSN, JOURNAL_NAME } from '../../data/journal/journalRoutes';
 
 type T = Record<Locale, string>;
@@ -35,6 +35,26 @@ export const UI = {
   editorInChief: L('Bosh muharrir', 'Главный редактор', 'Editor-in-Chief'),
   deputy: L("Bosh muharrir o'rinbosari", 'Заместитель главного редактора', 'Deputy Editor-in-Chief'),
   members: L("Tahririyat hay'ati a'zolari", 'Члены редакционной коллегии', 'Members of the editorial board'),
+  boardMember: L("Tahririyat hay'ati a'zosi", 'Член редакционной коллегии', 'Editorial board member'),
+  more: L('Batafsil', 'Подробнее', 'View profile'),
+  bio: L('Biografiya', 'Биография', 'Biography'),
+  career: L('Ish faoliyati', 'Карьера', 'Career'),
+  education: L("Ta'lim va ilmiy darajalar", 'Образование и учёные степени', 'Education and degrees'),
+  present: L('hozirgacha', 'наст. время', 'present'),
+  interests: L("Ilmiy yo'nalishlari", 'Научные интересы', 'Research interests'),
+  memberships: L("Jamiyatlar va kengashlarga a'zolik", 'Членство в обществах и советах', 'Memberships'),
+  awards: L('Mukofotlar va unvonlar', 'Награды и звания', 'Awards and honours'),
+  publications: L('Tanlangan nashrlar', 'Избранные публикации', 'Selected publications'),
+  papersHere: L('Jurnaldagi maqolalari', 'Статьи в журнале', 'Papers in the journal'),
+  sources: L('Manbalar', 'Источники', 'Sources'),
+  sourcesNote: L(
+    "Ma'lumotlar ochiq manbalardan olingan, 2026-yil dekabr holatiga. Aniqlik kiritish uchun tahririyatga yozing.",
+    'Сведения из открытых источников по состоянию на декабрь 2026 года. Чтобы уточнить их, напишите в редакцию.',
+    'Compiled from open sources as of December 2026. To correct anything, write to the editorial office.',
+  ),
+  allMembers: L("Barcha a'zolar", 'Все члены редколлегии', 'All members'),
+  prevMember: L('Oldingi', 'Предыдущий', 'Previous'),
+  nextMember: L('Keyingi', 'Следующий', 'Next'),
   contacts: L('Aloqa', 'Контакты', 'Contacts'),
   founderAddress: L('Muassis manzili', 'Адрес учредителя', 'Founder address'),
   editorialOffice: L('Tahririyat manzili', 'Адрес редакции', 'Editorial office'),
@@ -104,6 +124,11 @@ export const RUBRIC_LABEL: Record<JournalRubric, T> = {
   inflammatory: L("Yallig'lanishli dermatozlar", 'Воспалительные дерматозы', 'Inflammatory dermatoses'),
   systemic: L('Tizimli va immunologik holatlar', 'Системные и иммунологические', 'Systemic and immunological'),
 };
+
+export function boardRole(member: JournalBoardMember, locale: Locale): string {
+  if (member.role === 'editor-in-chief') return UI.editorInChief[locale];
+  return member.role === 'deputy' ? UI.deputy[locale] : UI.boardMember[locale];
+}
 
 /** Which language version to show first on a page in this locale. */
 export function versionLang(article: JournalArticle, locale: Locale): JournalLang {

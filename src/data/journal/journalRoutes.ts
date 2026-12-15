@@ -2,7 +2,8 @@ import type { Locale } from '../../types';
 
 /*
  * Journal URLs and the few journal facts the app shell needs (no article text, so the main
- * bundle stays small): /{locale}/journal, /{locale}/journal/{issue}, /{locale}/journal/{issue}/{article}.
+ * bundle stays small): /{locale}/journal, /{locale}/journal/{issue}, /{locale}/journal/{issue}/{article},
+ * /{locale}/journal/board/{member}.
  */
 
 export const JOURNAL_NAME = 'Journal of Dermatooncopathology';
@@ -33,8 +34,11 @@ export const JOURNAL_PUBLISHED_ISSUES: Record<string, { year: number; number: nu
   '2026-2': { year: 2026, number: 2, pageCount: 73, pdf: '/journal/2026-2/jdop-2026-2.pdf', cover: '/journal/2026-2/cover.jpg' },
 };
 
-/** `extra`: the URL goes deeper than /journal/{issue}/{article} (not a page). */
-export type JournalRoute = { issueId: string | null; articleSlug: string | null; extra?: boolean };
+/** First segment of the editorial board member pages (never an issue key). */
+const BOARD_SEGMENT = 'board';
+
+/** `boardId`: an editorial board member page. `extra`: not a page (too deep, or /journal/board alone). */
+export type JournalRoute = { issueId: string | null; articleSlug: string | null; boardId?: string | null; extra?: boolean };
 
 export function journalPath(locale: Locale): string {
   return `/${locale}/journal`;
@@ -46,6 +50,10 @@ export function journalIssuePath(locale: Locale, issueId: string): string {
 
 export function journalArticlePath(locale: Locale, issueId: string, slug: string): string {
   return `/${locale}/journal/${encodeURIComponent(issueId)}/${encodeURIComponent(slug)}`;
+}
+
+export function journalBoardPath(locale: Locale, memberId: string): string {
+  return `/${locale}/journal/${BOARD_SEGMENT}/${encodeURIComponent(memberId)}`;
 }
 
 /** Issue / article keys of a /journal URL (null parts when absent). */
@@ -60,11 +68,15 @@ export function getJournalRouteFromPathname(pathname: string): JournalRoute | nu
       return value;
     }
   };
+  if (segments[2] === BOARD_SEGMENT) {
+    return { issueId: null, articleSlug: null, boardId: decode(segments[3]), extra: segments.length !== 4 };
+  }
   return { issueId: decode(segments[2]), articleSlug: decode(segments[3]), extra: segments.length > 4 };
 }
 
 /** Same journal page in another language (the keys are the same in every language). */
 export function journalAlternatePath(locale: Locale, route: JournalRoute): string {
+  if (route.boardId) return journalBoardPath(locale, route.boardId);
   if (route.issueId && route.articleSlug) return journalArticlePath(locale, route.issueId, route.articleSlug);
   if (route.issueId) return journalIssuePath(locale, route.issueId);
   return journalPath(locale);

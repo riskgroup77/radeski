@@ -1,24 +1,19 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Copy, Download, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Download, Mail, MapPin, Phone } from 'lucide-react';
 import type { Locale } from '../types';
 import { DICTIONARY } from '../data';
 import { pagePath, absoluteUrl } from '../routing/paths';
 import NotFoundPage from './NotFoundPage';
-import {
-  CURRENT_JOURNAL_ISSUE,
-  JOURNAL_BOARD,
-  JOURNAL_COUNTRY_NAMES,
-  JOURNAL_INFO,
-  JOURNAL_ISSUES,
-  findJournalIssue,
-} from '../data/journal/journalContent';
+import { JOURNAL_BOARD, JOURNAL_COUNTRY_NAMES, findJournalBoardMember } from '../data/journal/journalBoard';
+import { CURRENT_JOURNAL_ISSUE, JOURNAL_INFO, JOURNAL_ISSUES, findJournalIssue } from '../data/journal/journalContent';
 import type { JournalArticle, JournalIssue, JournalLang, JournalRubric } from '../data/journal/journalTypes';
 import {
   JOURNAL_ISSN,
   JOURNAL_NAME,
   getJournalRouteFromPathname,
   journalArticlePath,
+  journalBoardPath,
   journalIssuePath,
   journalPath,
 } from '../data/journal/journalRoutes';
@@ -29,16 +24,21 @@ import {
   UI,
   articleTitle,
   authorNames,
+  boardRole,
   citations,
   formatBytes,
   versionLang,
 } from './journal/journalUi';
+import BoardMemberView from './journal/BoardMemberView';
 import {
   ArticleRow,
   AsideBox,
+  Crumbs,
+  HeroShell,
   IssueArchiveItem,
   J,
   JournalCover,
+  Masthead,
   OrcidLink,
   PdfButton,
   RichParagraph,
@@ -65,6 +65,10 @@ export default function JournalPage({ locale }: JournalPageProps) {
   const route = getJournalRouteFromPathname(pathname) ?? { issueId: null, articleSlug: null };
 
   if (route.extra) return <NotFoundPage locale={locale} />;
+  if (route.boardId) {
+    const member = findJournalBoardMember(route.boardId);
+    return member ? <BoardMemberView key={member.id} locale={locale} member={member} /> : <NotFoundPage locale={locale} />;
+  }
   if (!route.issueId) return <JournalLanding locale={locale} />;
 
   const issue = findJournalIssue(route.issueId);
@@ -77,60 +81,6 @@ export default function JournalPage({ locale }: JournalPageProps) {
 }
 
 /* ------------------------------------------------------------------ shared blocks */
-
-function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
-  return (
-    <nav aria-label="breadcrumb" className="mb-5 text-[12px] text-white/70">
-      <ol className="flex flex-wrap items-center gap-1">
-        {items.map((item, index) => (
-          <li key={index} className="flex items-center gap-1">
-            {index > 0 ? <ChevronRight className="h-3 w-3 opacity-60" aria-hidden /> : null}
-            {item.href ? (
-              <Link to={item.href} className="hover:text-white hover:underline">
-                {item.label}
-              </Link>
-            ) : (
-              <span className="line-clamp-1 text-white/90" aria-current="page">
-                {item.label}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
-function Masthead({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span className="rounded-sm px-2 py-1 text-[11px] font-bold tracking-wide text-white" style={{ background: J.gold }}>
-        ISSN {JOURNAL_ISSN}
-      </span>
-      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">{UI.kicker[locale]}</span>
-      {compact ? null : (
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">· RU · UZ · EN</span>
-      )}
-    </div>
-  );
-}
-
-function HeroShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative overflow-hidden text-white" style={{ background: `linear-gradient(135deg, ${J.navy} 0%, ${J.deep} 100%)` }}>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)',
-          backgroundSize: '22px 22px',
-        }}
-      />
-      <div className="site-container relative pb-14 pt-8 sm:pb-16 sm:pt-10">{children}</div>
-      <div aria-hidden className="absolute bottom-0 left-0 right-0 h-2.5" style={{ background: J.gold }} />
-    </div>
-  );
-}
 
 function JournalAside({ locale, current }: { locale: Locale; current?: string }) {
   const editorial = JOURNAL_INFO.editorialOffice;
@@ -252,6 +202,13 @@ function IssueContents({ locale, issue }: { locale: Locale; issue: JournalIssue 
 function JournalLanding({ locale }: { locale: Locale }) {
   const d = DICTIONARY[locale] as Record<string, string>;
   const issue = CURRENT_JOURNAL_ISSUE;
+  const { hash } = useLocation();
+  // "All members" on a board member's page comes back to the editorial board, not to the page top.
+  useEffect(() => {
+    if (!hash) return;
+    const timer = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' }), 80);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
   const stats = [
     { label: UI.statIssn[locale], value: JOURNAL_ISSN },
     { label: UI.statSince[locale], value: '2023' },
@@ -420,18 +377,31 @@ function JournalLanding({ locale }: { locale: Locale }) {
   );
 }
 
+function MoreHint({ locale }: { locale: Locale }) {
+  return (
+    <span className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold group-hover:underline" style={{ color: J.goldText }}>
+      {UI.more[locale]} <ArrowRight className="h-3 w-3" aria-hidden />
+    </span>
+  );
+}
+
 function EditorialBoard({ locale }: { locale: Locale }) {
   const leaders = JOURNAL_BOARD.filter((member) => member.role !== 'member');
   const members = JOURNAL_BOARD.filter((member) => member.role === 'member');
   return (
     <section className="site-container mt-14" aria-labelledby="jdop-board">
       <SectionLabel>{UI.board[locale]}</SectionLabel>
-      <h2 id="jdop-board" className={`${serif} mb-6 text-2xl sm:text-3xl`} style={{ color: J.ink }}>
+      <h2 id="jdop-board" className={`${serif} mb-6 scroll-mt-28 text-2xl sm:text-3xl`} style={{ color: J.ink }}>
         {UI.board[locale]}
       </h2>
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         {leaders.map((member) => (
-          <article key={member.id} className="flex gap-5 border bg-white p-5" style={{ borderColor: J.line, borderTop: `4px solid ${J.gold}` }}>
+          <Link
+            key={member.id}
+            to={journalBoardPath(locale, member.id)}
+            className="group flex gap-5 border bg-white p-5 transition-shadow hover:shadow-[0_10px_30px_rgba(7,27,46,0.12)]"
+            style={{ borderColor: J.line, borderTop: `4px solid ${J.gold}` }}
+          >
             <img
               src={member.photo}
               alt={member.name[locale]}
@@ -443,39 +413,47 @@ function EditorialBoard({ locale }: { locale: Locale }) {
             />
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: J.goldText }}>
-                {member.role === 'editor-in-chief' ? UI.editorInChief[locale] : UI.deputy[locale]}
+                {boardRole(member, locale)}
               </p>
-              <h3 className={`${serif} mt-1 text-lg leading-snug`} style={{ color: J.ink }}>
+              <h3 className={`${serif} mt-1 text-lg leading-snug text-[#1A1A1A] transition-colors group-hover:text-[#86662A]`}>
                 {member.name[locale]}
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-[#6B6B6B]">{member.position[locale]}</p>
-              <p className="mt-2 text-[12px] font-semibold text-[#8A8A8A]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
+              <p className="mt-2 text-[12px] font-semibold text-[#6B6B6B]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
+              <MoreHint locale={locale} />
             </div>
-          </article>
+          </Link>
         ))}
       </div>
       <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-[#6B6B6B]">{UI.members[locale]}</h3>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {members.map((member) => (
-          <li key={member.id} className="flex gap-3 border bg-white p-3" style={{ borderColor: J.line }}>
-            <img
-              src={member.photo}
-              alt={member.name[locale]}
-              width={200}
-              height={250}
-              loading="lazy"
-              decoding="async"
-              className="h-[70px] w-[56px] shrink-0 object-cover"
-            />
-            <div className="min-w-0">
-              <p className="text-[13px] font-bold leading-snug" style={{ color: J.ink }}>
-                {member.name[locale]}
-              </p>
-              <p className="mt-1 line-clamp-3 text-[11.5px] leading-snug text-[#6B6B6B]" title={member.position[locale]}>
-                {member.position[locale]}
-              </p>
-              <p className="mt-1 text-[11px] font-semibold text-[#9A9A9A]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
-            </div>
+          <li key={member.id}>
+            <Link
+              to={journalBoardPath(locale, member.id)}
+              className="group flex h-full gap-3 border bg-white p-3 transition-colors hover:border-[#86662A]"
+              style={{ borderColor: J.line }}
+            >
+              <img
+                src={member.photo}
+                alt={member.name[locale]}
+                width={200}
+                height={250}
+                loading="lazy"
+                decoding="async"
+                className="h-[70px] w-[56px] shrink-0 object-cover"
+              />
+              <div className="min-w-0">
+                <p className="text-[13px] font-bold leading-snug text-[#1A1A1A] transition-colors group-hover:text-[#86662A]">
+                  {member.name[locale]}
+                </p>
+                <p className="mt-1 line-clamp-3 text-[11.5px] leading-snug text-[#6B6B6B]">
+                  {member.position[locale]}
+                </p>
+                <p className="mt-1 text-[11px] font-semibold text-[#6B6B6B]">{JOURNAL_COUNTRY_NAMES[member.country][locale]}</p>
+                <MoreHint locale={locale} />
+              </div>
+            </Link>
           </li>
         ))}
       </ul>
