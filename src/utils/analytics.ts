@@ -58,7 +58,7 @@ function loadProviders(): void {
 /** Conversion name for a clicked link, or null when it is not one we track. */
 function conversionFor(href: string): string | null {
   if (href.startsWith('tel:')) return 'phone_click';
-  if (/hipolink\.net|\/booking|qabulga/i.test(href)) return 'booking_click';
+  if (/hipolink\.net|t\.me\/Radeski_bot|\/booking|qabulga/i.test(href)) return 'booking_click';
   if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(href)) return 'telegram_click';
   if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|(www\.)?whatsapp\.com)\//i.test(href)) return 'whatsapp_click';
   if (/instagram\.com/i.test(href)) return 'instagram_click';
@@ -111,6 +111,8 @@ export function startAnalytics(): void {
       'click',
       (event) => {
         const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+        // Booking buttons open the chooser: the visit counts when an option in it is clicked.
+        if (link?.hasAttribute('data-booking-trigger') && !event.ctrlKey && !event.metaKey && !event.shiftKey) return;
         const name = link ? conversionFor(link.getAttribute('href') || '') : null;
         if (name) trackEvent(name, { link_url: link!.href, page_path: window.location.pathname });
       },

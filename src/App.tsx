@@ -79,6 +79,7 @@ import {
   getLocalCommercialLanding,
   isCityCommercialPathAttempt,
 } from './data/localCommercialSeoCatalog';
+import BookingChooser from './components/BookingChooser';
 import ClinicAiChat from './components/ClinicAiChat';
 import CityServiceLinks from './components/CityServiceLinks';
 
@@ -317,7 +318,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
     };
   }, [location.pathname, locale, forcePage, dynamicServiceCategories, dynamicArticles, dynamicDoctors, cmsClinicRatings, dataLoading, cmsVideos, dynamicPrices]);
 
-  // Barcha "Qabulga yozilish" tugmalari Hipolink onlayn qabulga yo'naltiradi
+  // Barcha "Qabulga yozilish" tugmalari tanlov oynasini ochadi (onlayn sahifa yoki Telegram bot)
   const handleOpenAppointmentWithService = (_catId?: string) => {
     openAppointmentBooking();
   };
@@ -1267,6 +1268,7 @@ function ClinicShell({ forcePage }: ClinicShellProps) {
         />
       )}
 
+      <BookingChooser locale={locale} />
       {currentPage !== 'admin' && !isQrFeedbackPage && (
         <ClinicAiChat locale={locale} context={clinicAiContext} />
       )}

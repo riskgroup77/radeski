@@ -1,9 +1,15 @@
-import { incrementClientCount } from '../utils/clientCount';
 import { trackEvent } from '../utils/analytics';
 
 /** Onlayn qabul — Hipolink sahifasi */
 export const APPOINTMENT_BOOKING_URL =
   'https://hipolink.net/radeskiskinclinicuz?utm_source=website&utm_medium=web&utm_content=appointment_cta';
+
+/** Klinikaning Telegram boti; `start` parametri Telegramda START tugmasini chiqaradi. */
+export const CLINIC_BOT_HANDLE = '@Radeski_bot';
+export const CLINIC_BOT_URL = 'https://t.me/Radeski_bot?start=sayt';
+
+/** BookingChooser shu hodisa bilan ochiladi. */
+export const BOOKING_CHOOSER_EVENT = 'radeski-open-booking';
 
 /** Alohida tab/oynada ochish uchun anchor atributlari */
 export const APPOINTMENT_LINK_TARGET = '_blank';
@@ -96,9 +102,14 @@ export function resolveClinicRatingUrl(platform: string, url?: string): string |
   return undefined;
 }
 
-/** Tugma bosilganda yangi tabda ochish va mijozlar sonini +1 oshirish */
+/**
+ * Barcha "Qabulga yozilish" tugmalari: tanlov oynasini ochadi (onlayn sahifa yoki Telegram bot).
+ * booking_click tanlov bosilganda hisoblanadi (utils/analytics.ts). Oyna bo'lmasa — to'g'ridan-to'g'ri sahifa.
+ */
 export function openAppointmentBooking(): void {
-  incrementClientCount();
+  trackEvent('booking_open', { page_path: window.location.pathname });
+  const handled = !window.dispatchEvent(new Event(BOOKING_CHOOSER_EVENT, { cancelable: true }));
+  if (handled) return;
   trackEvent('booking_click', { link_url: APPOINTMENT_BOOKING_URL, page_path: window.location.pathname });
   window.open(APPOINTMENT_BOOKING_URL, APPOINTMENT_LINK_TARGET, APPOINTMENT_LINK_REL);
 }
