@@ -22,7 +22,7 @@ export const JOURNAL_BOARD: JournalBoardMember[] = [
   {
     id: 'sidikov',
     orcid: '0000-0002-0909-7588',
-    photo: '/journal/board/sidikov.webp',
+    photo: '/journal/board/sidikov-2026.webp',
     name: L('Sidikov Akmal Abdikaxarovich', 'Сыдиков Акмал Абдикахарович', 'Akmal Sydikov'),
     role: 'editor-in-chief',
     country: 'UZ',
