@@ -52,6 +52,11 @@ export const UI = {
     'Сведения из открытых источников по состоянию на декабрь 2026 года. Чтобы уточнить их, напишите в редакцию.',
     'Compiled from open sources as of December 2026. To correct anything, write to the editorial office.',
   ),
+  memberNote: L(
+    "Ma'lumotlarni hay'at a'zosi taqdim etgan va ochiq manbalar bilan to'ldirilgan, 2026-yil dekabr holatiga.",
+    'Сведения предоставлены членом редколлегии и дополнены по открытым источникам, по состоянию на декабрь 2026 года.',
+    'Supplied by the board member and supplemented from open sources, as of December 2026.',
+  ),
   allMembers: L("Barcha a'zolar", 'Все члены редколлегии', 'All members'),
   prevMember: L('Oldingi', 'Предыдущий', 'Previous'),
   nextMember: L('Keyingi', 'Следующий', 'Next'),

@@ -23,13 +23,13 @@ export const JOURNAL_BOARD: JournalBoardMember[] = [
     id: 'sidikov',
     orcid: '0000-0002-0909-7588',
     photo: '/journal/board/sidikov.webp',
-    name: L('Sidikov Akmal Abdikaxarovich', 'Сидиков Акмаль Абдикахарович', 'Akmal Sidikov'),
+    name: L('Sidikov Akmal Abdikaxarovich', 'Сыдиков Акмал Абдикахарович', 'Akmal Sydikov'),
     role: 'editor-in-chief',
     country: 'UZ',
     position: L(
-      "t.f.d., professor, Farg'ona jamoat salomatligi tibbiyot instituti rektori",
-      'д.м.н., профессор, ректор Ферганского медицинского института общественного здоровья',
-      'DSc (Med), Professor, Rector of the Fergana Medical Institute of Public Health',
+      "t.f.d., professor, Farg'ona jamoat salomatligi tibbiyot instituti rektori, ADOPDC Uzbekistan assotsiatsiyasi prezidenti",
+      'д.м.н., профессор, ректор Ферганского медицинского института общественного здоровья, президент ассоциации ADOPDC Uzbekistan',
+      'MD, DSc, Professor, Rector of the Fergana Medical Institute of Public Health, President of ADOPDC Uzbekistan',
     ),
   },
   {

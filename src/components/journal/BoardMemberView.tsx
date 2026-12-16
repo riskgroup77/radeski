@@ -273,7 +273,7 @@ export default function BoardMemberView({ locale, member }: { locale: Locale; me
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[12px] leading-relaxed text-[#6B6B6B]">{UI.sourcesNote[locale]}</p>
+              <p className="mt-3 text-[12px] leading-relaxed text-[#6B6B6B]">{(profile.fromMember ? UI.memberNote : UI.sourcesNote)[locale]}</p>
             </AsideBox>
           ) : null}
         </aside>

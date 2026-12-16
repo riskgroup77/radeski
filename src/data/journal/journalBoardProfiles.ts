@@ -31,6 +31,8 @@ export interface JournalBoardProfile {
   publications?: JournalProfilePublication[];
   /** Article numbers in issue 2026-2 written by this member. */
   papers?: number[];
+  /** The text was supplied or corrected by the member (not only open sources). */
+  fromMember?: boolean;
   sources: string[];
 }
 
@@ -81,41 +83,58 @@ export const JOURNAL_BOARD_PROFILES: Record<string, JournalBoardProfile> = {
   sidikov: {
     about: [
       L(
-        "Akmal Sidikov — dermatovenerolog va patologoanatom, tibbiyot fanlari doktori, 2021-yil apreldan Farg'ona jamoat salomatligi tibbiyot instituti rektori. U Sankt-Peterburg davlat pediatriya tibbiyot universitetini tamomlagan, dermatovenerologiya, patologik anatomiya va onkologiya bo'yicha tayyorgarlikdan o'tgan.",
-        'Акмаль Сидиков — дерматовенеролог и патологоанатом, доктор медицинских наук, с апреля 2021 года ректор Ферганского медицинского института общественного здоровья. Окончил Санкт-Петербургский государственный педиатрический медицинский университет, прошёл подготовку по дерматовенерологии, патологической анатомии и онкологии.',
-        'Akmal Sidikov is a dermatovenereologist and pathologist, Doctor of Medical Sciences, and since April 2021 Rector of the Fergana Medical Institute of Public Health. He graduated from Saint Petersburg State Paediatric Medical University and trained in dermatovenereology, anatomical pathology and oncology.',
+        "Akmal Sidikov — tibbiyot fanlari doktori, professor, dermatovenerolog va patologoanatom. 2021-yil apreldan Farg'ona jamoat salomatligi tibbiyot instituti rektori, O'zbekiston dermatoonkologlar, dermatologlar va dermatoskopistlar assotsiatsiyasi (ADOPDC Uzbekistan) prezidenti. Rossiya Fanlar akademiyasi Sibir bo'limining faxriy doktori, Oliy tibbiyot maktabining (Qirg'iziston) faxriy professori, Rossiya Tabiiy fanlar akademiyasining (RAEN) muxbir a'zosi.",
+        'Акмал Сыдиков — доктор медицинских наук, профессор, дерматовенеролог и патологоанатом. С апреля 2021 года ректор Ферганского медицинского института общественного здоровья, президент Ассоциации дерматоонкологов, дерматологов и дерматоскопистов Узбекистана (ADOPDC Uzbekistan). Почётный доктор Сибирского отделения РАН (Россия), почётный профессор Высшей школы медицины (Киргизия), член-корреспондент РАЕН (Россия).',
+        'Akmal Sydikov, MD, DSc, is a Professor, dermatovenereologist and pathologist. He has been Rector of the Fergana Medical Institute of Public Health since April 2021 and is President of the Association of Dermato-Oncologists, Dermatologists and Dermoscopists of Uzbekistan (ADOPDC Uzbekistan). He is an Honorary Doctor of the Siberian Branch of the Russian Academy of Sciences, Honorary Professor of the Higher School of Medicine (Kyrgyzstan) and Corresponding Member of the Russian Academy of Natural Sciences (RAEN).',
       ),
       L(
-        "2020-yilda uning tashabbusi bilan Toshkent davlat stomatologiya institutida Dermatoonkopatologiya kafedrasi ochilgan va rektor etib tayinlangunga qadar u shu kafedrani boshqargan. Doktorlik dissertatsiyasi eritrodermiyaning klinik-morfologik, molekulyar-genetik va differensial-diagnostik xususiyatlariga bag'ishlangan.",
-        'В 2020 году по его инициативе в Ташкентском государственном стоматологическом институте открыта кафедра дерматоонкопатологии, которой он заведовал до назначения ректором. Докторская диссертация посвящена клинико-морфологическим, молекулярно-генетическим и дифференциально-диагностическим особенностям эритродермии.',
-        'In 2020 a Department of Dermatooncopathology was opened on his initiative at the Tashkent State Dental Institute, and he headed it until his appointment as Rector. His doctoral thesis covers the clinical, morphological, molecular genetic and differential diagnostic features of erythroderma.',
+        "160 dan ortiq ilmiy nashr muallifi va hammuallifi. Ular orasida dermatologiya sohasidagi 10 ta ixtiro, 20 ta o'quv-uslubiy qo'llanma, federal klinik tavsiyalar, neyrotarmoq asosidagi innovatsion elektron darslik, 10 ta monografiya va shifokorlar uchun 11 ta amaliy qo'llanma bor. Tadqiqot natijalari Rossiya va Yevropaning yetakchi taqriz qilinadigan ilmiy jurnallarida chop etilgan.",
+        'Автор и соавтор более 160 научных публикаций, включая 10 изобретений в области дерматологии, 20 учебно-методических пособий, федеральные клинические рекомендации, инновационный электронный учебник на основе нейросети, 10 монографий и 11 руководств для врачей. Результаты исследований опубликованы в ведущих рецензируемых научных изданиях России и Европы.',
+        'He is the author and co-author of more than 160 scientific publications, including 10 inventions in dermatology, 20 teaching manuals, a federal clinical guideline, an innovative electronic textbook based on a neural network, 10 monographs and 11 practical guides for healthcare professionals. His findings have appeared in leading peer-reviewed journals in Russia and Europe.',
+      ),
+      L(
+        "Sankt-Peterburg davlat pediatriya tibbiyot universitetini tamomlagan, dermatovenerologiya, patologik anatomiya va onkologiya bo'yicha tayyorgarlikdan o'tgan. 2020-yilda uning tashabbusi bilan Toshkent davlat stomatologiya institutida Dermatoonkopatologiya kafedrasi ochilgan va rektor etib tayinlangunga qadar u shu kafedrani boshqargan. Doktorlik dissertatsiyasi eritrodermiyaning klinik-morfologik, molekulyar-genetik va differensial-diagnostik xususiyatlariga bag'ishlangan.",
+        'Окончил Санкт-Петербургский государственный педиатрический медицинский университет, прошёл подготовку по дерматовенерологии, патологической анатомии и онкологии. В 2020 году по его инициативе в Ташкентском государственном стоматологическом институте открыта кафедра дерматоонкопатологии, которой он заведовал до назначения ректором. Докторская диссертация посвящена клинико-морфологическим, молекулярно-генетическим и дифференциально-диагностическим особенностям эритродермии.',
+        'He graduated from Saint Petersburg State Paediatric Medical University and trained in dermatovenereology, anatomical pathology and oncology. In 2020 a Department of Dermatooncopathology was opened on his initiative at the Tashkent State Dental Institute, and he headed it until his appointment as Rector. His doctoral thesis covers the clinical, morphological, molecular genetic and differential diagnostic features of erythroderma.',
       ),
     ],
     figures: [
-      { value: '100+', label: WORKS },
-      { value: '7', label: L('ixtiro', 'изобретений', 'inventions') },
-      { value: '3', label: MONOGRAPHS },
+      { value: '160+', label: L('ilmiy nashr', 'научных публикаций', 'scientific publications') },
+      { value: '10', label: L('ixtiro', 'изобретений', 'inventions') },
+      { value: '10', label: MONOGRAPHS },
+      { value: '20', label: L("o'quv-uslubiy qo'llanma", 'учебно-методических пособий', 'teaching manuals') },
+      { value: '11', label: L("amaliy qo'llanma", 'руководств для врачей', 'practical guides') },
     ],
     interests: [PATHOLOGY, L('Eritrodermiya', 'Эритродермия', 'Erythroderma'), AK, LYMPHOMA, L('Parapsoriaz', 'Парапсориаз', 'Parapsoriasis')],
     career: [
       step('2021–', "Farg'ona jamoat salomatligi tibbiyot instituti rektori", 'Ректор Ферганского медицинского института общественного здоровья', 'Rector, Fergana Medical Institute of Public Health'),
+      step('', "O'zbekiston dermatoonkologlar, dermatologlar va dermatoskopistlar assotsiatsiyasi (ADOPDC Uzbekistan) prezidenti", 'Президент Ассоциации дерматоонкологов, дерматологов и дерматоскопистов Узбекистана (ADOPDC Uzbekistan)', 'President, Association of Dermato-Oncologists, Dermatologists and Dermoscopists of Uzbekistan (ADOPDC Uzbekistan)'),
       step('2020–2021', "O'zbekiston Sog'liqni saqlash vazirligida boshqarma boshlig'i; Toshkent davlat stomatologiya instituti Dermatoonkopatologiya kafedrasi mudiri", 'Начальник управления в Министерстве здравоохранения Узбекистана; заведующий кафедрой дерматоонкопатологии Ташкентского государственного стоматологического института', 'Head of directorate, Ministry of Health of Uzbekistan; Head of the Department of Dermatooncopathology, Tashkent State Dental Institute'),
       step('2015', "Plzen shahridagi universitet klinikasi (Chexiya): dermatopatologiya va dermatoonkologiya bo'yicha malaka oshirish", 'Университетская клиника в Пльзене (Чехия): стажировка по дерматопатологии и дерматоонкологии', 'University clinic in Plzeň (Czech Republic): training in dermatopathology and dermato-oncology'),
       step('2014', "Bonn universiteti klinikasi: dermatologiya va dermatopatologiya bo'yicha malaka oshirish", 'Клиника Боннского университета: стажировка по дерматологии и дерматопатологии', 'University of Bonn clinic: training in dermatology and dermatopathology'),
       step('2013', "Edinburg universiteti klinikasi: dermatologiya va dermatoonkologiya bo'yicha malaka oshirish", 'Клиника Эдинбургского университета: стажировка по дерматологии и дерматоонкологии', 'University of Edinburgh clinic: training in dermatology and dermato-oncology'),
     ],
     education: [
+      step('', "Moskva SKOLKOVO boshqaruv maktabi: «Sog'liqni saqlashni boshqarish» dasturi", 'Московская школа управления СКОЛКОВО: программа «Управление здравоохранением»', 'Moscow School of Management SKOLKOVO: executive education in Healthcare Management'),
       step('2019', "S. M. Kirov nomidagi Harbiy-tibbiyot akademiyasida doktorlik dissertatsiyasi: eritrodermiya", 'Докторская диссертация в Военно-медицинской академии им. С. М. Кирова: эритродермия', 'Doctoral thesis at the S. M. Kirov Military Medical Academy: erythroderma'),
       step('2014–2015', "Onkologiya bo'yicha internatura, Sankt-Peterburg davlat pediatriya tibbiyot universiteti", 'Интернатура по онкологии, Санкт-Петербургский государственный педиатрический медицинский университет', 'Internship in oncology, Saint Petersburg State Paediatric Medical University'),
       step('2013', "Nomzodlik dissertatsiyasi: yirik va mayda pilakchali parapsoriazning klinik-morfologik tavsifi", 'Кандидатская диссертация: клинико-морфологическая характеристика крупнобляшечного и мелкобляшечного парапсориаза', 'Candidate thesis: clinical and morphological features of large- and small-plaque parapsoriasis'),
       step('2010–2012', "Dermatovenerologiya bo'yicha klinik ordinatura, patologik anatomiya bo'yicha internatura", 'Клиническая ординатура по дерматовенерологии, интернатура по патологической анатомии', 'Residency in dermatovenereology, internship in anatomical pathology'),
       step('2009', "Sankt-Peterburg davlat pediatriya tibbiyot universiteti (hozirgi nomi)", 'Санкт-Петербургский государственный педиатрический медицинский университет (современное название)', 'Saint Petersburg State Paediatric Medical University (current name)'),
     ],
-    memberships: [EADV, L('Yevropa dermatologik tadqiqotlar jamiyati (ESDR)', 'Европейское общество дерматологических исследований (ESDR)', 'European Society for Dermatological Research (ESDR)')],
+    memberships: [
+      EADV,
+      L('Yevropa dermatologik tadqiqotlar jamiyati (ESDR)', 'Европейское общество дерматологических исследований (ESDR)', 'European Society for Dermatological Research (ESDR)'),
+      L("Rossiya Tabiiy fanlar akademiyasi (RAEN) — muxbir a'zo", 'Российская академия естественных наук (РАЕН) — член-корреспондент', 'Russian Academy of Natural Sciences (RAEN) — Corresponding Member'),
+    ],
     awards: [
-      L("EADV Maykl Xornshteyn mukofoti laureati", 'Лауреат премии EADV имени Михаэля Хорнштейна', 'EADV Michael Hornstein award'),
-      L("Sankt-Peterburg yosh olimlari va fan nomzodlari mukofoti laureati", 'Лауреат премии для молодых учёных и кандидатов наук Санкт-Петербурга', 'Saint Petersburg prize for young scientists'),
-      L("«Mehr-saxovat» ko'krak nishoni va «O'zbekiston Respublikasi mustaqilligining 30 yilligi» ko'krak nishoni", 'Нагрудные знаки «Mehr-saxovat» и «30 лет независимости Республики Узбекистан»', 'Badges "Mehr-saxovat" and "30 Years of Independence of the Republic of Uzbekistan"'),
+      L("«Mehr-saxovat» — O'zbekiston Respublikasi Prezidentining ko'krak nishoni", 'Нагрудный знак Президента Республики Узбекистан «Меҳр-саховат» («Милосердие и щедрость»)', '"Mehr-Sakhovat" ("Mercy and Generosity") Badge of Honor of the President of the Republic of Uzbekistan'),
+      L("«O'zbekiston Respublikasi mustaqilligining 30 yilligi» esdalik nishoni", 'Памятный знак «30 лет независимости Республики Узбекистан»', 'Commemorative badge "30 Years of Independence of the Republic of Uzbekistan"'),
+      L("Rossiya Fanlar akademiyasi Sibir bo'limining faxriy doktori", 'Почётный доктор Сибирского отделения РАН (Россия)', 'Honorary Doctor of the Siberian Branch of the Russian Academy of Sciences'),
+      L("Oliy tibbiyot maktabining faxriy professori (Qirg'iziston)", 'Почётный профессор Высшей школы медицины (Киргизия)', 'Honorary Professor of the Higher School of Medicine (Kyrgyzstan)'),
+      L("2018 — yosh olimlar uchun fan va innovatsiyalar sohasidagi Rossiya Federatsiyasi Prezidenti mukofotiga nomzod", '2018 — номинант на Премию Президента Российской Федерации в области науки и инноваций для молодых учёных', '2018 — nominee, President of the Russian Federation Prize in Science and Innovation for Young Scientists'),
+      L("2015 — Yevropa dermatologiya va venerologiya akademiyasining (EADV) Michael Hornstein mukofoti laureati", '2015 — лауреат премии Michael Hornstein Европейской академии дерматологии и венерологии (EADV)', '2015 — Michael Hornstein Memorial Award of the European Academy of Dermatology and Venereology (EADV)'),
+      L("2014 — Sankt-Peterburg oliy o'quv yurtlari va akademik institutlarining yosh olimlari va yosh fan nomzodlari mukofoti laureati", '2014 — лауреат Премии молодым учёным и молодым кандидатам наук высших учебных заведений и академических институтов Санкт-Петербурга', '2014 — St. Petersburg Award for Young Scientists and Young Candidates of Sciences of Higher Educational and Academic Institutions'),
     ],
     publications: [
       P_LSC,
@@ -126,6 +145,7 @@ export const JOURNAL_BOARD_PROFILES: Record<string, JournalBoardProfile> = {
       pub(2016, 'Interleukin-36γ (IL-1F9) Identifies Psoriasis Among Patients with Erythroderma', 'Acta Dermato-Venereologica', '10.2340/00015555-2265'),
     ],
     papers: [7, 9, 12],
+    fromMember: true,
     sources: ['https://www.fjsti.uz/leader/35/rektor', orcidUrl('0000-0002-0909-7588'), 'https://kun.uz/news/2021/04/29/fargona-jamoat-salomatligi-tibbiyot-institutiga-rektor-tayinlandi', 'https://search.rsl.ru/ru/record/01005097736'],
   },
 
