@@ -64,7 +64,6 @@ export const UI = {
   founderAddress: L('Muassis manzili', 'Адрес учредителя', 'Founder address'),
   editorialOffice: L('Tahririyat manzili', 'Адрес редакции', 'Editorial office'),
   phone: L('Telefon', 'Телефон', 'Phone'),
-  fax: L('Faks', 'Факс', 'Fax'),
   authorsTitle: L('Mualliflar uchun', 'Авторам', 'For authors'),
   authorsIntro: L(
     "Jurnalda maqolalar quyidagi tuzilishda chop etiladi. Maqola yuborish va savollar uchun tahririyatga yozing.",

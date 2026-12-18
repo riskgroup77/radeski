@@ -358,8 +358,6 @@ function JournalLanding({ locale }: { locale: Locale }) {
               <a href={`tel:${JOURNAL_INFO.editorialOffice.phone.replace(/[^+\d]/g, '')}`} className="hover:underline">
                 {JOURNAL_INFO.editorialOffice.phone}
               </a>
-              <br />
-              {UI.fax[locale]}: {JOURNAL_INFO.editorialOffice.fax}
             </p>
             <a
               href={`mailto:${JOURNAL_INFO.editorialOffice.email}`}

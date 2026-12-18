@@ -34,7 +34,6 @@ export const JOURNAL_INFO = {
       'Tashkent Medical Academy, 2 Farobiy street, Almazar district, Tashkent 100109',
     ),
     phone: '+998 90 175-51-33',
-    fax: '+998 78 150-78-28',
     email: 'gregbae@mail.ru',
   },
   /** From the editor-in-chief's introduction to the first issue. */
