@@ -354,7 +354,10 @@ function JournalLanding({ locale }: { locale: Locale }) {
             <SectionLabel light>{UI.editorialOffice[locale]}</SectionLabel>
             <p className="text-[14px] leading-relaxed text-white/90">{JOURNAL_INFO.editorialOffice.address[locale]}</p>
             <p className="mt-3 text-[14px] text-white/90">
-              {UI.phone[locale]}: {JOURNAL_INFO.editorialOffice.phone}
+              {UI.phone[locale]}:{' '}
+              <a href={`tel:${JOURNAL_INFO.editorialOffice.phone.replace(/[^+\d]/g, '')}`} className="hover:underline">
+                {JOURNAL_INFO.editorialOffice.phone}
+              </a>
               <br />
               {UI.fax[locale]}: {JOURNAL_INFO.editorialOffice.fax}
             </p>
