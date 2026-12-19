@@ -1,10 +1,11 @@
 /*
  * Page head for /journal pages: title, description, breadcrumbs, JSON-LD (Periodical,
- * PublicationIssue, ScholarlyArticle, ProfilePage of a board member) and the Highwire citation_* tags Google Scholar reads.
+ * PublicationIssue, ScholarlyArticle, ProfilePage of a board member, Service of an editorial service) and the Highwire citation_* tags Google Scholar reads.
  */
 import type { Locale } from '../types';
 import { JDOP_ARTICLE_HEADS } from '../data/journal/jdopArticleHeads';
 import { findJournalBoardMember } from '../data/journal/journalBoard';
+import { findJournalService } from '../data/journal/journalServices';
 import type { JournalBoardMember } from '../data/journal/journalTypes';
 import {
   JOURNAL_ISSN,
@@ -16,6 +17,7 @@ import {
   journalIssueLabel,
   journalIssuePath,
   journalPath,
+  journalServicePath,
   pickJournalText,
   type JournalArticleHead,
   type JournalRoute,
@@ -169,6 +171,32 @@ export function resolveJournalHead(locale: Locale, route: JournalRoute): Journal
       ...empty,
       ...boardMemberHead(locale, member),
       breadcrumbs: [home, journalCrumb, { name: member.name[locale], path: '' }],
+    };
+  }
+
+  if (route.serviceId) {
+    const service = findJournalService(route.serviceId);
+    if (!service) return { ...empty, notFound: true };
+    const url = absoluteUrl(journalServicePath(locale, service.id));
+    return {
+      ...empty,
+      title: service.seoTitle[locale],
+      description: service.seoDescription[locale],
+      keywords: [service.title[locale], service.short[locale], JOURNAL_NAME, JOURNAL_SHORT_NAME].join(', '),
+      breadcrumbs: [home, journalCrumb, { name: service.short[locale], path: '' }],
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: service.title[locale],
+          description: service.seoDescription[locale],
+          url,
+          inLanguage: IN_LANGUAGE[locale],
+          areaServed: 'UZ',
+          provider: periodicalSchema(),
+        },
+      ],
     };
   }
 

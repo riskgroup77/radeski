@@ -425,6 +425,15 @@
   <url><loc>https://radeski.uz/en/journal/board/khaitov</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
   <url><loc>https://radeski.uz/en/journal/board/shlivko</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
   <url><loc>https://radeski.uz/en/journal/board/yuldashev</loc><changefreq>yearly</changefreq><priority>0.50</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/services/antiplagiat</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/services/article-writing</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/uz/journal/services/monograph</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/services/antiplagiat</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/services/article-writing</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/ru/journal/services/monograph</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/en/journal/services/antiplagiat</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/en/journal/services/article-writing</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
+  <url><loc>https://radeski.uz/en/journal/services/monograph</loc><changefreq>monthly</changefreq><priority>0.60</priority></url>
   <url><loc>https://radeski.uz/uz/obrazovaniya</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <url><loc>https://radeski.uz/ru/obrazovaniya</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>

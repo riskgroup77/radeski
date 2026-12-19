@@ -16,6 +16,7 @@ import {
   journalBoardPath,
   journalIssuePath,
   journalPath,
+  journalServicePath,
 } from '../data/journal/journalRoutes';
 import {
   LANG_NAME,
@@ -30,6 +31,8 @@ import {
   versionLang,
 } from './journal/journalUi';
 import BoardMemberView from './journal/BoardMemberView';
+import JournalServiceView, { SERVICE_ICON } from './journal/JournalServiceView';
+import { JOURNAL_SERVICES, findJournalService } from '../data/journal/journalServices';
 import {
   ArticleRow,
   AsideBox,
@@ -68,6 +71,10 @@ export default function JournalPage({ locale }: JournalPageProps) {
   if (route.boardId) {
     const member = findJournalBoardMember(route.boardId);
     return member ? <BoardMemberView key={member.id} locale={locale} member={member} /> : <NotFoundPage locale={locale} />;
+  }
+  if (route.serviceId) {
+    const service = findJournalService(route.serviceId);
+    return service ? <JournalServiceView key={service.id} locale={locale} service={service} /> : <NotFoundPage locale={locale} />;
   }
   if (!route.issueId) return <JournalLanding locale={locale} />;
 
@@ -246,6 +253,18 @@ function JournalLanding({ locale }: { locale: Locale }) {
               >
                 {UI.forAuthors[locale]}
               </a>
+              {JOURNAL_SERVICES.map((service) => {
+                const Icon = SERVICE_ICON[service.icon];
+                return (
+                  <Link
+                    key={service.id}
+                    to={journalServicePath(locale, service.id)}
+                    className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                  >
+                    <Icon className="h-4 w-4" style={{ color: J.goldLight }} aria-hidden /> {service.short[locale]}
+                  </Link>
+                );
+              })}
             </div>
           </div>
           <Link
