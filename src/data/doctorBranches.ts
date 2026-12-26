@@ -26,4 +26,6 @@ export const DOCTOR_BRANCHES: Record<string, LocalSeoCity[]> = {
   // Management, 27.11.2026: both see patients in Fergana and Kokand
   'kamolova-barno': ['fargona', 'qoqon'],
   'murodov-muhammadsolih-azamat-ogli': ['fargona', 'qoqon'],
+  // Profile text, 24.12.2026: "Radeski Skin Clinic — Farg'ona filiali"
+  'ramazonov-bekzod-nuralievich': ['fargona'],
 };

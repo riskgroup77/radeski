@@ -7,6 +7,7 @@ import { YOQUBOV_FARRUX_PROFILE } from './doctors/yoqubovFarruxProfile';
 import { KAMOLOVA_BARNO_PROFILE } from './doctors/kamolovaBarnoProfile';
 import { KARIMOVA_IRODA_PROFILE } from './doctors/karimovaIrodaProfile';
 import { BAXRIDDINOV_ZUXRIDDIN_PROFILE } from './doctors/baxriddinovZuxriddinProfile';
+import { RAMAZONOV_BEKZOD_PROFILE } from './doctors/ramazonovBekzodProfile';
 
 function normalizeDoctorName(value: string): string {
   return value
@@ -32,6 +33,7 @@ const PROFILE_MATCHERS: { groups: string[][]; profile: NonNullable<Doctor['profi
   { groups: [['kamolova', 'камолова'], ['barno', 'барно']], profile: KAMOLOVA_BARNO_PROFILE },
   { groups: [['karimova', 'каримова'], ['iroda', 'ирода']], profile: KARIMOVA_IRODA_PROFILE },
   { groups: [['baxriddinov', 'bakhriddinov', 'бахриддинов'], ['zuxriddin', 'zukhriddin', 'зухриддин']], profile: BAXRIDDINOV_ZUXRIDDIN_PROFILE },
+  { groups: [['ramazonov', 'рамазонов'], ['bekzod', 'бекзод']], profile: RAMAZONOV_BEKZOD_PROFILE },
 ];
 
 /** Profile shown on the doctor page: the frontend text when one exists, else the CMS profile. */

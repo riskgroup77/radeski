@@ -13,6 +13,7 @@ import {
   mapServiceCategoryFromApi,
 } from './mappers';
 import { DOCTORS, SERVICE_CATEGORIES } from '../data';
+import { withAddedDoctors } from '../data/addedDoctors';
 import { STATIC_ARTICLES } from '../data/articleIndex.generated';
 import { hydrateServiceAboutFromSiteTexts } from '../data/serviceAboutOverrides';
 import { enrichServiceCategories } from '../utils/enrichServices';
@@ -41,7 +42,7 @@ export function transformClinicData(raw: RawClinicData): ClinicData {
   hydrateServiceAboutFromSiteTexts(raw.siteTexts);
 
   const doctors = sortDoctorsFeaturedFirst(
-    raw.doctors.length > 0 ? enrichDoctors(raw.doctors.map(mapDoctorFromApi)) : DOCTORS,
+    withAddedDoctors(raw.doctors.length > 0 ? enrichDoctors(raw.doctors.map(mapDoctorFromApi)) : DOCTORS),
   );
 
   const serviceCategories = enrichServiceCategories(
